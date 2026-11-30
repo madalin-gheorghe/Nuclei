@@ -1,0 +1,26 @@
+# GH2 Optional Twig Input Audit Handover
+
+Updated 2026-11-26 20:27 Europe/Bucharest
+
+- Task ID: GH2-37; status: source audit and focused fixes complete; integrated runtime/build verification remains with coordinator.
+- Objective: audit all GH2 Twig/list access and data-reading paths for safe behavior when optional inputs are unconnected or empty, matching current V4 fallback semantics.
+- Authorization: part of the user-requested complete local V4-to-GH2 transition. No GitHub operations, commits, installs, package publication, or interactive Rhino control.
+- Contracts/source: root and `Nuclei-v4/AGENTS.md`, `CODING_GUIDE.md`, `REVIEW_GUIDE.md`, `docs/V4_PRESERVATION_CONTRACT.md`; current GH1 equivalents and GH2 `Gh2DataAccess` helpers.
+- Ownership: audit agent may edit only GH2 component source files that have a confirmed optional Twig bug plus this handover; coordinator owns `docs/ACTIVE_WORK.md` and integrated build.
+- Starting state: branch `main`; preserve all unrelated worktree changes. This task changed only confirmed GH2 input requirement declarations and this handover.
+- Acceptance: enumerate every GH2 input with Twig/List access; trace its read path; identify confirmed faults or changed fallbacks for unconnected/empty input; fix and record any confirmed cases. Clearly distinguish source-only checks from installed GH2 runtime checks.
+- Audit result: no `GetItemArray` or `GetItemList` calls remain for GH2 component inputs. Optional IDataAccess Twig reads for slime/ant particles, point/curve/mesh attractors, voxel inclusion meshes, voxel vectors/frequencies, and discrete vectors use `Gh2DataAccess.GetTwigItems`; optional voxel-value trees use `GetITree` + `GetTreeItems`; Solver particle/settings trees use `GetTreeItems`. Two direct `Tree<T>.Twigs[i]` reads remain in structured tree traversals: Parent Voxel processes `points.Paths[i]` and the matching Twig, and value-tree row validation compares each Twig with its corresponding path dimensions. These are not optional IDataAccess Twig reads; they are bounded by `Paths.Count`. `Gh2ExtractParentVoxel` handles zero paths/empty twigs without indexing absent data. Twig/Tree output declarations are not input reads.
+- Confirmed parity fixes in this pass:
+  - `Nuclei-v4/Nuclei4.GH2/AntWorkflowComponents.cs`, Construct Ant Particles → Initial Particle Positions: changed `MayBeMissing` to `MustExist`. V4 `ParticleGroup_Constructor_Ant.cs` registers this list as required (`Optional = false`) and calls `GetDataList`; without the input V4 does not solve/emit an empty ant group. GH2 SDK 9 requirement docs say `MustExist` gates `Process()` on input presence, so GH2 now likewise does not emit an empty group for an unconnected required input.
+  - `Nuclei-v4/Nuclei4.GH2/Gh2VoxelMeshInclusion.cs`, Voxel Inclusion in Mesh → Inclusion Meshes: changed `MayBeMissing` to `MustExist`. V4 `Voxel_MeshInclusion.SolveInstance` explicitly returns when `GetDataList(1, meshes)` fails (before setting outputs); leaving GH2 optional would process an empty array and emit an empty selection. `MustExist` preserves the no-process/no-output behavior when unconnected.
+- Other list fallbacks checked: V4 point/curve/mesh attractor components call `GetDataList` but ignore its bool result, so continuing with an empty list in GH2 is consistent. Optional vectors and frequency lists preserve empty-list fallback and are safely extracted with `GetTwigItems`. Solver and voxel value optional trees are read via null/empty-safe tree helpers.
+- Verification at audit time: source-level audit only; coordinator performed the integrated build/runtime checks below.
+- Exclusions: no broad data-access rewrites or speculative code changes. Do not run interactive Rhino or make migration changes.
+
+## Coordinator integration check (2026-11-26 20:26 Europe/Bucharest)
+
+- Built the integrated Release Yak package using the existing local offline assets: `dotnet build Nuclei-v4/Nuclei4.GH2/Nuclei4.GH2.csproj -c Release -m:1 --no-restore -p:ProjectAssetsFile=C:\Nuclei\.codex-temp-gh2-reference\obj\project.assets.json -p:BuildProjectReferences=false -p:BuildYakPackage=true`. Passed with 0 warnings/errors; log `.codex-temp-gh2-reference/gh2-optional-twig-yak-build.log`.
+- Installed GH2 9.1 `PluginServer.LoadPlugin` accepted the current RHP and `DocumentIO.Open` restored the Slime Intro with 10 components/10 wires/Count=1000. The same headless probe constructed both changed components and confirmed the affected input `Requirement` is `MustExist` for each. Log `.codex-temp-gh2-reference/gh2-optional-twig-requirements-runtime.log`.
+- Current RHP SHA-256 `9F68E1AB4ADDD60E419ABE45166FD80ACDCB1E69A4DEC0974B6A78106F6FEBB1`; Yak SHA-256 `D6854AAEBEF70DBBDCD6FAA4FC8752E835F259129D0FDC11EF0F1B23D10BDA03`. Integrity check: 24 entries, zero Rhino host DLLs, embedded GH1 SHA matches `095A32DCB12D791B468E80F49791728DF30D9483CB5513D28B0952E8C67F306C`.
+- Embedded RHP SHA in the Yak was separately compared byte-for-byte by SHA-256 and matches the built `.rhp` (`9F68E1AB4ADDD60E419ABE45166FD80ACDCB1E69A4DEC0974B6A78106F6FEBB1`).
+- Limits: component `Process` behavior, actual Ant seeding and mesh geometry evaluation were not run in Rhino; required-input declarations and starter archive registration are verified only.

@@ -15,6 +15,7 @@ packages/
 .codex-backups/
 .codex-baseline-worktree/
 .codex-temp/
+/.codex-temp-gh2-reference/
 /.codex-temp-v4-review-20261124-current/
 .diag-work/
 .build-appdata*/
