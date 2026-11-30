@@ -55,13 +55,23 @@ namespace Nuclei4
 
         public static bool TryDraw(Guid solverId, DrawEventArgs e, GpuDensityFieldPreviewFrame frame)
         {
-            return instance.TryDrawInternal(solverId, e, frame);
+            return e != null && TryDraw(solverId, e.Display, e.Viewport, frame);
+        }
+
+        public static bool TryDraw(Guid solverId, DisplayPipeline display, RhinoViewport viewport, GpuDensityFieldPreviewFrame frame)
+        {
+            return instance.TryDrawInternal(solverId, display, viewport, frame);
         }
 
         public static bool TryDrawFoodOverlay(Guid solverId, DrawEventArgs e, GpuDensityFieldPreviewFrame frame)
         {
+            return e != null && TryDrawFoodOverlay(solverId, e.Display, e.Viewport, frame);
+        }
+
+        public static bool TryDrawFoodOverlay(Guid solverId, DisplayPipeline display, RhinoViewport viewport, GpuDensityFieldPreviewFrame frame)
+        {
             if (frame == null || !frame.ColorTexture) return false;
-            return instance.TryDrawInternal(solverId, e, frame.CreateFoodOverlay());
+            return instance.TryDrawInternal(solverId, display, viewport, frame.CreateFoodOverlay());
         }
 
         public static void Unregister(Guid solverId)
@@ -86,9 +96,9 @@ namespace Nuclei4
             if (sharedTextureViews.TryGetValue(solverId, out view)) view.InvalidateFancyHistory();
         }
 
-        bool TryDrawInternal(Guid solverId, DrawEventArgs e, GpuDensityFieldPreviewFrame frame)
+        bool TryDrawInternal(Guid solverId, DisplayPipeline display, RhinoViewport viewport, GpuDensityFieldPreviewFrame frame)
         {
-            if (disabled || e == null || frame == null || !frame.IsValid) return false;
+            if (disabled || display == null || viewport == null || frame == null || !frame.IsValid) return false;
             if (frame.TextureDescriptor.Backend != GpuBackendKind.Direct3D11
                 || frame.TextureDescriptor.Interop != GpuInteropKind.Direct3D11SharedTexture) return false;
             if (rhinoVersionUnsupported) return false;
@@ -103,7 +113,7 @@ namespace Nuclei4
 
                 IntPtr currentDevicePtr;
                 IntPtr currentContextPtr;
-                if (!RhinoWipD3DPreviewProbe.TryGetRhinoD3D(e.Display, e.Viewport, out currentDevicePtr, out currentContextPtr))
+                if (!RhinoWipD3DPreviewProbe.TryGetRhinoD3D(display, viewport, out currentDevicePtr, out currentContextPtr))
                 {
                     return false;
                 }
@@ -131,8 +141,8 @@ namespace Nuclei4
                 ulong cameraHash = 0;
                 if (frame.FancyRender)
                 {
-                    textureView.EnsureFancyResources(device, e.Viewport.Size.Width, e.Viewport.Size.Height);
-                    cameraHash = ComputeFancyHistoryHash(e.Viewport, frame);
+                    textureView.EnsureFancyResources(device, viewport.Size.Width, viewport.Size.Height);
+                    cameraHash = ComputeFancyHistoryHash(viewport, frame);
                     textureView.PrepareFancyHistory(cameraHash, frame.Version);
                     historyFrameCount = textureView.HistoryFrameCount;
                 }
@@ -141,7 +151,7 @@ namespace Nuclei4
                     textureView.DisableFancyResources();
                 }
 
-                if (!UpdateConstants(e.Viewport, frame, textureView.HasOccupancyTexture, historyFrameCount))
+                if (!UpdateConstants(viewport, frame, textureView.HasOccupancyTexture, historyFrameCount))
                 {
                     return false;
                 }
@@ -153,7 +163,7 @@ namespace Nuclei4
 
                     textureView.UpdateShadow(context, shadowShader, constantBuffer, frame);
 
-                    if (!UpdateConstants(e.Viewport, frame, textureView.HasUsableOccupancy(frame), historyFrameCount))
+                    if (!UpdateConstants(viewport, frame, textureView.HasUsableOccupancy(frame), historyFrameCount))
                     {
                         return false;
                     }
@@ -183,7 +193,7 @@ namespace Nuclei4
                     ID3D11RenderTargetView[] originalTargets = null;
                     ID3D11DepthStencilView originalDepth = null;
                     bool drewNewRenderer = frame.UseNewRenderer && frame.VolumeMode && !frame.FancyRender
-                        && textureView.TryDrawNewRenderer(device, context, e.Viewport.Id);
+                        && textureView.TryDrawNewRenderer(device, context, viewport.Id);
                     if (!frame.UseNewRenderer || !frame.VolumeMode) textureView.DisableNewRenderer();
                     if (drewNewRenderer)
                     {

@@ -331,8 +331,7 @@ namespace Nuclei4
 
         public static bool TryResolve(object value, double fallbackVoxelSize, out VoxelField field)
         {
-            field = value as VoxelField;
-            if (field != null) return true;
+            if (TryResolveShared(value, fallbackVoxelSize, out field)) return true;
 
             GH_ObjectWrapper wrapper = value as GH_ObjectWrapper;
             if (wrapper != null && !ReferenceEquals(wrapper.Value, value))
@@ -349,6 +348,18 @@ namespace Nuclei4
                     return TryResolve(scriptValue, fallbackVoxelSize, out field);
                 }
             }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Resolves data types shared by GH1 and GH2 without JIT-binding the GH1 API.
+        /// Keep GH1 wrapper and goo unwrapping in <see cref="TryResolve(object, double, out VoxelField)"/>.
+        /// </summary>
+        internal static bool TryResolveShared(object value, double fallbackVoxelSize, out VoxelField field)
+        {
+            field = value as VoxelField;
+            if (field != null) return true;
 
             Voxel[,,] legacy = value as Voxel[,,];
             if (legacy == null) return false;

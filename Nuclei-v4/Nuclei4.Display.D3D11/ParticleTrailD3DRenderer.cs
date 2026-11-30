@@ -50,7 +50,12 @@ namespace Nuclei4
 
         public static bool TryDraw(Guid previewId, DrawEventArgs e, ParticleTrailPreviewDisplayFrame frame)
         {
-            return instance.TryDrawInternal(previewId, e, frame);
+            return e != null && TryDraw(previewId, e.Display, e.Viewport, frame);
+        }
+
+        public static bool TryDraw(Guid previewId, DisplayPipeline display, RhinoViewport viewport, ParticleTrailPreviewDisplayFrame frame)
+        {
+            return instance.TryDrawInternal(previewId, display, viewport, frame);
         }
 
         public static void Unregister(Guid previewId)
@@ -58,9 +63,9 @@ namespace Nuclei4
             instance.UnregisterInternal(previewId);
         }
 
-        bool TryDrawInternal(Guid previewId, DrawEventArgs e, ParticleTrailPreviewDisplayFrame frame)
+        bool TryDrawInternal(Guid previewId, DisplayPipeline display, RhinoViewport viewport, ParticleTrailPreviewDisplayFrame frame)
         {
-            if (disabled || e == null || frame == null || frame.GpuFrame == null || !frame.GpuFrame.IsValid) return false;
+            if (disabled || display == null || viewport == null || frame == null || frame.GpuFrame == null || !frame.GpuFrame.IsValid) return false;
             if (frame.GpuFrame.TextureDescriptor.Backend != GpuBackendKind.Direct3D11
                 || frame.GpuFrame.TextureDescriptor.Interop != GpuInteropKind.Direct3D11SharedTexture) return false;
             if (rhinoVersionUnsupported) return false;
@@ -75,7 +80,7 @@ namespace Nuclei4
 
                 IntPtr currentDevicePtr;
                 IntPtr currentContextPtr;
-                if (!RhinoWipD3DPreviewProbe.TryGetRhinoD3D(e.Display, e.Viewport, out currentDevicePtr, out currentContextPtr))
+                if (!RhinoWipD3DPreviewProbe.TryGetRhinoD3D(display, viewport, out currentDevicePtr, out currentContextPtr))
                 {
                     return false;
                 }
@@ -97,7 +102,7 @@ namespace Nuclei4
                 }
 
                 int paletteCount = UpdatePaletteConstants(frame);
-                UpdateConstants(e.Display, e.Viewport, frame, paletteCount);
+                UpdateConstants(display, viewport, frame, paletteCount);
 
                 D3DStateSnapshot snapshot = null;
                 try

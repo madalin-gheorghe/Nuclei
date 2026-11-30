@@ -15,16 +15,6 @@ using Rhino.Geometry;
 
 namespace Nuclei4
 {
-    internal sealed class GpuVolumeMeshResult
-    {
-        public bool Success;
-        public string Error;
-        public Mesh Mesh;
-        public int ActiveCellCount;
-        public int TriangleCount;
-        public double Milliseconds;
-    }
-
     internal sealed class GpuPassTimestampSample
     {
         public string PassName;

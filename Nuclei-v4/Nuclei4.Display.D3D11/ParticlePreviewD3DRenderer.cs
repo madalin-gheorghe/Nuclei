@@ -62,7 +62,12 @@ namespace Nuclei4
 
         public static bool TryDraw(Guid previewId, DrawEventArgs e, ParticlePreviewDisplayFrame frame)
         {
-            return instance.TryDrawInternal(previewId, e, frame);
+            return e != null && TryDraw(previewId, e.Display, e.Viewport, frame);
+        }
+
+        public static bool TryDraw(Guid previewId, DisplayPipeline display, RhinoViewport viewport, ParticlePreviewDisplayFrame frame)
+        {
+            return instance.TryDrawInternal(previewId, display, viewport, frame);
         }
 
         public static void Unregister(Guid previewId)
@@ -70,9 +75,9 @@ namespace Nuclei4
             instance.UnregisterInternal(previewId);
         }
 
-        bool TryDrawInternal(Guid previewId, DrawEventArgs e, ParticlePreviewDisplayFrame frame)
+        bool TryDrawInternal(Guid previewId, DisplayPipeline display, RhinoViewport viewport, ParticlePreviewDisplayFrame frame)
         {
-            if (disabled || e == null || frame == null) return false;
+            if (disabled || display == null || viewport == null || frame == null) return false;
             if (frame.GpuFrame != null
                 && frame.GpuFrame.IsValid
                 && (frame.GpuFrame.TextureDescriptor.Backend != GpuBackendKind.Direct3D11
@@ -89,7 +94,7 @@ namespace Nuclei4
 
                 IntPtr currentDevicePtr;
                 IntPtr currentContextPtr;
-                if (!RhinoWipD3DPreviewProbe.TryGetRhinoD3D(e.Display, e.Viewport, out currentDevicePtr, out currentContextPtr))
+                if (!RhinoWipD3DPreviewProbe.TryGetRhinoD3D(display, viewport, out currentDevicePtr, out currentContextPtr))
                 {
                     return false;
                 }
@@ -99,14 +104,14 @@ namespace Nuclei4
 
                 if (frame.GpuFrame != null && frame.GpuFrame.IsValid)
                 {
-                    return TryDrawGpuFrame(previewId, e, frame.GpuFrame, frame.PointSize);
+                    return TryDrawGpuFrame(previewId, display, viewport, frame.GpuFrame, frame.PointSize);
                 }
 
                 PreviewBuffer previewBuffer = GetPreviewBuffer(previewId);
                 int vertexCount = previewBuffer.Update(device, context, frame);
                 if (vertexCount == 0) return false;
 
-                UpdateConstants(e.Display, e.Viewport, frame.PointSize, null);
+                UpdateConstants(display, viewport, frame.PointSize, null);
 
                 D3DStateSnapshot snapshot = D3DStateSnapshot.Capture(context);
                 try
@@ -149,7 +154,7 @@ namespace Nuclei4
             }
         }
 
-        bool TryDrawGpuFrame(Guid previewId, DrawEventArgs e, GpuParticlePreviewFrame gpuFrame, double pointSize)
+        bool TryDrawGpuFrame(Guid previewId, DisplayPipeline display, RhinoViewport viewport, GpuParticlePreviewFrame gpuFrame, double pointSize)
         {
             SharedParticleTextureView textureView = GetSharedParticleTextureView(previewId);
             if (!textureView.TryUpdate(device, gpuFrame))
@@ -157,7 +162,7 @@ namespace Nuclei4
                 return false;
             }
 
-            UpdateConstants(e.Display, e.Viewport, pointSize, gpuFrame);
+            UpdateConstants(display, viewport, pointSize, gpuFrame);
 
             D3DStateSnapshot snapshot = D3DStateSnapshot.Capture(context);
             try
