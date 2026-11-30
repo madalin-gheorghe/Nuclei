@@ -1,0 +1,71 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	
+  <PropertyGroup>
+    <!-- Rhino 9 Windows host; the V4 compute and display backend is D3D11. -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <TargetExt>.rhp</TargetExt>
+    <NoWarn>NU1701</NoWarn>
+    <BuildYakPackage>false</BuildYakPackage>
+  </PropertyGroup>
+  
+  <PropertyGroup>
+    <!-- Specifies information for Assembly, Yak, and GH2 PlugIn Info -->
+    <Version>4.2.0</Version>
+    <Title>Nuclei4.GH2</Title>
+    <Company>Nuclei</Company>
+    <Description>Nuclei V4 Grasshopper 2 adapter for Rhino 9 on Windows</Description>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="Grasshopper2" Version="9.0.26300.9401" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Nuclei4.Core\Nuclei4.Core.csproj" />
+    <ProjectReference Include="..\Nuclei4.Gpu.Abstractions\Nuclei4.Gpu.Abstractions.csproj" />
+    <ProjectReference Include="..\Nuclei4.Gpu.D3D11\Nuclei4.Gpu.D3D11.csproj" />
+    <ProjectReference Include="..\Nuclei4.Display.Abstractions\Nuclei4.Display.Abstractions.csproj" />
+    <ProjectReference Include="..\Nuclei4.Display.D3D11\Nuclei4.Display.D3D11.csproj" />
+    <!-- Reuse the stable V4 model, voxel packing, deterministic seeding and GH1 output materializer. -->
+    <ProjectReference Include="..\Nuclei4\Nuclei4.csproj" AdditionalProperties="SkipGrasshopperInstall=true" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <EmbeddedResource Include="Icons\*.ghicon" />
+    <Content Include="Examples\Nuclei4_Slime_Intro.ghz" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The GH1 project reference contributes host SDK assemblies to the
+       transitive copy-local set. Rhino 9 supplies the host assemblies; shipping
+       GH1 8 copies beside the GH2 adapter would conflict with the Rhino 9 SDK. -->
+  <Target Name="RemoveRhinoHostAssembliesFromOutput" AfterTargets="Build">
+    <Delete Files="$(TargetDir)RhinoCommon.dll;$(TargetDir)Rhino.UI.dll;$(TargetDir)Eto.dll;$(TargetDir)Grasshopper.dll;$(TargetDir)GH_IO.dll" />
+  </Target>
+
+  <!-- Rhino's dependency loader probes .dll names. Keep the GH1 .gha intact,
+       and supply the identical shared assembly under its normal probing name. -->
+  <Target Name="StageV4DependencyForRhino" AfterTargets="Build" BeforeTargets="BuildYakPackage">
+    <Copy SourceFiles="$(TargetDir)Nuclei4.gha" DestinationFiles="$(TargetDir)Nuclei4.dll" />
+  </Target>
+
+  <Target Name="BuildYakPackage" AfterTargets="Build" Condition="'$(BuildYakPackage)' == 'true'">
+    <PropertyGroup>
+      <YakExecutable Condition="$(YakExecutable) == '' and $([MSBuild]::IsOSPlatform(windows)) and Exists('C:\Program Files\Rhino 9\System\Yak.exe')">C:\Program Files\Rhino 9\System\Yak.exe</YakExecutable>
+      <YakExecutable Condition="$(YakExecutable) == '' and $([MSBuild]::IsOSPlatform(macos)) and Exists('/Applications/Rhino 9.app/Contents/Resources/bin/yak')">/Applications/Rhino 9.app/Contents/Resources/bin/yak</YakExecutable>
+      
+    </PropertyGroup>
+    
+    <Warning Text="Could not find Yak executable" Condition="$(YakExecutable) == ''" />
+
+    <ItemGroup>
+      <YakPackagesToDelete Include="$(OutputPath)\*.yak;$(OutputPath)\**\manifest.yml" />
+    </ItemGroup>
+    
+    <Delete Files="@(YakPackagesToDelete)" />
+
+    <Exec Command="&quot;$(YakExecutable)&quot; spec" WorkingDirectory="$(OutputPath)" Condition="$(BuildYakPackage) == 'True'" />
+    <Exec Command="&quot;$(YakExecutable)&quot; build --platform win" WorkingDirectory="$(OutputPath)" />
+  </Target>
+
+</Project>
