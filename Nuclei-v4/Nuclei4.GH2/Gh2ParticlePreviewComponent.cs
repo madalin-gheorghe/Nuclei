@@ -14,6 +14,7 @@ using Rhino.Geometry;
 namespace Nuclei4.GH2
 {
     [IoId("47c50ef6-4d72-4b38-ad43-b961150cca79")]
+    [DoNotOptimiseConstructor]
     public sealed class Gh2ParticlePreviewComponent : NucleiGh2Component
     {
         ParticlePreviewDisplayFrame displayFrame;

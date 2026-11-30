@@ -13,6 +13,7 @@ using Rhino.Geometry;
 namespace Nuclei4.GH2
 {
     [IoId("82ed55bc-4631-483b-a60d-e6286f3c0873")]
+    [DoNotOptimiseConstructor]
     public sealed class ConstructAntParticles : NucleiGh2Component
     {
         static readonly Color DefaultColor = Color.FromArgb(125, 66, 236, 122);

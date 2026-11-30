@@ -101,6 +101,7 @@ namespace Nuclei4.GH2
     }
 
     [IoId("e0d3ee8d-d46c-4cda-87c3-b6ced5f6ca4a")]
+    [DoNotOptimiseConstructor]
     public sealed class SlimeParticleGroup : NucleiGh2Component
     {
         static readonly Color DefaultColor = Color.FromArgb(125, 220, 255, 0);
