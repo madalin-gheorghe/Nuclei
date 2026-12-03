@@ -202,8 +202,18 @@ namespace Nuclei4.GH2
         void RestoreImage(IReader reader)
         {
             if (!reader.HasItem(ImageBytesName)) return;
-            embeddedImage = reader.GenericArray<byte>(ImageBytesName);
-            imageName = reader.HasItem(ImageNameName) ? reader.String(ImageNameName) : "Image";
+            ImportEmbeddedImage(reader.GenericArray<byte>(ImageBytesName),
+                reader.HasItem(ImageNameName) ? reader.String(ImageNameName) : "Image");
+        }
+
+        internal void ImportEmbeddedImage(byte[] bytes, string name)
+        {
+            ReleaseMapping();
+            embeddedImage = bytes == null ? null : (byte[])bytes.Clone();
+            imageName = name;
+            imageError = null;
+            pixels = null;
+            imageWidth = imageHeight = 0;
             if (embeddedImage == null) return;
             try
             {

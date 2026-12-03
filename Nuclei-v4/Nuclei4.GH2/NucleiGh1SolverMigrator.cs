@@ -26,26 +26,59 @@ namespace Nuclei4.GH2
             var rule = new Gh1MigrationRule(
                 Gh1Id.ToString("D"),
                 Gh2Id.ToString("D"),
-                new[] { (0, 4), (1, 0), (2, 1), (3, 7) },
-                new[] { (0, 1), (1, 0), (2, 3) });
-            rule.WithValue(2, new object[] { true }); // Preserve GH1's solve-on-solution behavior.
-            rule.WithValue(3, new object[] { false }); // No extra one-shot step.
-            rule.WithValue(5, new object[] { 100000 });
-            rule.WithValue(6, new object[] { false }); // Not paused after migration.
+                new[] { (0, 0), (1, 2), (2, 3), (3, 4) },
+                new[] { (0, 0), (1, 1), (2, 2) });
+            bool activeTimer = HasActiveTimerTargetingSolver(component.UnderlyingObject);
+            rule.WithValue(1, new object[] { activeTimer });
 
             bool? reset = ReadPersistentBoolean(component, 0);
             if (reset.HasValue)
-                rule.WithValue(4, new object[] { reset.Value });
+                rule.WithValue(0, new object[] { reset.Value });
 
             string[] savedSettings = ReadPersistentStrings(component, 3);
             if (savedSettings.Length > 0)
             {
                 var values = new object[savedSettings.Length];
                 for (int i = 0; i < savedSettings.Length; i++) values[i] = savedSettings[i];
-                rule.WithValue(7, values);
+                rule.WithValue(4, values);
             }
 
-            return ((IMigrateComponent)rule).Migrate(component);
+            IDocumentObject migrated = ((IMigrateComponent)rule).Migrate(component);
+            if (!(migrated is SolverGpu solver))
+                throw new InvalidOperationException("The GH1 solver did not migrate to its GH2 counterpart.");
+            solver.EnableGh1SolutionSemantics(!activeTimer);
+            return migrated;
+        }
+
+        private static bool HasActiveTimerTargetingSolver(object legacySolver)
+        {
+            if (legacySolver == null)
+                throw new InvalidOperationException("The GH1 solver is unavailable for timer migration.");
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            Type solverType = legacySolver.GetType();
+            object solverId = solverType.GetProperty("InstanceGuid", flags)?.GetValue(legacySolver);
+            object document = solverType.GetMethod("OnPingDocument", flags)?.Invoke(legacySolver, null);
+            object objects = document?.GetType().GetProperty("Objects", flags)?.GetValue(document);
+            if (!(solverId is Guid id) || !(objects is IEnumerable items))
+                throw new InvalidOperationException("The GH1 solver's document or identity is unavailable for timer migration.");
+            foreach (object item in items)
+            {
+                if (item?.GetType().FullName != "Grasshopper.Kernel.Special.GH_Timer") continue;
+                Type timerType = item.GetType();
+                if (!(timerType.GetProperty("TargetsRecursive", flags)?.GetValue(item) is IEnumerable targets))
+                    throw new InvalidOperationException("A GH1 timer's targets are unavailable for solver migration.");
+                foreach (object target in targets)
+                {
+                    if (!(target is Guid targetId) || targetId != id) continue;
+                    object locked = timerType.GetProperty("Locked", flags)?.GetValue(item);
+                    object manual = timerType.GetProperty("Manual", flags)?.GetValue(item);
+                    if (!(locked is bool isLocked) || !(manual is bool isManual))
+                        throw new InvalidOperationException("A targeting GH1 timer's state is unavailable for solver migration.");
+                    if (!isLocked && !isManual) return true;
+                    break;
+                }
+            }
+            return false;
         }
 
         private static string[] ReadPersistentStrings(IGH_Component component, int inputIndex)

@@ -8,6 +8,15 @@ namespace Nuclei4.GH2
 {
     internal static class Gh2DataAccess
     {
+        internal static System.Drawing.Color GetColour(IDataAccess access, int inputIndex)
+        {
+            // GH2 colour parameters contain Colour, not System.Drawing.Color.
+            // Asking IDataAccess for GDI directly silently returns no value.
+            if (access.GetItem(inputIndex, out Grasshopper2.Types.Colour.Colour colour))
+                return Grasshopper2.Extensions.ColourExtensionMethods.ToGdi(colour.ToEto());
+            return System.Drawing.Color.Empty;
+        }
+
         internal static VoxelField GetVoxelField(IDataAccess access, int inputIndex, double fallbackVoxelSize)
         {
             if (access == null) return null;

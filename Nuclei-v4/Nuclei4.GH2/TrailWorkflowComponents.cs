@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using Grasshopper2.Components;
 using Grasshopper2.Display;
 using Grasshopper2.Doc;
@@ -15,7 +16,7 @@ namespace Nuclei4.GH2
     [IoId("2144bc9a-024c-49d7-a47e-4d1ac6db38ee")]
     public sealed class ParticleTrailSettings : NucleiGh2Component
     {
-        public ParticleTrailSettings() : base(new Nomen("Particle Trail Settings", "Trail Settings", "Nuclei", "Particles")) { }
+        public ParticleTrailSettings() : base(new Nomen("Particle Trail Settings", "Particle Trail Settings", "Nuclei", "Particles")) { }
         public ParticleTrailSettings(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)
@@ -42,21 +43,23 @@ namespace Nuclei4.GH2
         static readonly Color DefaultOldColor = Color.FromArgb(255, 0, 180, 255);
         ParticleTrailPreviewDisplayFrame frame;
 
-        public ParticleTrailPreview() : base(new Nomen("Particle Trail Preview", "Trail Preview", "Nuclei", "Preview"))
+        public ParticleTrailPreview() : base(new Nomen("Particle Trail Preview", "Particle Trail Preview", "Nuclei", "Preview"))
         {
+            Gh2PlanarPreviewLayers.EnsureEnabled();
             DocumentChanged += OnDocumentChanged;
             DisplayChanged += OnDisplayChanged;
         }
 
-        public ParticleTrailPreview(IReader reader) : base(reader)
+        public ParticleTrailPreview(IReader reader) : base(Gh2ComponentNames.MatchPortName(reader, "in", 0, "Particle Group", "Particles"))
         {
+            Gh2PlanarPreviewLayers.EnsureEnabled();
             DocumentChanged += OnDocumentChanged;
             DisplayChanged += OnDisplayChanged;
         }
 
         protected override void AddInputs(InputAdder adder)
         {
-            adder.AddGeneric("Particle Group", "particles", "Particle group with solver trails.", Access.Item, Requirement.MayBeMissing);
+            adder.AddGeneric("Particles", "particles", "Particle group with solver trails.", Access.Item, Requirement.MayBeMissing);
             adder.AddNumber("Alpha", "alpha", "Trail opacity multiplier.", Gh2Input.Number(0.35), Access.Item, Requirement.MayBeMissing);
             adder.AddNumber("Depth Focus", "depth", "Camera-depth fading for 3D trail readability.", Gh2Input.Number(0.55), Access.Item, Requirement.MayBeMissing);
         }
@@ -125,13 +128,36 @@ namespace Nuclei4.GH2
 
         public override void DisplayFaces(Rhino.Display.DisplayPipeline pipeline, Guises guises, ref BoundingBox bounds)
         {
+            bounds = DisplayBounds();
+            if (HasPlanarFrame) return;
+            DrawFrame(pipeline, true);
+        }
+
+        internal bool HasPlanarFrame => frame != null && frame.HasPoint && frame.IsPlanar
+            && (frame.GpuFrame != null && frame.GpuFrame.IsValid
+                || Gh2PlanarPreviewLayers.HasPlanarVoxelBackground(Document));
+
+        internal void DrawFrame(Rhino.Display.DisplayPipeline pipeline, bool allowBackground)
+        {
             ParticleTrailPreviewDisplayFrame current = frame;
             if (pipeline == null || current == null || !current.HasPoint || Display == ObjectDisplay.Hidden) return;
-            bounds = current.ClippingBox;
+            if (current.IsPlanar && allowBackground && current.PlanarBackgroundPolygon?.Length >= 3 && ShouldDrawPlanarBackground())
+                pipeline.DrawPolygon(current.PlanarBackgroundPolygon ?? Array.Empty<Point3d>(), Color.Black, true);
             if (ParticleTrailD3DRenderer.TryDraw(InstanceId, pipeline, pipeline.Viewport, current)) return;
             if (current.CpuBatches == null) return;
             foreach (CpuParticleTrailPreviewBatch batch in current.CpuBatches)
                 if (batch?.Lines != null && batch.Lines.Length > 0) pipeline.DrawLines(batch.Lines, batch.Color, 1);
+        }
+
+        bool ShouldDrawPlanarBackground()
+        {
+            if (NucleiGpuDisplayManager.HasActivePlanarVoxelDensityPreview()) return false;
+            var documents = Document.AllDocuments.Where(d => d.State == DocumentState.Active && d.Display.Enabled);
+            var objects = documents.SelectMany(d => d.Objects.PrimaryAndSecondary).ToArray();
+            if (objects.OfType<Gh2VoxelPreviewComponent>().Any(v => v.HasVisiblePlanarGpuFrame)) return false;
+            ParticleTrailPreview first = objects.OfType<ParticleTrailPreview>().FirstOrDefault(t =>
+                t.Display != ObjectDisplay.Hidden && t.frame != null && t.frame.HasPoint && t.frame.IsPlanar);
+            return ReferenceEquals(first, this);
         }
 
         static ParticleTrailPreviewDisplayFrame BuildCpuFrame(ParticleList particles, double alpha)
@@ -165,13 +191,14 @@ namespace Nuclei4.GH2
                 segments++;
             }
             if (!hasPoint || segments == 0) return null;
+            bool planar = Gh2ParticlePreviewComponent.IsPlanarBounds(bounds);
             bounds.Inflate(Math.Max(Globals.voxelSize, 1.0));
             var batches = new List<CpuParticleTrailPreviewBatch>();
             foreach (KeyValuePair<int, List<Line>> item in groups)
                 batches.Add(new CpuParticleTrailPreviewBatch { Lines = item.Value.ToArray(), Color = colors[item.Key] });
             return new ParticleTrailPreviewDisplayFrame
             {
-                CpuBatches = batches.ToArray(), ClippingBox = bounds, HasPoint = true
+                CpuBatches = batches.ToArray(), ClippingBox = bounds, HasPoint = true, IsPlanar = planar
             };
         }
 

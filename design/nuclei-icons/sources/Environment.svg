@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Construct Voxels — normal</title><desc>Perforated voxel lattice. Nuclei GH2 family study inspired by approved Solver B. All paints are semantic roles.</desc>
+<rect x="1.7" y="1.7" width="20.6" height="20.6" fill="gh:AnalysisShine" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 8.566666666666666 1.7 L 8.566666666666666 22.3 M 1.7 8.566666666666666 L 22.3 8.566666666666666 M 15.433333333333334 1.7 L 15.433333333333334 22.3 M 1.7 15.433333333333334 L 22.3 15.433333333333334" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<path d="M 2.6 2.6 L 7.699999999999999 2.6 L 6.499999999999999 3.2 L 3.2 3.2 L 3.2 6.1 L 2.6 7.199999999999999 Z" fill="gh:Shine"/>
+</svg>

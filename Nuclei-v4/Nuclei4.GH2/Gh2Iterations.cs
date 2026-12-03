@@ -10,7 +10,7 @@ namespace Nuclei4.GH2
     public sealed class Gh2Iterations : NucleiGh2Component
     {
         public Gh2Iterations()
-            : base(new Nomen("Nuclei4 Solver Iterations", "Iterations", "Nuclei", "Solver")) { }
+            : base(new Nomen("Solver Iterations", "Iterations", "Nuclei", "Solver")) { }
         public Gh2Iterations(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)

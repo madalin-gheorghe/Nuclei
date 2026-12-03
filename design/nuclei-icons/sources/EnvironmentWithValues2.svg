@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Define Voxel Values — normal</title><desc>Scalar values in a four-cell voxel field. Semantic GH2 colours, Consolas Bold numeral outlines where present.</desc>
+<rect x="1.7" y="1.7" width="20.6" height="20.6" fill="gh:AnalysisShine" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 12 1.7 L 12 22.3 M 1.7 12 L 22.3 12" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="4.85" y="4.85" width="4" height="4" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="15.149999999999999" y="4.85" width="4" height="4" fill="gh:Analysis" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="4.85" y="15.149999999999999" width="4" height="4" fill="gh:Analysis" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="15.149999999999999" y="15.149999999999999" width="4" height="4" fill="gh:AnalysisDark" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<path d="M 2.6 2.6 L 10.799999999999999 2.6 L 9.6 3.2 L 3.2 3.2 L 3.2 6.300000000000001 L 2.6 7.4 Z" fill="gh:Shine"/>
+</svg>

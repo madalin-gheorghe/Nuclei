@@ -18,10 +18,12 @@ namespace Nuclei4.GH2
     public sealed class Gh2ParticlePreviewComponent : NucleiGh2Component
     {
         ParticlePreviewDisplayFrame displayFrame;
+        bool planarFrame;
 
         public Gh2ParticlePreviewComponent()
             : base(new Nomen("Particle Preview", "Particle Preview", "Nuclei", "Preview"))
         {
+            Gh2PlanarPreviewLayers.EnsureEnabled();
             DocumentChanged += OnDocumentChanged;
             DisplayChanged += OnDisplayChanged;
             Parameters.Inputs.First().Inputs.ParameterRemoved += OnParticleSourceRemoved;
@@ -29,6 +31,7 @@ namespace Nuclei4.GH2
 
         public Gh2ParticlePreviewComponent(IReader reader) : base(reader)
         {
+            Gh2PlanarPreviewLayers.EnsureEnabled();
             DocumentChanged += OnDocumentChanged;
             DisplayChanged += OnDisplayChanged;
             Parameters.Inputs.First().Inputs.ParameterRemoved += OnParticleSourceRemoved;
@@ -36,8 +39,8 @@ namespace Nuclei4.GH2
 
         protected override void AddInputs(InputAdder adder)
         {
-            adder.AddGeneric("Particle Group", "Particles", "V4 particle group to preview.", Access.Item, Requirement.MustExist);
-            adder.AddNumber("Point Size", "Size", "Particle display size in pixels.", Gh2Input.Number(2), Access.Item, Requirement.MayBeMissing);
+            adder.AddGeneric("Particles", "particles", "V4 particles to preview.", Access.Item, Requirement.MustExist);
+            adder.AddNumber("Point Size", "size", "Particle display size in pixels.", Gh2Input.Number(2), Access.Item, Requirement.MayBeMissing);
         }
 
         protected override void AddOutputs(OutputAdder adder)
@@ -53,7 +56,7 @@ namespace Nuclei4.GH2
                 ClearFrame();
                 return;
             }
-            displayFrame = CreateDisplayFrame(particles, pointSize);
+            displayFrame = CreateDisplayFrame(particles, pointSize, out planarFrame);
             if (displayFrame == null)
             {
                 ParticlePreviewD3DRenderer.Unregister(InstanceId);
@@ -69,10 +72,20 @@ namespace Nuclei4.GH2
 
         public override void DisplayFaces(Rhino.Display.DisplayPipeline pipeline, Guises guises, ref BoundingBox bounds)
         {
+            bounds = DisplayBounds();
+            if (HasPlanarFrame) return;
+            DrawFrame(pipeline);
+        }
+
+        internal bool HasPlanarFrame => planarFrame && displayFrame != null && displayFrame.HasPoint
+            && (displayFrame.GpuFrame != null && displayFrame.GpuFrame.IsValid
+                || Gh2PlanarPreviewLayers.HasPlanarVoxelBackground(Document));
+
+        internal void DrawFrame(Rhino.Display.DisplayPipeline pipeline)
+        {
             ParticlePreviewDisplayFrame frame = displayFrame;
             if (pipeline == null || Display == ObjectDisplay.Hidden || frame == null || !frame.HasPoint) return;
 
-            bounds = frame.ClippingBox;
             if (ParticlePreviewD3DRenderer.TryDraw(InstanceId, pipeline, pipeline.Viewport, frame)) return;
 
             if (frame.SlimePointCloud != null && frame.SlimePointCloud.Count > 0)
@@ -91,11 +104,13 @@ namespace Nuclei4.GH2
             }
         }
 
-        static ParticlePreviewDisplayFrame CreateDisplayFrame(ParticleList particles, double pointSize)
+        static ParticlePreviewDisplayFrame CreateDisplayFrame(ParticleList particles, double pointSize, out bool planar)
         {
+            planar = false;
             GpuParticlePreviewFrame gpuFrame = particles?.GetGpuPreviewFrame();
             if (gpuFrame != null && gpuFrame.IsValid)
             {
+                planar = gpuFrame.ResX == 1 || gpuFrame.ResY == 1 || gpuFrame.ResZ == 1;
                 return new ParticlePreviewDisplayFrame
                 {
                     GpuFrame = gpuFrame,
@@ -149,6 +164,7 @@ namespace Nuclei4.GH2
             }
 
             if (!hasPoint) return null;
+            planar = IsPlanarBounds(clippingBox);
             clippingBox.Inflate(Math.Max(Globals.voxelSize, 1.0));
 
             return new ParticlePreviewDisplayFrame
@@ -164,6 +180,7 @@ namespace Nuclei4.GH2
         void ClearFrame()
         {
             displayFrame = null;
+            planarFrame = false;
             ParticlePreviewD3DRenderer.Unregister(InstanceId);
         }
 
@@ -171,6 +188,9 @@ namespace Nuclei4.GH2
         {
             ClearFrame();
         }
+
+        internal static bool IsPlanarBounds(BoundingBox box) => box.IsValid &&
+            (box.Max.X - box.Min.X < 1e-9 || box.Max.Y - box.Min.Y < 1e-9 || box.Max.Z - box.Min.Z < 1e-9);
 
         void OnDisplayChanged(object sender, EventArgs e)
         {

@@ -45,7 +45,7 @@ namespace Nuclei4.GH2
         bool lastUpdateValue;
 
         public Gh2VolumeToMesh()
-            : base(new Nomen("Nuclei4 to Dendro Volume", "Volume", "Nuclei", "Voxels"))
+            : base(new Nomen("To Dendro Volume", "To Dendro Volume", "Nuclei", "Voxels"))
         {
             DocumentChanged += OnDocumentChanged;
         }

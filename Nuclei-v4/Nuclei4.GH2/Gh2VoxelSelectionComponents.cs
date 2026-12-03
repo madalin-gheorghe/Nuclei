@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Eto.Forms;
 using Grasshopper2.Components;
 using Grasshopper2.Doc;
 using Grasshopper2.Parameters;
@@ -12,20 +13,45 @@ using Nuclei4;
 
 namespace Nuclei4.GH2
 {
-    public abstract class Gh2VoxelMergeComponent : NucleiGh2Component
+    public abstract class Gh2VoxelMergeComponent : NucleiGh2Component, IContextMenuAware
     {
+        static readonly Name MergeModeKey = new Name("MergeMode");
+        VoxelGridMergeMode mergeMode;
+        string modeUpgradeIssue;
         VoxelGridData[] cachedInputs;
         VoxelGridMergeMode cachedMode;
         VoxelField cachedOutput;
 
         protected Gh2VoxelMergeComponent(Nomen nomen) : base(nomen) { }
-        protected Gh2VoxelMergeComponent(IReader reader) : base(reader) { }
+        protected Gh2VoxelMergeComponent(IReader reader)
+            : this(Gh2ModeMenu.Upgrade(reader, "Merge Mode", MergeModeKey, 0), true) { }
+        private Gh2VoxelMergeComponent(IReader reader, bool prepared) : base(reader)
+        {
+            SetMergeMode(reader.TryRead(MergeModeKey, 0));
+            modeUpgradeIssue = reader.TryRead(Gh2ModeMenu.UpgradeIssueKey, "");
+        }
+        internal void SetMergeMode(int mode)
+        {
+            mergeMode = mode == 1 ? VoxelGridMergeMode.Minimum : mode == 2 ? VoxelGridMergeMode.Maximum : VoxelGridMergeMode.Average;
+            modeUpgradeIssue = null;
+        }
+        public override void Store(IWriter writer)
+        {
+            writer.Integer32(MergeModeKey, (int)mergeMode);
+            if (!string.IsNullOrEmpty(modeUpgradeIssue)) writer.String(Gh2ModeMenu.UpgradeIssueKey, modeUpgradeIssue);
+            base.Store(writer);
+        }
+        public void AppendToMenu(ContextMenu menu) => Gh2ModeMenu.Append(menu, (int)mergeMode, new[] { 1, 2, 0 }, mode =>
+        {
+            SetMergeMode(mode);
+            if (Document != null && SolutionServer.EnableSolutions) Document.Solution.DelayedExpire(this);
+            else Expire();
+        });
 
         protected override void AddInputs(InputAdder adder)
         {
             adder.AddGeneric("Voxel", "V1", "Voxel field input.", Access.Item);
             adder.AddGeneric("Voxel", "V2", "Voxel field input.", Access.Item);
-            adder.AddInteger("Merge Mode", "Mode", "V4 merge mode: Average=0, Minimum=1, Maximum=2.", Gh2Input.Integer(0), Access.Item, Requirement.MayBeMissing);
         }
 
         protected override void AddOutputs(OutputAdder adder)
@@ -35,41 +61,42 @@ namespace Nuclei4.GH2
 
         public override bool CanCreateParameter(Side side, int index)
         {
-            return side == Side.Input && index == Parameters.Inputs.Count() - 1;
+            return side == Side.Input && index >= 0 && index <= Parameters.Inputs.Count();
         }
 
         public override bool CanRemoveParameter(Side side, int index)
         {
-            int modeIndex = Parameters.Inputs.Count() - 1;
-            return side == Side.Input && Parameters.Inputs.Count() > 3 && index >= 0 && index < modeIndex;
+            return side == Side.Input && Parameters.Inputs.Count() > 2 && index >= 0 && index < Parameters.Inputs.Count();
         }
 
         public override void DoCreateParameter(Side side, int index, ActionList undo)
         {
-            if (side != Side.Input || index != Parameters.Inputs.Count() - 1) return;
-            int portNumber = index + 1;
+            if (!CanCreateParameter(side, index)) return;
+            int portNumber = Parameters.Inputs.Count() + 1;
             var parameter = new GenericParameter("Voxel", "V" + portNumber, "Voxel field input.", Access.Item);
+            parameter.Requirement = Requirement.MayBeMissing;
             parameter.UserName = parameter.DisplayName;
             Parameters.AddInput(parameter, index, undo);
         }
 
         public override void DoRemoveParameter(Side side, int index, ActionList undo)
         {
-            int modeIndex = Parameters.Inputs.Count() - 1;
-            if (side == Side.Input && Parameters.Inputs.Count() > 3 && index >= 0 && index < modeIndex)
+            if (CanRemoveParameter(side, index))
                 Parameters.RemoveInput(index, undo);
         }
 
         protected override void Process(IDataAccess access)
         {
-            int modeIndex = Parameters.Inputs.Count() - 1;
-            access.GetItem(modeIndex, out int modeValue);
-            VoxelGridMergeMode mode = modeValue == 1 ? VoxelGridMergeMode.Minimum
-                : modeValue == 2 ? VoxelGridMergeMode.Maximum : VoxelGridMergeMode.Average;
+            if (!string.IsNullOrEmpty(modeUpgradeIssue))
+            {
+                access.AddError(modeUpgradeIssue, "Select a fixed merge rule from the component menu after reviewing the old connection.");
+                return;
+            }
+            VoxelGridMergeMode mode = mergeMode;
 
             var fields = new List<VoxelField>();
             var data = new List<VoxelGridData>();
-            for (int i = 0; i < modeIndex; i++)
+            for (int i = 0; i < Parameters.Inputs.Count(); i++)
             {
                 VoxelField field = Gh2DataAccess.GetVoxelField(access, i, Globals.voxelSize);
                 if (field == null) continue;
@@ -114,7 +141,7 @@ namespace Nuclei4.GH2
     public sealed class Gh2VoxelSelectionIntersection : Gh2VoxelMergeComponent
     {
         public Gh2VoxelSelectionIntersection()
-            : base(new Nomen("Voxel Selection Intersection", "Voxel Intersection", "Nuclei", "Environment")) { }
+            : base(new Nomen("Voxel Selection Intersection", "Voxel Selection Intersection", "Nuclei", "Environment")) { }
         public Gh2VoxelSelectionIntersection(IReader reader) : base(reader) { }
 
         private protected override VoxelGridData Combine(IList<VoxelGridData> inputs, VoxelGridMergeMode mode)
@@ -125,7 +152,7 @@ namespace Nuclei4.GH2
     public sealed class Gh2VoxelSelectionUnion : Gh2VoxelMergeComponent
     {
         public Gh2VoxelSelectionUnion()
-            : base(new Nomen("Voxel Selection Union", "Voxel Union", "Nuclei", "Environment")) { }
+            : base(new Nomen("Voxel Selection Union", "Voxel Selection Union", "Nuclei", "Environment")) { }
         public Gh2VoxelSelectionUnion(IReader reader) : base(reader) { }
 
         private protected override VoxelGridData Combine(IList<VoxelGridData> inputs, VoxelGridMergeMode mode)
@@ -140,7 +167,7 @@ namespace Nuclei4.GH2
         VoxelField cachedOutput;
 
         public Gh2VoxelSelectionDifference()
-            : base(new Nomen("Voxel Selection Difference", "Voxel Difference", "Nuclei", "Environment")) { }
+            : base(new Nomen("Voxel Selection Difference", "Voxel Selection Difference", "Nuclei", "Environment")) { }
         public Gh2VoxelSelectionDifference(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)

@@ -1,0 +1,6 @@
+const fs=require('fs'),path=require('path');
+const repo=path.resolve(__dirname,'../..'),system=path.join(repo,'design/nuclei-icons'),family=JSON.parse(fs.readFileSync(path.join(system,'approved-family.json'),'utf8')),tokens=JSON.parse(fs.readFileSync(path.join(system,'tokens.json'),'utf8'));
+const image=p=>'data:image/svg+xml;base64,'+fs.readFileSync(path.join(repo,p)).toString('base64');
+const icons=family.icons.map(i=>({id:i.id,name:i.name,section:i.section,images:{light:image(i.previews.light),dark:image(i.previews.dark)}}));
+const examples=[['Voxel extractor','example-voxel','ExampleVoxelPosition'],['Particle extractor','example-particle','ExampleParticleCount'],['Preview','example-preview','ExamplePreview'],['Grid','example-grid','ExampleGrid']].map(([name,dir,id])=>({name,images:Object.fromEntries(['light','dark'].map(theme=>[theme,image('docs/gh2-icon-design-system-checks/'+dir+'/'+id+'.'+theme+'.svg')]))}));
+const target=path.join(repo,'docs/nuclei-icon-design-system.html'),html=fs.readFileSync(path.join(__dirname,'guide.template.html'),'utf8').replace('__DATA__',JSON.stringify({icons,examples,tokens}));if(Buffer.byteLength(html)>1e6)throw Error('Guide exceeds inline limit');fs.writeFileSync(target,html);console.log('Built design-system guide: '+Buffer.byteLength(html)+' bytes.');

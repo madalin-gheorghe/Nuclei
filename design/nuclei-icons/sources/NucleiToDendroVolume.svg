@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>To Dendro Volume — refined</title><desc>Accepted hexagon with the original Normal pink cube palette and square-front, 45-degree-depth perspective. Exact extraction arrow retained.</desc>
+<path d="M 6 1.4 L 14.7 1.4 C 15.7 1.4 16.4 2 17 3 L 20.5 9.1 C 21.1 10.1 21.1 11.1 20.5 12.1 L 17 18.2 C 16.4 19.2 15.7 19.8 14.7 19.8 L 6 19.8 C 5 19.8 4.3 19.2 3.7 18.2 L .8 12.1 C .2 11.1 .2 10.1 .8 9.1 L 3.7 3 C 4.3 2 5 1.4 6 1.4 Z" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 5.0634 6.9756 L 14.1244 6.9756 L 14.1244 16.0366 L 5.0634 16.0366 Z" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 5.0634 6.9756 L 6.8756 5.1634 L 15.9366 5.1634 L 14.1244 6.9756 Z" fill="gh:AnalysisShine" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 14.1244 6.9756 L 15.9366 5.1634 L 15.9366 14.2244 L 14.1244 16.0366 Z" fill="gh:Analysis" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 14.6 18.1 C 15.6 19.1 17.1 19.5 18.8 19.5 L 18.8 17.4 C 20.1 17.9 21.8 19.4 23 20.6 C 21.8 21.8 20.1 22.9 18.8 23.2 L 18.8 21.5 C 16.1 21.6 14.2 20.8 12.9 19.8 Z" fill="gh:Analysis" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 6.2 2.3 L 13.7 2.3 L 12.5 2.95 L 6.6 2.95 L 5.3 4.4 L 4.5 4.7 Z" fill="gh:Shine"/>
+<path d="M 5.8 7.7 L 10.2 7.7 L 9 8.3 L 6.3999999999999995 8.3 L 6.3999999999999995 10.3 L 5.8 11.4 Z" fill="gh:Shine"/>
+<path d="M 14.9 8.2 L 14.9 12.2" fill="none" stroke="gh:Shine" stroke-width="0.5"/>
+</svg>

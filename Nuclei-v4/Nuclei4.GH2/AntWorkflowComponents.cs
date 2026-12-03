@@ -54,7 +54,7 @@ namespace Nuclei4.GH2
             access.GetItem(5, out double rotationAngle);
             access.GetItem(6, out double deposit);
             access.GetItem(7, out double wander);
-            access.GetItem(8, out Color color);
+            Color color = Gh2DataAccess.GetColour(access, 8);
             if (color.IsEmpty) color = DefaultColor;
 
             var group = new ParticleGroup(speed, sensorDistance, (int)Math.Floor(sensorAngle),
@@ -111,14 +111,14 @@ namespace Nuclei4.GH2
     [IoId("6635fd68-8228-4c3d-9a23-55c33a79a02b")]
     public sealed class Gh2ParticleSettingsAntSlime : NucleiGh2Component
     {
-        public Gh2ParticleSettingsAntSlime() : base(new Nomen("Particle Settings Slime Ant Interaction", "Slime Ant Interaction", "Nuclei", "Particles")) { }
+        public Gh2ParticleSettingsAntSlime() : base(new Nomen("Particle Settings Slime Ant Interaction", "Particle Settings Slime Ant Interaction", "Nuclei", "Particles")) { }
         public Gh2ParticleSettingsAntSlime(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)
         {
-            adder.AddNumber("Slime to Ant Food", "slime ~ antFood", "Interaction between slime particles and ant food pheromones.", Gh2Input.Number(0.5), Access.Item, Requirement.MustExist);
-            adder.AddNumber("Slime to Ant Base", "slime ~ antBase", "Interaction between slime particles and ant base pheromones.", Gh2Input.Number(0.5), Access.Item, Requirement.MustExist);
-            adder.AddNumber("Ant to Slime", "ant ~ slime", "Interaction between ant particles and slime chemoattractants.", Gh2Input.Number(0.5), Access.Item, Requirement.MustExist);
+            adder.AddNumber("Slime -> Ant Food", "slime ~ antFood", "Interaction between slime particles and ant food pheromones.", Gh2Input.Number(0.5), Access.Item, Requirement.MustExist);
+            adder.AddNumber("Slime -> Ant Base", "slime ~ antBase", "Interaction between slime particles and ant base pheromones.", Gh2Input.Number(0.5), Access.Item, Requirement.MustExist);
+            adder.AddNumber("Ant -> Slime", "ant ~ slime", "Interaction between ant particles and slime chemoattractants.", Gh2Input.Number(0.5), Access.Item, Requirement.MustExist);
         }
 
         protected override void AddOutputs(OutputAdder adder)

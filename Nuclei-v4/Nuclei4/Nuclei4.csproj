@@ -32,6 +32,10 @@
 		<ProjectReference Include="..\Nuclei4.Gpu.D3D11\Nuclei4.Gpu.D3D11.csproj" />
 		<ProjectReference Include="..\Nuclei4.Display.Abstractions\Nuclei4.Display.Abstractions.csproj" />
 		<ProjectReference Include="..\Nuclei4.Display.D3D11\Nuclei4.Display.D3D11.csproj" />
+		<!-- Restore the shader compiler as a build tool, without referencing its .NET 8 assembly. -->
+		<ProjectReference Include="..\tools\Nuclei.ShaderCompiler\Nuclei.ShaderCompiler.csproj"
+			ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true"
+			SetTargetFramework="TargetFramework=net8.0-windows" SetConfiguration="Configuration=Release" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -86,11 +90,7 @@
 		<GpuDensityRendererSource Condition="Exists('$(MSBuildProjectDirectory)\..\Nuclei4.Display.D3D11\GpuDensityFieldD3DRenderer.cs')">$(MSBuildProjectDirectory)\..\Nuclei4.Display.D3D11\GpuDensityFieldD3DRenderer.cs</GpuDensityRendererSource>
 	</PropertyGroup>
 
-	<Target Name="CompileGpuShaders" BeforeTargets="PrepareResources">
-		<MSBuild Projects="$(MSBuildProjectDirectory)\..\tools\Nuclei.ShaderCompiler\Nuclei.ShaderCompiler.csproj" Targets="Build"
-			Properties="Configuration=Release;TargetFramework=net8.0-windows"
-			RemoveProperties="RuntimeIdentifier;SelfContained;TargetFrameworkIdentifier;TargetFrameworkVersion"
-			BuildInParallel="false" />
+	<Target Name="CompileGpuShaders" BeforeTargets="PrepareResources" DependsOnTargets="ResolveProjectReferences">
 		<Exec Command="dotnet &quot;$(MSBuildProjectDirectory)\..\tools\Nuclei.ShaderCompiler\bin\Release\net8.0-windows\Nuclei.ShaderCompiler.dll&quot; &quot;$(GpuSolverSource)&quot; &quot;$(GpuDensityRendererSource)&quot; &quot;$(MSBuildProjectDirectory)\$(IntermediateOutputPath)GpuShaders&quot;" />
 	</Target>
 
@@ -99,7 +99,8 @@
 		<StartProgram>C:\Program Files\Rhino 9 WIP\System\Rhino.exe</StartProgram>
 	</PropertyGroup>
 
-	<Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(SkipGrasshopperInstall)' != 'true'">
+	<Target Name="InstallToGrasshopper" AfterTargets="PostBuildEvent"
+		Condition="'$(InstallToGrasshopper)' == 'true' and '$(SkipGrasshopperInstall)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
 		<ItemGroup>
 			<GrasshopperLibraryFiles Include="$(TargetPath)" />
 			<GrasshopperLibraryFiles Include="$(TargetDir)Nuclei4.*.dll" />

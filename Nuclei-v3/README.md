@@ -59,8 +59,11 @@ Deleted target references saved inside a trigger do not prevent it from pausing.
 
 ## Build
 
-Open `Nuclei-v3.sln`, or validate without installing into Grasshopper:
+Open `Nuclei-v3.sln`, or build from `Nuclei-v3`. Builds leave Grasshopper Libraries untouched by default:
 
 ```powershell
 dotnet build .\Nuclei3\Nuclei3.csproj -c Release -f net7.0-windows -p:SkipGrasshopperInstall=true
 ```
+
+For intentional local deployment, select one target framework and pass
+`-p:InstallToGrasshopper=true` without `SkipGrasshopperInstall`.

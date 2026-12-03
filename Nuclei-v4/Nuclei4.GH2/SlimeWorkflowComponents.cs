@@ -32,8 +32,8 @@ namespace Nuclei4.GH2
         int x = 100, y = 100, z = 1;
         Box? previewBounds;
 
-        public ConstructVoxels() : base(new Nomen("Construct Voxels", "Voxels", "Nuclei", "Environment")) { }
-        public ConstructVoxels(IReader reader) : base(reader) { }
+        public ConstructVoxels() : base(new Nomen("Construct Voxels", "Construct Voxels", "Nuclei", "Environment")) { }
+        public ConstructVoxels(IReader reader) : base(Gh2ComponentNames.MatchPortName(reader, "out", 0, "Voxel Field", "Output Voxels")) { }
 
         protected override void BeforeProcess(Solution solution)
         {
@@ -75,7 +75,7 @@ namespace Nuclei4.GH2
             a.AddInteger("Y Voxels", "yVoxels", "Voxel count along Y.", Gh2Input.Integer(100), Access.Item, Requirement.MustExist);
             a.AddInteger("Z Voxels", "zVoxels", "Voxel count along Z.", Gh2Input.Integer(1), Access.Item, Requirement.MustExist);
         }
-        protected override void AddOutputs(OutputAdder a) => a.AddGeneric("Voxel Field", "voxels", "Voxel field.", Access.Item);
+        protected override void AddOutputs(OutputAdder a) => a.AddGeneric("Output Voxels", "voxels", "Voxel field.", Access.Item);
         protected override void Process(IDataAccess a)
         {
             a.GetItem(0, out double s); a.GetItem(1, out int rx); a.GetItem(2, out int ry); a.GetItem(3, out int rz);
@@ -112,7 +112,7 @@ namespace Nuclei4.GH2
         Color lastColor;
         Point3d[] lastPoints;
 
-        public SlimeParticleGroup() : base(new Nomen("Slime Particle Group", "Slime", "Nuclei", "Particles"))
+        public SlimeParticleGroup() : base(new Nomen("Construct Slime Particles", "Construct Slime Particles", "Nuclei", "Particles"))
         {
             var colourInput = (Grasshopper2.Parameters.Standard.ColourParameter)Parameters.Inputs.ElementAt(9);
             colourInput.Set(new[] { Grasshopper2.Types.Colour.Colour.FromGdi(DefaultColor) });
@@ -133,7 +133,7 @@ namespace Nuclei4.GH2
         }
         protected override void AddOutputs(OutputAdder a)
         {
-            var output = a.AddGeneric("Particle Group", "particles", "V4 particle group.", Access.Item);
+            var output = a.AddGeneric("Output Particle Group", "particles", "V4 particle group.", Access.Item);
             output.Modifiers = output.Modifiers.WithFlatten();
         }
         protected override void Process(IDataAccess a)
@@ -142,7 +142,7 @@ namespace Nuclei4.GH2
             Point3d[] points = Gh2DataAccess.GetTwigItems<Point3d>(a, 1);
             a.GetItem(2, out int count); a.GetItem(3, out double speed); a.GetItem(4, out double distance);
             a.GetItem(5, out double sensorAngle); a.GetItem(6, out double rotation); a.GetItem(7, out double deposit);
-            a.GetItem(8, out double wander); a.GetItem(9, out Color color);
+            a.GetItem(8, out double wander); Color color = Gh2DataAccess.GetColour(a, 9);
             if (color.IsEmpty) color = DefaultColor;
             count = Math.Max(0, count);
             if (!SameInputs(voxels, points, count, speed, distance, sensorAngle, rotation, deposit, wander, color))
@@ -174,7 +174,12 @@ namespace Nuclei4.GH2
     [IoId("9f63ca61-2b39-45d0-a00e-70d4dd7f391a")]
     public sealed class SolverGpu : NucleiGh2Component
     {
+        static readonly Name Gh1SolutionSemanticsKey = new Name("Gh1SolutionSemantics");
         static readonly SemaphoreSlim GpuContextGate = new SemaphoreSlim(1, 1);
+        bool gh1SolutionSemantics;
+        bool gh1ExternalSolutions;
+        string interfaceUpgradeIssue;
+        Grasshopper2.Parameters.Standard.IntegerParameter legacyMaximum;
         IGh2GpuBackend engine;
         Gh2GpuSolverOutputSink sink;
         SolverGpuInputSnapshot snapshot;
@@ -191,6 +196,15 @@ namespace Nuclei4.GH2
         int lastParticleSyncIteration;
         int lastVoxelSyncIteration;
         bool runAfterSolution;
+        readonly object continuationGate = new object();
+        Solution pendingContinuation;
+        Document continuationDocument;
+        int continuationVersion;
+        System.Threading.Timer continuationTimer;
+        int queuedContinuationVersion;
+        const double ContinuationIntervalMilliseconds = 1000.0 / 30.0;
+        readonly System.Diagnostics.Stopwatch continuationClock = System.Diagnostics.Stopwatch.StartNew();
+        double nextContinuationMilliseconds;
         bool particleGpuPreviewEnabled;
         bool particleGpuTrailPreviewEnabled;
         int particleGpuTrailPreviewSize;
@@ -198,41 +212,63 @@ namespace Nuclei4.GH2
         string gpuFaultMessage;
         string gpuFaultStatus;
 
-        public SolverGpu() : base(new Nomen("Solver GPU", "GPU Solver", "Nuclei", "Simulation")) { Threading = ThreadingState.SingleThreaded; DocumentChanged += OnDocumentChanged; }
-        public SolverGpu(IReader reader) : base(reader) { Threading = ThreadingState.SingleThreaded; DocumentChanged += OnDocumentChanged; }
+        public SolverGpu() : base(new Nomen("Solver GPU", "GPU Solver", "Nuclei", "Solver")) { Threading = ThreadingState.SingleThreaded; DocumentChanged += OnDocumentChanged; }
+        public SolverGpu(IReader reader) : this(Gh2SolverArchiveUpgrade.Prepare(reader), true) { }
+        private SolverGpu(IReader reader, bool prepared) : base(reader)
+        {
+            gh1SolutionSemantics = reader.TryRead(Gh1SolutionSemanticsKey, false);
+            gh1ExternalSolutions = reader.TryRead(new Name("Gh1ExternalSolutions"), false);
+            interfaceUpgradeIssue = reader.TryRead(new Name("InterfaceUpgradeIssue"), "");
+            if (reader.HasNode(new Name("LegacyMaximum")))
+                legacyMaximum = new Grasshopper2.Parameters.Standard.IntegerParameter(reader.FindReader(new Name("LegacyMaximum")));
+            Threading = ThreadingState.SingleThreaded; DocumentChanged += OnDocumentChanged;
+        }
+        internal void EnableGh1SolutionSemantics(bool externalSolutions) { gh1SolutionSemantics = true; gh1ExternalSolutions = externalSolutions; }
+        public override void Store(IWriter writer)
+        {
+            if (gh1SolutionSemantics) writer.Boolean(Gh1SolutionSemanticsKey, true);
+            if (gh1ExternalSolutions) writer.Boolean(new Name("Gh1ExternalSolutions"), true);
+            if (!string.IsNullOrEmpty(interfaceUpgradeIssue)) writer.String(new Name("InterfaceUpgradeIssue"), interfaceUpgradeIssue);
+            if (legacyMaximum != null) writer.Storable(new Name("LegacyMaximum"), legacyMaximum);
+            base.Store(writer);
+        }
         protected override void AddInputs(InputAdder a)
         {
-            a.AddGeneric("Voxel Field", "voxels", "Input voxel field.", Access.Item, Requirement.MayBeMissing);
-            var particleGroups = a.AddGeneric("Particle Groups", "particles", "Input slime particle groups.", Access.Tree, Requirement.MayBeMissing);
-            particleGroups.Modifiers = particleGroups.Modifiers.WithFlatten();
-            a.AddBoolean("Run", "run", "Advance one step on each solution while true.", Access.Item, Requirement.MayBeMissing);
-            a.AddBoolean("Step", "step", "Advance one step on this solution.", Access.Item, Requirement.MayBeMissing);
             a.AddBoolean("Reset", "reset", "Reset the GPU session from current inputs.", Access.Item, Requirement.MayBeMissing);
-            a.AddInteger("Maximum Iterations", "Max", "Stop stepping at this iteration count.", Gh2Input.Integer(100000), Access.Item, Requirement.MayBeMissing);
-            a.AddBoolean("Pause", "Pause", "Pause continuous Run while retaining the GPU session.", Access.Item, Requirement.MayBeMissing);
+            a.AddBoolean("Run", "run", "Run continuously; false holds the current state. Migrated external-solution graphs advance once per external solution.", Access.Item, Requirement.MayBeMissing);
+            a.AddGeneric("Voxels", "voxels", "Input voxel field.", Access.Item, Requirement.MayBeMissing);
+            var particleGroups = a.AddGeneric("Particles", "particles", "Input particle groups.", Access.Tree, Requirement.MayBeMissing);
+            particleGroups.Modifiers = particleGroups.Modifiers.WithFlatten();
             var settings = a.AddText("Solver Settings", "settings", "V4 solver settings strings.", Access.Tree, Requirement.MayBeMissing);
             settings.Modifiers = settings.Modifiers.WithFlatten();
         }
         protected override void AddOutputs(OutputAdder a)
         {
-            a.AddGeneric("Voxel Field", "voxels", "Solver voxel field output.", Access.Item);
-            a.AddGeneric("Particles", "particles", "V4 aggregate particle list output.", Access.Item);
-            a.AddInteger("Iteration", "iteration", "Completed solver steps.", Access.Item);
-            a.AddText("Status", "status", "Current GPU session status.", Access.Item);
+            a.AddGeneric("Output Particles", "particles", "V4 aggregate particle list output.", Access.Item);
+            a.AddGeneric("Output Voxels", "voxels", "Solver voxel field output.", Access.Item);
+            a.AddText("GPU Status", "status", "Current GPU session status and iteration.", Access.Item);
         }
         protected override void Process(IDataAccess a)
         {
             a.Solution.Token.ThrowIfCancellationRequested();
-            VoxelField voxels = Gh2DataAccess.GetVoxelField(a, 0, Globals.voxelSize);
-            ParticleGroup[] particles = Gh2DataAccess.GetTreeItems<ParticleGroup>(a, 1);
-            a.GetItem(2, out bool run); a.GetItem(3, out bool step);
+            if (!string.IsNullOrEmpty(interfaceUpgradeIssue) || legacyMaximum != null)
+            {
+                string issue = legacyMaximum != null ? "Upgrading Max to Solver Iterations; waiting for document load." : interfaceUpgradeIssue;
+                Label = "Upgrade required\nIteration: " + iteration;
+                a.SetItem(2, "Upgrade required\nIteration: " + iteration + "\n" + issue);
+                a.AddError(issue, "Original controls were not reconnected to other ports. Review this graph and replace the solver where removed controls cannot be translated.");
+                runAfterSolution = false;
+                return;
+            }
+            VoxelField voxels = Gh2DataAccess.GetVoxelField(a, 2, Globals.voxelSize);
+            ParticleGroup[] particles = Gh2DataAccess.GetTreeItems<ParticleGroup>(a, 3);
+            a.GetItem(1, out bool run);
             bool reset = true;
-            if (a.GetItem(4, out bool resetInput)) reset = resetInput;
-            a.GetItem(5, out int maxIterations); a.GetItem(6, out bool pause);
-            string[] settingStrings = Gh2DataAccess.GetTreeItems<string>(a, 7);
-            maxIterations = Math.Max(0, maxIterations);
-            this.maxIterations = maxIterations;
+            if (a.GetItem(0, out bool resetInput)) reset = resetInput;
+            string[] settingStrings = Gh2DataAccess.GetTreeItems<string>(a, 4);
             SolverGpuSettings requestedSettings = SolverGpuSettings.FromStrings(settingStrings);
+            int maxIterations = Math.Max(0, requestedSettings.MaxIterations);
+            this.maxIterations = maxIterations;
             requestedSettings.MaxIterations = maxIterations;
             bool faultLatched = !string.IsNullOrEmpty(gpuFaultMessage) && !reset;
             bool resetNow = voxels != null
@@ -284,10 +320,14 @@ namespace Nuclei4.GH2
                 if (updateError != null)
                     LatchGpuFault("GPU particle settings update failed: " + updateError.Message, "GPU settings error");
             }
-            runAfterSolution = engine != null && gpuFaultMessage == null && run && !pause && iteration < maxIterations;
-            bool particleOutputDemanded = NeedsOutputData(Parameters.Outputs.ElementAt(1));
-            bool voxelOutputDemanded = NeedsOutputData(Parameters.Outputs.ElementAt(0));
-            if (engine != null && !resetNow && inputSettingsSupported && (runAfterSolution || step) && iteration < maxIterations)
+            // An explicit Run request also schedules migrated documents. The
+            // external-solution flag only supplies legacy single steps when
+            // Run is off; it must not suppress the user's continuous Run.
+            runAfterSolution = engine != null && gpuFaultMessage == null && run && !reset && iteration < maxIterations;
+            bool particleOutputDemanded = NeedsOutputData(Parameters.Outputs.ElementAt(0));
+            bool voxelOutputDemanded = NeedsOutputData(Parameters.Outputs.ElementAt(1));
+            bool stepAfterImplicitReset = gh1SolutionSemantics && resetNow && !reset;
+            if (engine != null && (!resetNow || stepAfterImplicitReset) && !reset && inputSettingsSupported && (run || gh1ExternalSolutions) && iteration < maxIterations)
             {
                 try
                 {
@@ -295,6 +335,14 @@ namespace Nuclei4.GH2
                     try
                     {
                         a.Solution.Token.ThrowIfCancellationRequested();
+                        if (stepAfterImplicitReset)
+                        {
+                            // GH1 enables visible preview passes before its
+                            // reset-and-step solution. The step itself creates
+                            // the first frame; refreshing here would dispatch
+                            // the same trail iteration twice and reset history.
+                            ConfigureGpuParticlePreviewPasses(false, false);
+                        }
                         settings.MaxIterations = maxIterations;
                         GpuStepDemand demand = GpuStepDemand.None;
                         if (particleOutputDemanded) demand |= GpuStepDemand.SynchronizeParticles;
@@ -314,7 +362,8 @@ namespace Nuclei4.GH2
                     LatchGpuFault("GPU solver failed: " + ex.Message, "GPU solver error");
                 }
             }
-            else if (engine != null && !resetNow && inputSettingsSupported) status = iteration >= maxIterations ? "Complete" : "Paused";
+            else if (engine != null && !resetNow && inputSettingsSupported) status = iteration >= maxIterations ? "Complete" : "Held";
+            else if (engine == null && gpuFaultMessage == null) status = "Ready";
             if (engine != null)
             {
                 try
@@ -343,21 +392,120 @@ namespace Nuclei4.GH2
             if (gpuFaultMessage != null)
             {
                 status = gpuFaultStatus + ": " + gpuFaultMessage;
-                Label = gpuFaultStatus;
                 a.AddError(gpuFaultMessage, "Press Reset to recreate the GPU session.");
             }
-            else Label = status;
-            a.SetItem(0, outputField ?? voxels);
-            a.SetItem(1, snapshot != null ? snapshot.Particles : new ParticleList());
-            a.SetItem(2, iteration);
-            a.SetItem(3, status);
+            Label = (gpuFaultStatus ?? status) + "\nIteration: " + iteration;
+            a.SetItem(0, snapshot != null ? snapshot.Particles : new ParticleList());
+            a.SetItem(1, outputField ?? voxels);
+            a.SetItem(2, status + "\nIteration: " + iteration);
         }
         protected override void PostProcess(Solution solution, FleetingCustomData customData)
         {
             base.PostProcess(solution, customData);
             if (!runAfterSolution || gpuFaultMessage != null || iteration >= maxIterations || Document == null || solution.Token.IsCancellationRequested) return;
-            Expire();
-            Document.Solution.Start(SolutionMode.Regular);
+            // Wait off the UI timer queue, then marshal only the actual graph
+            // continuation to the UI thread. No compute or Rhino work runs here.
+            lock (continuationGate)
+            {
+                pendingContinuation = solution;
+                continuationDocument = Document;
+                ++continuationVersion;
+                if (continuationTimer == null)
+                    continuationTimer = new System.Threading.Timer(QueueContinuation, null, Timeout.Infinite, Timeout.Infinite);
+                if (nextContinuationMilliseconds <= 0)
+                    nextContinuationMilliseconds = continuationClock.Elapsed.TotalMilliseconds + ContinuationIntervalMilliseconds;
+                ArmContinuationLocked();
+            }
+        }
+
+        void ArmContinuationLocked()
+        {
+            int delay = Math.Max(1, (int)Math.Ceiling(nextContinuationMilliseconds - continuationClock.Elapsed.TotalMilliseconds));
+            continuationTimer?.Change(delay, Timeout.Infinite);
+        }
+
+        void QueueContinuation(object state)
+        {
+            try { QueueContinuationCore(); }
+            catch (Exception ex)
+            {
+                lock (continuationGate)
+                {
+                    pendingContinuation = null;
+                    continuationDocument = null;
+                    queuedContinuationVersion = 0;
+                    nextContinuationMilliseconds = 0;
+                }
+                // Thread-pool exceptions must not escape and terminate Rhino.
+                if (Document != null) LatchGpuFault("GPU continuation dispatch failed: " + ex.Message, "GPU scheduling error");
+            }
+        }
+
+        void QueueContinuationCore()
+        {
+            int version;
+            lock (continuationGate)
+            {
+                Solution completed = pendingContinuation;
+                Document document = continuationDocument;
+                if (completed == null || document == null || document != Document || !runAfterSolution
+                    || completed.Token.IsCancellationRequested || completed.Phase == SolutionPhase.Cancelled
+                    || completed.Phase == SolutionPhase.Faulted || gpuFaultMessage != null || iteration >= maxIterations
+                    || !SolutionServer.EnableSolutions)
+                {
+                    pendingContinuation = null;
+                    continuationDocument = null;
+                    nextContinuationMilliseconds = 0;
+                    return;
+                }
+                if (completed.Phase != SolutionPhase.Completed || document.Solution.State.CurrentlyRunning != null
+                    || queuedContinuationVersion != 0)
+                {
+                    continuationTimer?.Change(1, Timeout.Infinite);
+                    return;
+                }
+                if (continuationClock.Elapsed.TotalMilliseconds < nextContinuationMilliseconds)
+                {
+                    ArmContinuationLocked();
+                    return;
+                }
+                version = continuationVersion;
+                queuedContinuationVersion = version;
+            }
+            // Never marshal while holding the gate. The UI may be cancelling a
+            // solution whose PostProcess callback needs the same gate.
+            Eto.Forms.Application.Instance.AsyncInvoke(() => ContinueOnUiThread(version));
+        }
+
+        void ContinueOnUiThread(int version)
+        {
+            try
+            {
+                Document document;
+                lock (continuationGate)
+                {
+                    if (queuedContinuationVersion == version) queuedContinuationVersion = 0;
+                    if (version != continuationVersion) return;
+                    Solution completed = pendingContinuation;
+                    document = continuationDocument;
+                    pendingContinuation = null;
+                    continuationDocument = null;
+                    if (completed == null || completed.Token.IsCancellationRequested || completed.Phase != SolutionPhase.Completed
+                        || document != Document || document == null || !runAfterSolution || gpuFaultMessage != null
+                        || iteration >= maxIterations || !SolutionServer.EnableSolutions
+                        || document.Solution.State.CurrentlyRunning != null)
+                    {
+                        nextContinuationMilliseconds = 0;
+                        return;
+                    }
+                    // Missed deadlines are dropped; never issue catch-up bursts.
+                    nextContinuationMilliseconds = continuationClock.Elapsed.TotalMilliseconds + ContinuationIntervalMilliseconds;
+                }
+                Expire();
+                document.Solution.Start(SolutionMode.Regular);
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception ex) { LatchGpuFault("GPU continuation failed: " + ex.Message, "GPU scheduling error"); }
         }
 
         void ResetSession(VoxelField voxels, ParticleGroup[] particles, SolverGpuSettings requestedSettings, CancellationToken token)
@@ -607,11 +755,11 @@ namespace Nuclei4.GH2
             return true;
         }
 
-        void ConfigureGpuParticlePreviewPasses(bool groupVisualMetadataChanged)
+        void ConfigureGpuParticlePreviewPasses(bool groupVisualMetadataChanged, bool refresh = true)
         {
             if (engine == null || settings == null) return;
-            bool particlePreview = HasVisiblePreviewRecipient(Parameters.Outputs.ElementAt(1), typeof(Gh2ParticlePreviewComponent));
-            bool trailPreview = HasVisiblePreviewRecipient(Parameters.Outputs.ElementAt(1), typeof(ParticleTrailPreview));
+            bool particlePreview = HasVisiblePreviewRecipient(Parameters.Outputs.ElementAt(0), typeof(Gh2ParticlePreviewComponent));
+            bool trailPreview = HasVisiblePreviewRecipient(Parameters.Outputs.ElementAt(0), typeof(ParticleTrailPreview));
             bool refreshParticlePreview = particlePreview && (!particleGpuPreviewEnabled || groupVisualMetadataChanged);
             bool refreshTrailPreview = trailPreview && settings.TrailSize > 1
                 && (!particleGpuTrailPreviewEnabled || particleGpuTrailPreviewSize != settings.TrailSize || groupVisualMetadataChanged);
@@ -620,10 +768,13 @@ namespace Nuclei4.GH2
             engine.SetSharedParticleTrailPreviewEnabled(trailPreview, settings.TrailSize);
             particleGpuTrailPreviewEnabled = trailPreview && settings.TrailSize > 1;
             particleGpuTrailPreviewSize = particleGpuTrailPreviewEnabled ? settings.TrailSize : 0;
-            SolverGpuDimensionMode dimensionMode = SolverGpuDimensionMode.FromResolution(
-                snapshot.Field.ResX, snapshot.Field.ResY, snapshot.Field.ResZ);
-            if (refreshParticlePreview) engine.RefreshParticlePreview(settings, dimensionMode, iteration);
-            if (refreshTrailPreview) engine.RefreshParticleTrailPreview(settings, dimensionMode, iteration);
+            if (refresh)
+            {
+                SolverGpuDimensionMode dimensionMode = SolverGpuDimensionMode.FromResolution(
+                    snapshot.Field.ResX, snapshot.Field.ResY, snapshot.Field.ResZ);
+                if (refreshParticlePreview) engine.RefreshParticlePreview(settings, dimensionMode, iteration);
+                if (refreshTrailPreview) engine.RefreshParticleTrailPreview(settings, dimensionMode, iteration);
+            }
         }
 
         bool NeedsOutputData(IParameter output)
@@ -702,14 +853,57 @@ namespace Nuclei4.GH2
 
         void OnDocumentChanged(object sender, EventArgs e)
         {
+            Rhino.RhinoApp.Idle -= UpgradeMaximumOnIdle;
+            if (Document != null && legacyMaximum != null) Rhino.RhinoApp.Idle += UpgradeMaximumOnIdle;
+            lock (continuationGate)
+            {
+                ++continuationVersion;
+                var timer = continuationTimer;
+                continuationTimer = null;
+                timer?.Dispose();
+                queuedContinuationVersion = 0;
+                nextContinuationMilliseconds = 0;
+                pendingContinuation = null;
+                continuationDocument = null;
+            }
             if (Document == null) DisposeSession();
+        }
+
+        void UpgradeMaximumOnIdle(object sender, EventArgs e)
+        {
+            if (Document == null || legacyMaximum == null) { Rhino.RhinoApp.Idle -= UpgradeMaximumOnIdle; return; }
+            if (Document.Solution.State.CurrentlyRunning != null) return;
+
+            Rhino.RhinoApp.Idle -= UpgradeMaximumOnIdle;
+            try
+            {
+                var limit = new Gh2Iterations();
+                limit.Parameters.RemoveInput(0);
+                limit.Parameters.AddInput(legacyMaximum);
+                if (!Document.Objects.Add(limit, new Eto.Drawing.PointF(Attributes.Pivot.X - 240, Attributes.Pivot.Y + 160)))
+                    throw new InvalidOperationException("Could not add Solver Iterations for legacy Max.");
+                var input = legacyMaximum;
+                foreach (Guid sourceId in input.Inputs.ToArray())
+                {
+                    var source = Document.Objects.FindParameter(sourceId);
+                    if (source == null) throw new InvalidOperationException("Missing legacy Max source " + sourceId);
+                    Connections.Connect(source, input, null);
+                }
+                if (!Connections.Connect(limit.Parameters.Outputs.First(), Parameters.Inputs.ElementAt(4), null))
+                    throw new InvalidOperationException("Could not connect migrated Solver Iterations.");
+                legacyMaximum = null;
+                Expire();
+            }
+            catch (Exception ex) { interfaceUpgradeIssue = "Legacy Max upgrade failed: " + ex.Message; }
         }
     }
 
     [IoId("d25a5652-df41-47e4-b330-59c5525376f7")]
     public sealed class ParticlePositions : NucleiGh2Component
     {
-        public ParticlePositions() : base(new Nomen("Particle Positions", "Positions", "Nuclei", "Particles")) { }
+        // Retain the old archive ID for loading only; new definitions use the
+        // GH1-matched Extract Particle Positions component and its grouped tree.
+        public ParticlePositions() : base(new Nomen("Particle Positions", "Positions", "Nuclei", "Particles").WithRank(Rank.Hidden)) { }
         public ParticlePositions(IReader reader) : base(reader) { }
         protected override void AddInputs(InputAdder a) => a.AddGeneric("Particles", "particles", "Aggregate V4 particle list.", Access.Item, Requirement.MayBeMissing);
         protected override void AddOutputs(OutputAdder a) => a.AddPoint("Positions", "particlePos", "Particle position list.", Access.Twig);

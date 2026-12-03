@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Define Voxel Vectors — revised</title><desc>Revised decimal spacing, field directions or requested Normal/Organic arrow composition. Semantic GH2 colours.</desc>
+<rect x="1.7" y="1.7" width="20.6" height="20.6" fill="gh:AnalysisShine" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 12 1.7 L 12 22.3 M 1.7 12 L 22.3 12" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<path d="M 4.64602 8.60285 L 6.53882 5.89965 L 5.84254 5.41211 L 8.39866 4.63829 L 8.54575 7.30491 L 7.84947 6.81737 L 5.95667 9.52057 Z" fill="gh:AnalysisDark"/>
+<path d="M 14.52984 7.88188 L 17.13028 5.85019 L 16.60697 5.18039 L 19.27763 5.18771 L 18.63865 7.78082 L 18.11534 7.11101 L 15.5149 9.14269 Z" fill="gh:AnalysisDark"/>
+<path d="M 4.13633 17.90234 L 6.93489 16.15361 L 6.48446 15.43277 L 9.13973 15.71922 L 8.2332 18.23133 L 7.78276 17.51049 L 4.98421 19.25922 Z" fill="gh:AnalysisDark"/>
+<path d="M 14.77487 18.66287 L 16.93987 16.17233 L 16.29836 15.61468 L 18.92136 15.11228 L 18.78891 17.77967 L 18.1474 17.22202 L 15.98241 19.71256 Z" fill="gh:AnalysisDark"/>
+<path d="M 2.6 2.6 L 10.799999999999999 2.6 L 9.6 3.2 L 3.2 3.2 L 3.2 6.300000000000001 L 2.6 7.4 Z" fill="gh:Shine"/>
+</svg>

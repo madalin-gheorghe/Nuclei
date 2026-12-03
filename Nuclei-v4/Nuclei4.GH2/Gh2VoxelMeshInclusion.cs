@@ -16,7 +16,7 @@ namespace Nuclei4.GH2
     public sealed class Gh2VoxelMeshInclusion : NucleiGh2Component
     {
         public Gh2VoxelMeshInclusion()
-            : base(new Nomen("Voxel Inclusion in Mesh", "Mesh Inclusion", "Nuclei", "Environment")) { }
+            : base(new Nomen("Voxel Inclusion in Mesh", "Voxel Inclusion in Mesh", "Nuclei", "Environment")) { }
         public Gh2VoxelMeshInclusion(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)

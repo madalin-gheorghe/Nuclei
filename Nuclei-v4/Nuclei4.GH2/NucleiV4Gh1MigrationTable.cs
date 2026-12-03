@@ -15,6 +15,10 @@ namespace Nuclei4.GH2
         {
             var rules = new List<IMigrateBase>();
 
+            // GH1 Point Charge requires a real GH2 field rather than generic interop.
+            rules.Add(WithPersistentInputs(Gh1MigrationRule.Identity(
+                "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4", "e205fe77-7bf7-4d17-9cb8-4dc99c3b9884", 4, 1), IdentityInputMap(4)));
+
             // Same-ID components: schemas retain the leading ports. Counts are the
             // legacy schema widths, so new optional GH2 ports keep their component defaults.
             AddIdentity(rules, "2cc99696-1f20-4add-82d5-a317c252edb8", 7, 1); // GPU Volume to Mesh
@@ -40,7 +44,9 @@ namespace Nuclei4.GH2
             AddIdentity(rules, "deb55383-1cb3-4b17-8d01-cc05d1b9c635", 1, 1); // Voxel Point Extractor
             AddIdentity(rules, "9668d334-4d67-464e-9e19-c581c49c26a7", 2, 1); // Voxel Values Extractor
             AddIdentity(rules, "8f334745-181f-4bf2-a60f-4b11bbdfcc8b", 1, 1); // Voxel Vector Extractor
-            AddIdentity(rules, "d33e509c-f8ae-41b3-83e3-40e33685396f", 4, 1); // Image Mapper
+            const string imageMapperId = "d33e509c-f8ae-41b3-83e3-40e33685396f";
+            rules.Add(new NucleiGh1ImageMapperMigrator(WithPersistentInputs(
+                Gh1MigrationRule.Identity(imageMapperId, imageMapperId, 4, 1), IdentityInputMap(4)))); // Image Mapper
             AddIdentity(rules, "74684ab4-cbf5-4cc1-a75a-4253eb83599b", 2, 3); // Mesh Inclusion
             AddIdentity(rules, "99408ead-53f2-4ecb-8d3d-afd2f4dca58c", 7, 3); // Periodic Surface
             AddIdentity(rules, "0a968da4-646c-41fb-b48c-7e1d6c258d94", 6, 1); // Blend All Values
@@ -79,10 +85,10 @@ namespace Nuclei4.GH2
             rules.Add(Explicit("fb2ea9fc-5963-4587-b09b-0422f61174db", "d49a5341-d18d-4ac8-a890-279fc65f38d0",
                 new[] { (0, 0), (1, 1), (2, 2), (3, 3), (4, 4) }, Array.Empty<(int, int)>())); // Voxel Preview
 
-            // Legacy SolverGPU: Reset,Voxels,Particles,Settings. GH2 adds Run,Step,
-            // Maximum Iterations,Pause. Preserve persistent Reset data in its custom rule.
+            // Legacy SolverGPU: Reset,Voxels,Particles,Settings. GH2 inserts Run
+            // after Reset. Keep saved data on those same semantic endpoints.
             rules.Add(WithPersistentInputs(new NucleiGh1SolverMigrator(),
-                new[] { (0, 4), (1, 0), (2, 1), (3, 7) }));
+                new[] { (0, 0), (1, 2), (2, 3), (3, 4) }));
 
             // Hostless tests may invoke these rules directly to verify component schemas,
             // mapped values, defaults, and dynamic-port construction. They do not execute

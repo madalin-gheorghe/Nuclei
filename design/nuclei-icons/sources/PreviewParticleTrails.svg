@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Particle Trail Preview — revised</title><desc>Approved eye plus the shared trail silhouette. Native semantic colours; no fonts or raster artwork.</desc>
+<path d="M 1.5 12 C 6 3.5 18 3.5 22.5 12 C 18 20.5 6 20.5 1.5 12 Z" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 3.2 11.6 C 6 7.6 8.8 6.4 11.8 6.4 C 7.7 8.1 6.9 9.4 5 10.7 C 4.2 11.4 3.7 11.7 3.2 11.6 Z" fill="gh:AnalysisShine"/>
+<path d="M 14.34 7.74 C 15.42 7.74 16.22 8.58 16.06 9.66 C 15.94 10.74 15.02 11.34 14.06 11.22 C 13.46 11.14 12.78 11.54 12.66 12.06 C 12.82 12.86 12.18 13.7 11.38 13.7 C 10.82 13.66 10.1 14.1 9.78 14.7 C 9.98 15.34 9.38 15.94 8.74 15.78 C 8.1 15.66 7.82 14.94 8.22 14.46 C 8.54 14.02 9.14 13.94 9.5 14.18 C 10.1 13.94 10.3 13.34 10.18 12.78 C 9.94 11.9 10.66 11.14 11.54 11.14 C 11.98 11.14 12.3 11.34 12.54 11.62 C 13.1 11.18 13.38 10.74 12.94 10.3 C 12.34 9.42 12.62 8.46 13.38 7.98 C 13.66 7.82 13.98 7.74 14.34 7.74 Z" fill="gh:AnalysisDark"/>
+</svg>

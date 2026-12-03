@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Eto.Forms;
 using Grasshopper2.Components;
 using Grasshopper2.Doc;
 using Grasshopper2.Data;
@@ -12,6 +13,45 @@ using Rhino.Geometry;
 
 namespace Nuclei4.GH2
 {
+    public abstract class Gh2VoxelAttractorComponent : NucleiGh2Component, IContextMenuAware
+    {
+        static readonly Name DistanceModeKey = new Name("DistanceMode");
+        protected int distanceMode;
+        string modeUpgradeIssue;
+
+        protected Gh2VoxelAttractorComponent(Nomen nomen) : base(nomen) { }
+        protected Gh2VoxelAttractorComponent(IReader reader)
+            : this(Gh2ModeMenu.Upgrade(reader, "Distance Mode", DistanceModeKey, 0), true) { }
+        private Gh2VoxelAttractorComponent(IReader reader, bool prepared) : base(reader)
+        {
+            SetDistanceMode(reader.TryRead(DistanceModeKey, 0));
+            modeUpgradeIssue = reader.TryRead(Gh2ModeMenu.UpgradeIssueKey, "");
+        }
+        internal void SetDistanceMode(int mode)
+        {
+            distanceMode = mode == -1 || mode == 1 || mode == 2 ? mode : 0;
+            modeUpgradeIssue = null;
+        }
+        public override void Store(IWriter writer)
+        {
+            writer.Integer32(DistanceModeKey, distanceMode);
+            if (!string.IsNullOrEmpty(modeUpgradeIssue)) writer.String(Gh2ModeMenu.UpgradeIssueKey, modeUpgradeIssue);
+            base.Store(writer);
+        }
+        public void AppendToMenu(ContextMenu menu) => Gh2ModeMenu.Append(menu, distanceMode, new[] { 0, 1, 2 }, mode =>
+        {
+            SetDistanceMode(mode);
+            if (Document != null && SolutionServer.EnableSolutions) Document.Solution.DelayedExpire(this);
+            else Expire();
+        });
+        protected bool CheckMode(IDataAccess access)
+        {
+            if (string.IsNullOrEmpty(modeUpgradeIssue)) return true;
+            access.AddError(modeUpgradeIssue, "Choose Minimum, Maximum or Average from the component menu after reviewing the old connection.");
+            return false;
+        }
+    }
+
     static class Gh2VoxelAttractorStatus
     {
         internal static void AddVoxelCount(IDataAccess access, int count) =>
@@ -21,10 +61,10 @@ namespace Nuclei4.GH2
 
     /// <summary>Selects voxel cells within a distance band of point attractors.</summary>
     [IoId("a0ac8ea3-c26e-4852-8e48-e507d0cc6132")]
-    public sealed class Gh2VoxelAttractorPoint : NucleiGh2Component
+    public sealed class Gh2VoxelAttractorPoint : Gh2VoxelAttractorComponent
     {
         public Gh2VoxelAttractorPoint()
-            : base(new Nomen("Point Attractor for Voxels", "Point Attractor", "Nuclei", "Environment")) { }
+            : base(new Nomen("Point Attractor for Voxels", "Point Attractor for Voxels", "Nuclei", "Environment")) { }
         public Gh2VoxelAttractorPoint(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)
@@ -36,7 +76,6 @@ namespace Nuclei4.GH2
             adder.AddNumber("Maximum Range", "maxRange", VoxelAttractorRange.MaximumDescription, Gh2Input.Number(1), Access.Item, Requirement.MustExist);
             var invertSelection = adder.AddBoolean("Invert Voxel Selection", "invertSelection", "Invert the selected voxel mask.", Access.Item, Requirement.MustExist);
             invertSelection.Set(new[] { false });
-            adder.AddInteger("Distance Mode", "distanceMode", "-1=none, 0=minimum, 1=maximum, 2=average distance to matching attractors.", Gh2Input.Integer(0), Access.Item, Requirement.MayBeMissing);
         }
 
         protected override void AddOutputs(OutputAdder adder)
@@ -49,12 +88,12 @@ namespace Nuclei4.GH2
 
         protected override void Process(IDataAccess access)
         {
+            if (!CheckMode(access)) return;
             VoxelField field = Gh2DataAccess.GetVoxelField(access, 0, Globals.voxelSize);
             Point3d[] inputPoints = Gh2DataAccess.GetTwigItems<Point3d>(access, 1);
             access.GetItem(2, out double minimum);
             access.GetItem(3, out double maximum);
             access.GetItem(4, out bool invert);
-            access.GetItem(5, out int distanceMode);
             if (field == null)
             {
                 access.AddWarning("A valid voxel field is required.", "Connect a Voxel Field to the Voxels input.");
@@ -185,10 +224,10 @@ namespace Nuclei4.GH2
 
     /// <summary>Selects voxel cells within a distance band of curve attractors.</summary>
     [IoId("59741edd-30fb-42a7-93cb-26f7dee3e03b")]
-    public sealed class Gh2VoxelAttractorCurve : NucleiGh2Component
+    public sealed class Gh2VoxelAttractorCurve : Gh2VoxelAttractorComponent
     {
         public Gh2VoxelAttractorCurve()
-            : base(new Nomen("Curve Attractor for Voxels", "Curve Attractor", "Nuclei", "Environment")) { }
+            : base(new Nomen("Curve Attractor for Voxels", "Curve Attractor for Voxels", "Nuclei", "Environment")) { }
         public Gh2VoxelAttractorCurve(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)
@@ -200,7 +239,6 @@ namespace Nuclei4.GH2
             adder.AddNumber("Maximum Range", "maxRange", VoxelAttractorRange.MaximumDescription, Gh2Input.Number(1), Access.Item, Requirement.MustExist);
             var invertSelection = adder.AddBoolean("Invert Voxel Selection", "invertSelection", "Invert the selected voxel mask.", Access.Item, Requirement.MustExist);
             invertSelection.Set(new[] { false });
-            adder.AddInteger("Distance Mode", "distanceMode", "-1=none, 0=minimum, 1=maximum, 2=average distance to matching curves.", Gh2Input.Integer(0), Access.Item, Requirement.MayBeMissing);
         }
 
         protected override void AddOutputs(OutputAdder adder)
@@ -218,7 +256,7 @@ namespace Nuclei4.GH2
             access.GetItem(2, out double minimum);
             access.GetItem(3, out double maximum);
             access.GetItem(4, out bool invert);
-            access.GetItem(5, out int distanceMode);
+            if (!CheckMode(access)) return;
             if (field == null)
             {
                 access.AddWarning("A valid voxel field is required.", "Connect a Voxel Field to the Voxels input.");
@@ -374,10 +412,10 @@ namespace Nuclei4.GH2
 
     /// <summary>Selects voxel cells within a distance band of mesh attractors.</summary>
     [IoId("6bb5c231-45a2-4fd8-8698-93da2b8631aa")]
-    public sealed class Gh2VoxelAttractorMesh : NucleiGh2Component
+    public sealed class Gh2VoxelAttractorMesh : Gh2VoxelAttractorComponent
     {
         public Gh2VoxelAttractorMesh()
-            : base(new Nomen("Mesh Attractor for Voxel", "Mesh Attractor", "Nuclei", "Environment")) { }
+            : base(new Nomen("Mesh Attractor for Voxel", "Mesh Attractor for Voxel", "Nuclei", "Environment")) { }
         public Gh2VoxelAttractorMesh(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)
@@ -389,7 +427,6 @@ namespace Nuclei4.GH2
             adder.AddNumber("Maximum Range", "maxRange", VoxelAttractorRange.MaximumDescription, Gh2Input.Number(1), Access.Item, Requirement.MustExist);
             var invertSelection = adder.AddBoolean("Invert Voxel Selection", "invertSelection", "Invert the selected voxel mask.", Access.Item, Requirement.MustExist);
             invertSelection.Set(new[] { false });
-            adder.AddInteger("Distance Mode", "distanceMode", "-1=none, 0=minimum, 1=maximum, 2=average distance to matching meshes.", Gh2Input.Integer(0), Access.Item, Requirement.MayBeMissing);
         }
 
         protected override void AddOutputs(OutputAdder adder)
@@ -407,7 +444,7 @@ namespace Nuclei4.GH2
             access.GetItem(2, out double minimum);
             access.GetItem(3, out double maximum);
             access.GetItem(4, out bool invert);
-            access.GetItem(5, out int distanceMode);
+            if (!CheckMode(access)) return;
             if (field == null)
             {
                 access.AddWarning("A valid voxel field is required.", "Connect a Voxel Field to the Voxels input.");

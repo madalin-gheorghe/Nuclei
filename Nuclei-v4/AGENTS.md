@@ -1,5 +1,9 @@
 # V4 working rules
 
+## GH2 component icons
+
+Follow the current [icon design system](../docs/GH2_ICON_DESIGN_SYSTEM.md) for all new or revised GH2 icons. Use `design/nuclei-icons/tokens.json`, shared primitives and approved reference assets; historical review drafts are not the current specification. Start new icons with `tools/Nuclei.IconDesignSystem/create.cjs`, then build with `Build-Icon.ps1` so the approved pale semantic blend is retained. Compare at 24/48/96 px in both themes. Record design review under the task's existing authorization before changing approved hashes. Do not refresh hashes merely to pass validation. The normal GH2 build rejects unregistered or drifting icon assets.
+
 Read the root [AGENTS.md](../AGENTS.md), [architecture map](../docs/V4_ARCHITECTURE.md),
 [preservation contract](../docs/V4_PRESERVATION_CONTRACT.md), and
 [approved preview](../docs/V4_VOXEL_PREVIEW_GOLDEN_MASTER.md) before behavior changes.
@@ -28,8 +32,8 @@ From `C:\Nuclei`, the serial net7 Release build passed during the 2026-11-24 rev
 dotnet build Nuclei-v4/Nuclei4/Nuclei4.csproj -c Release -f net7.0-windows -m:1 -p:SkipGrasshopperInstall=true
 ```
 
-Always keep `SkipGrasshopperInstall=true` for verification. The project otherwise
-copies output into Grasshopper Libraries. See the review guide for focused checks,
+Always keep `SkipGrasshopperInstall=true` for verification. Deployment is opt-in
+with `InstallToGrasshopper=true`, and the skip flag takes precedence. See the review guide for focused checks,
 net48 coverage and known baseline limitations. Building is not permission to install,
 publish, commit, pull or push.
 

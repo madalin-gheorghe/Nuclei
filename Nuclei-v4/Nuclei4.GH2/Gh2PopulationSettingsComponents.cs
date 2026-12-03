@@ -11,7 +11,7 @@ namespace Nuclei4.GH2
     public sealed class Gh2ParticleDeathSettings : NucleiGh2Component
     {
         public Gh2ParticleDeathSettings()
-            : base(new Nomen("Particle Death Settings", "Death Settings", "Nuclei", "Particles")) { }
+            : base(new Nomen("Particle Death Settings", "Particle Death Settings", "Nuclei", "Particles")) { }
         public Gh2ParticleDeathSettings(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)
@@ -50,7 +50,7 @@ namespace Nuclei4.GH2
     public sealed class Gh2ParticleDivisionSettings : NucleiGh2Component
     {
         public Gh2ParticleDivisionSettings()
-            : base(new Nomen("Particle Division Settings", "Division Settings", "Nuclei", "Particles")) { }
+            : base(new Nomen("Particle Division Settings", "Particle Division Settings", "Nuclei", "Particles")) { }
         public Gh2ParticleDivisionSettings(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)
@@ -89,7 +89,7 @@ namespace Nuclei4.GH2
     public sealed class Gh2ParticlePopulationSettings : NucleiGh2Component
     {
         public Gh2ParticlePopulationSettings()
-            : base(new Nomen("Particle Population Settings", "Population Settings", "Nuclei", "Particles")) { }
+            : base(new Nomen("Particle Population Settings", "Particle Population Settings", "Nuclei", "Particles")) { }
         public Gh2ParticlePopulationSettings(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)

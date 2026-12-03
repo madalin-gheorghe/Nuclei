@@ -20,7 +20,7 @@ namespace Nuclei4.GH2
         VoxelField cachedOutput;
 
         public Gh2DefineVoxelValues()
-            : base(new Nomen("Define Voxel Values", "Define Values", "Nuclei", "Environment")) { }
+            : base(new Nomen("Define Voxel Values", "Define Voxel Values", "Nuclei", "Environment")) { }
         public Gh2DefineVoxelValues(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)
@@ -119,7 +119,7 @@ namespace Nuclei4.GH2
     public sealed class Gh2ExtractVoxelValues : NucleiGh2Component
     {
         public Gh2ExtractVoxelValues()
-            : base(new Nomen("Extract Voxel Values", "Extract Values", "Nuclei", "Environment")) { }
+            : base(new Nomen("Extract Voxel Values", "Extract Voxel Values", "Nuclei", "Environment")) { }
         public Gh2ExtractVoxelValues(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)

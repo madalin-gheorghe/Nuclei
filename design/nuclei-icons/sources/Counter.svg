@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Solver Iterations — normal</title><desc>Four-step counter and top button. Semantic GH2 colours; approved particle geometry reused where shown.</desc>
+<rect x="15.7" y="4.7" width="4.4" height="2.5" fill="gh:AnalysisDark"/>
+<rect x="1.6" y="7.1" width="20.8" height="11.8" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<rect x="4.1" y="10.2" width="2.4" height="5.5" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="8.5" y="10.2" width="2.4" height="5.5" fill="gh:Analysis" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="12.9" y="10.2" width="2.4" height="5.5" fill="gh:AnalysisDark" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="17.3" y="10.2" width="2.4" height="5.5" fill="gh:AnalysisEdge" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<path d="M 2.5 8 L 10.2 8 L 9 8.6 L 3.1 8.6 L 3.1 12.1 L 2.5 13.2 Z" fill="gh:Shine"/>
+</svg>

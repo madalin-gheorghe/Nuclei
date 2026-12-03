@@ -24,3 +24,8 @@
 *.dll binary
 *.pdb binary
 *.diagsession binary
+
+# Preserve approved icon hashes and native/archive bytes across checkouts.
+/design/nuclei-icons/** -text
+*.ghicon binary
+*.ghz binary

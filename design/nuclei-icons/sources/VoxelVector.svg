@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Extract Voxel Vector — normal</title><desc>Direction vector and approved extraction arrow. Semantic GH2 colours, Consolas Bold numeral outlines where present.</desc>
+<path d="M 2 2 L 19.3 2 L 19.3 18.5 L 2 18.5 Z" fill="gh:AnalysisShine" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 5.39896 13.39896 L 12.48977 6.30815 L 11.28769 5.10607 L 15 5 L 14.89393 8.71231 L 13.69185 7.51023 L 6.60104 14.60104 Z" fill="gh:AnalysisDark" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<path d="M 14.6 18.1 C 15.6 19.1 17.1 19.5 18.8 19.5 L 18.8 17.4 C 20.1 17.9 21.8 19.4 23 20.6 C 21.8 21.8 20.1 22.9 18.8 23.2 L 18.8 21.5 C 16.1 21.6 14.2 20.8 12.9 19.8 Z" fill="gh:Analysis" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 3 3 L 10.3 3 L 9.100000000000001 3.6 L 3.6 3.6 L 3.6 6.699999999999999 L 3 7.8 Z" fill="gh:Shine"/>
+</svg>

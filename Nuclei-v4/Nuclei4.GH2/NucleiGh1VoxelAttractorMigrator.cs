@@ -8,7 +8,7 @@ namespace Nuclei4.GH2
 {
     /// <summary>
     /// Preserves GH1's serialized Minimum/Maximum/Average menu selection in the
-    /// GH2 Distance Mode input for point, curve and mesh attractors.
+    /// GH2 context menu for point, curve and mesh attractors.
     /// </summary>
     public sealed class NucleiGh1VoxelAttractorMigrator : IMigrateComponent, IMigrateBase
     {
@@ -35,8 +35,11 @@ namespace Nuclei4.GH2
                 _grasshopper2Id.ToString("D"),
                 new[] { (0, 0), (1, 1), (2, 2), (3, 3), (4, 4) },
                 new[] { (0, 0), (1, 1), (2, 2), (3, 3) });
-            rule.WithValue(5, new object[] { ReadDistanceMode(component) });
-            return ((IMigrateComponent)rule).Migrate(component);
+            var migrated = ((IMigrateComponent)rule).Migrate(component);
+            if (migrated is not Gh2VoxelAttractorComponent attractor)
+                throw new InvalidOperationException("The GH1 attractor did not migrate to a Nuclei attractor.");
+            attractor.SetDistanceMode(ReadDistanceMode(component));
+            return migrated;
         }
 
         private static int ReadDistanceMode(IGH_Component component)

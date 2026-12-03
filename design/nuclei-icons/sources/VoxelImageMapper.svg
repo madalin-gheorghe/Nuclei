@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Image Mapper for Voxels — updated</title><desc>Borderless close image fragments or soft pink facet fills with no internal strokes. Semantic GH2 colours.</desc>
+<rect x="1.5" y="3.5" width="4.4" height="8" fill="gh:AnalysisLight"/>
+<rect x="5.9" y="3.5" width="4.4" height="8" fill="gh:Analysis"/>
+<rect x="1.5" y="11.5" width="4.4" height="8" fill="gh:Analysis"/>
+<rect x="5.9" y="11.5" width="4.4" height="8" fill="gh:ForegroundFirm"/>
+<rect x="10.7" y="3.5" width="3.5" height="3.5" fill="gh:Analysis"/>
+<rect x="10.7" y="7.7" width="3.5" height="3.5" fill="gh:AnalysisLight"/>
+<rect x="10.7" y="12" width="3.5" height="3.5" fill="gh:ForegroundFirm"/>
+<rect x="10.7" y="16.2" width="3.5" height="3.5" fill="gh:AnalysisDark"/>
+<rect x="14.9" y="3.8" width="2.8" height="2.8" fill="gh:Analysis"/>
+<rect x="14.9" y="8" width="2.8" height="2.8" fill="gh:AnalysisLight"/>
+<rect x="14.9" y="12.5" width="2.8" height="2.8" fill="gh:ForegroundFirm"/>
+<rect x="14.9" y="16.8" width="2.8" height="2.8" fill="gh:AnalysisDark"/>
+<rect x="18.8" y="3.2" width="2.2" height="2.2" fill="gh:Analysis"/>
+<rect x="18.8" y="8.4" width="2.2" height="2.2" fill="gh:AnalysisLight"/>
+<rect x="18.8" y="12.8" width="2.2" height="2.2" fill="gh:ForegroundFirm"/>
+<rect x="18.8" y="17.5" width="2.2" height="2.2" fill="gh:AnalysisDark"/>
+<rect x="1.875" y="3.875" width="8.05" height="15.25" fill="none" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<rect x="10.95" y="3.75" width="3" height="3" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="10.95" y="7.95" width="3" height="3" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="10.95" y="12.25" width="3" height="3" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="10.95" y="16.45" width="3" height="3" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="15.15" y="4.05" width="2.3" height="2.3" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="15.15" y="8.25" width="2.3" height="2.3" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="15.15" y="12.75" width="2.3" height="2.3" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="15.15" y="17.05" width="2.3" height="2.3" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="19.05" y="3.45" width="1.7" height="1.7" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="19.05" y="8.65" width="1.7" height="1.7" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="19.05" y="13.05" width="1.7" height="1.7" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<rect x="19.05" y="17.75" width="1.7" height="1.7" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<path d="M 2.5 4.5 L 5 4.5 L 4.3 5.1 L 3.1 5.1 L 3.1 7.4 L 2.5 8.4 Z" fill="gh:Shine"/>
+<path d="M 11.6 4.3 L 13.3 4.3" fill="none" stroke="gh:Shine" stroke-width="0.5"/>
+<path d="M 11.6 8.5 L 13.3 8.5" fill="none" stroke="gh:Shine" stroke-width="0.5"/>
+</svg>

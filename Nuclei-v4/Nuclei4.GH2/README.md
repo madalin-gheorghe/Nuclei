@@ -68,10 +68,66 @@ RHP `5C0D731FDFE936CB534F112868AFAB66FD45DD8CE00793A4DEB8A19DC7F63028`; Yak
 
 ## Build
 
-From the repository root:
+### Native component icons
+
+All 41 component artworks (42 mapped types, including the legacy Positions alias)
+are embedded native GH2 vectors. The loader caches vector objects and no longer
+converts GH1 PNGs for component icons. The approved palette, reflections, rounded
+point markers and line widths are retained; component identities and parameters
+are unchanged.
+
+`Icons/Components/manifest.json` records the approved assets, resource names and
+SHA-256 hashes. New artwork follows the [icon design system](../../docs/GH2_ICON_DESIGN_SYSTEM.md)
+and the shared sources/tokens under `design/nuclei-icons/`. Use
+`tools/Nuclei.IconDesignSystem/Build-Icon.ps1` from the repository root to preserve
+the native pale-pink blend. The regular Windows build validates approved asset
+hashes, source style and component coverage before compiling. Original GH1
+artwork and historical review interfaces remain available separately.
+
+### Planar preview layers
+
+2D previews are composed in a fixed order: voxel fields and their overlays,
+then particle trails, then particles. Their component insertion order no longer
+decides which preview covers another. The planar conduit respects document
+preview visibility and selection-only mode. GPU dimensions identify planar
+frames; CPU fallbacks join the ordered pass when a planar voxel background is
+present. Three-dimensional previews retain the existing component drawing path.
+Simulation positions, voxel values and definition wiring are unaffected.
+
+### Shared runtime installation
+
+Install the entire matching build folder, including `Nuclei4.dll`, Core,
+Display and GPU runtime DLLs. Close Rhino before replacing an installation.
+Old Nuclei4 DLLs in Grasshopper's `Libraries` root or `Libraries/Nuclei4`
+can otherwise win Rhino's dependency resolution, even when the adapter was
+loaded from the correct folder. GH1 and GH2 must use matching shared Nuclei4
+runtime versions; replacing only the RHP does not upgrade these competing copies.
+Keep backups when aligning an existing GH1 installation; do not modify definitions.
+
+The adapter now pins its matching local shared libraries at module startup.
+It also pins the bundled SharpGen and Vortice GPU dependencies, so a fresh GH2
+session can reset the solver without opening GH1 first. Keep all seven third-party
+GPU DLLs in the installation folder; the build/package validator checks their
+presence and assembly versions as well as the shared Nuclei DLLs.
+Missing files, mixed bundle versions, and incompatible libraries already loaded
+in its load context produce an installation-specific error with repair/restart
+instructions before the solver is used. It does not silently overwrite another
+installation or reload assemblies inside a running Rhino process.
+The build/package step also rejects missing or version-mismatched Nuclei runtime
+files. These safeguards apply to newly built packages; previously distributed
+packages do not acquire them automatically. They prevent this known mixed-version
+binding failure, not every possible installation or GPU failure.
+
+Regression coverage: `tools/Nuclei.Gh2Validation/CheckRuntimeBootstrap.ps1`
+exercises a clean bundle, both old/new load orders, a mixed bundle and a missing
+dependency. Real Rhino checks additionally run the reviewed examples on disposable
+copies. Publication and release installation remain separate steps.
+
+From the repository root on Windows, with the .NET SDK selected by
+`global.json` and access to the project’s NuGet dependencies:
 
 ```powershell
-dotnet build Nuclei-v4/Nuclei4.GH2/Nuclei4.GH2.csproj -c Release -m:1 -p:BuildYakPackage=false
+dotnet build Nuclei-v4/Nuclei4.GH2/Nuclei4.GH2.csproj -c Release -m:1 -p:SkipGrasshopperInstall=true -p:BuildYakPackage=false
 ```
 
 The `.rhp` is written under `bin/Release/net8.0-windows/`. The GH2 project
@@ -137,6 +193,13 @@ consumers can use shared GPU frames. Run schedules subsequent GH2
 solutions, Pause stops the loop, Reset recreates the session, and each solver
 serializes access through a shared GPU semaphore. Cancellation is checked
 around synchronous GPU steps, and document detachment disposes the session.
+Continuous Run uses a completion-checked UI timer rather than Rhino's Idle
+event, so canvas panning does not have to finish before the next solution can
+start. UI dispatch happens outside the continuation lock; stale requests are
+discarded when a newer solution or document change takes ownership. The timer
+stops on Pause, completion, cancellation or detachment. Native timing and control
+regressions are in `tools/Nuclei.Gh2Validation/gh2_pan_probe.py` and
+`gh2_async_lifecycle.py`.
 Some lifecycle paths and graph-connected readback behavior still need Rhino
 runtime verification; headless tests currently cover Step, Run limits, Pause
 and isolation of two solver instances.

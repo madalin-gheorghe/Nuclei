@@ -15,7 +15,7 @@ namespace Nuclei4.GH2
         Point3d[] positions = Array.Empty<Point3d>();
 
         public Gh2ExtractVoxelPositions()
-            : base(new Nomen("Extract Voxel Positions", "Voxel Positions", "Nuclei", "Environment")) { }
+            : base(new Nomen("Extract Voxel Positions", "Extract Voxel Positions", "Nuclei", "Environment")) { }
         public Gh2ExtractVoxelPositions(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)
@@ -45,7 +45,7 @@ namespace Nuclei4.GH2
     public sealed class Gh2ExtractVoxelBoundingBox : NucleiGh2Component
     {
         public Gh2ExtractVoxelBoundingBox()
-            : base(new Nomen("Extract Voxel Bounding Box", "Voxel Bounding Box", "Nuclei", "Environment")) { }
+            : base(new Nomen("Extract Voxel Bounding Box", "Extract Voxel Bounding Box", "Nuclei", "Environment")) { }
         public Gh2ExtractVoxelBoundingBox(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)

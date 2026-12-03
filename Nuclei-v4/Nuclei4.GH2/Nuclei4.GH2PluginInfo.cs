@@ -8,7 +8,7 @@ namespace Nuclei4.GH2
     // attributes in the project file and AssemblyInfo.cs. Override the matching
     // properties here to supply them yourself.
     
-    public override string Name => "Nuclei4.GH2";
+    public override string Name => "Nuclei";
     public override IIcon Icon => AbstractIcon.FromResource("Nuclei4.GH2Plugin", typeof(Nuclei4_GH2PluginInfo));
   }
 }

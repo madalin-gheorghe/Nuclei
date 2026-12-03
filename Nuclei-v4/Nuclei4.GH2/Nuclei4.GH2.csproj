@@ -12,9 +12,9 @@
   <PropertyGroup>
     <!-- Specifies information for Assembly, Yak, and GH2 PlugIn Info -->
     <Version>4.2.0</Version>
-    <Title>Nuclei4.GH2</Title>
+    <Title>Nuclei</Title>
     <Company>Nuclei</Company>
-    <Description>Nuclei V4 Grasshopper 2 adapter for Rhino 9 on Windows</Description>
+    <Description>Nuclei simulation tools for Rhino 9 on Windows</Description>
   </PropertyGroup>
   
   <ItemGroup>
@@ -33,7 +33,8 @@
   
   <ItemGroup>
     <EmbeddedResource Include="Icons\*.ghicon" />
-    <Content Include="Examples\Nuclei4_Slime_Intro.ghz" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Icons\Components\*.ghicon" LogicalName="Nuclei4.GH2.Artwork.%(Filename)%(Extension)" />
+    <Content Include="Examples\Slime_Intro.ghz" Link="Examples\Nuclei4_Slime_Intro.ghz" TargetPath="Examples\Nuclei4_Slime_Intro.ghz" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- The GH1 project reference contributes host SDK assemblies to the
@@ -47,6 +48,27 @@
        and supply the identical shared assembly under its normal probing name. -->
   <Target Name="StageV4DependencyForRhino" AfterTargets="Build" BeforeTargets="BuildYakPackage">
     <Copy SourceFiles="$(TargetDir)Nuclei4.gha" DestinationFiles="$(TargetDir)Nuclei4.dll" />
+  </Target>
+
+  <Target Name="ValidateNucleiRuntimeBundle" AfterTargets="StageV4DependencyForRhino" BeforeTargets="BuildYakPackage">
+    <ItemGroup>
+      <NucleiRuntimeBundle Include="$(TargetDir)Nuclei4.dll;$(TargetDir)Nuclei4.Core.dll;$(TargetDir)Nuclei4.Display.Abstractions.dll;$(TargetDir)Nuclei4.Display.D3D11.dll;$(TargetDir)Nuclei4.Gpu.Abstractions.dll;$(TargetDir)Nuclei4.Gpu.D3D11.dll" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(NucleiRuntimeBundle.Identity)')" Text="Nuclei runtime bundle is incomplete: %(NucleiRuntimeBundle.Identity)." />
+    <GetAssemblyIdentity AssemblyFiles="@(NucleiRuntimeBundle)">
+      <Output TaskParameter="Assemblies" ItemName="NucleiRuntimeBundleIdentities" />
+    </GetAssemblyIdentity>
+    <Error Condition="'%(NucleiRuntimeBundleIdentities.Version)' != '$(AssemblyVersion)'" Text="Nuclei runtime bundle contains mixed versions: %(NucleiRuntimeBundleIdentities.Identity) is %(NucleiRuntimeBundleIdentities.Version), expected $(AssemblyVersion)." />
+    <ItemGroup>
+      <GpuRuntimeBundle Include="$(TargetDir)SharpGen.Runtime.dll;$(TargetDir)SharpGen.Runtime.COM.dll" RequiredVersion="2.0.0.0" />
+      <GpuRuntimeBundle Include="$(TargetDir)Vortice.Mathematics.dll" RequiredVersion="1.4.0.0" />
+      <GpuRuntimeBundle Include="$(TargetDir)Vortice.DirectX.dll;$(TargetDir)Vortice.DXGI.dll;$(TargetDir)Vortice.D3DCompiler.dll;$(TargetDir)Vortice.Direct3D11.dll" RequiredVersion="2.4.1.0" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(GpuRuntimeBundle.Identity)')" Text="Nuclei GPU runtime bundle is incomplete: %(GpuRuntimeBundle.Identity)." />
+    <GetAssemblyIdentity AssemblyFiles="@(GpuRuntimeBundle)">
+      <Output TaskParameter="Assemblies" ItemName="GpuRuntimeBundleIdentities" />
+    </GetAssemblyIdentity>
+    <Error Condition="'%(GpuRuntimeBundleIdentities.Version)' != '%(GpuRuntimeBundleIdentities.RequiredVersion)'" Text="Nuclei GPU runtime bundle contains an incompatible dependency: %(GpuRuntimeBundleIdentities.Identity) is %(GpuRuntimeBundleIdentities.Version), expected %(GpuRuntimeBundleIdentities.RequiredVersion)." />
   </Target>
 
   <Target Name="BuildYakPackage" AfterTargets="Build" Condition="'$(BuildYakPackage)' == 'true'">
@@ -66,6 +88,10 @@
 
     <Exec Command="&quot;$(YakExecutable)&quot; spec" WorkingDirectory="$(OutputPath)" Condition="$(BuildYakPackage) == 'True'" />
     <Exec Command="&quot;$(YakExecutable)&quot; build --platform win" WorkingDirectory="$(OutputPath)" />
+  </Target>
+
+  <Target Name="ValidateGh2IconDesignSystem" BeforeTargets="BeforeBuild" Condition="$([MSBuild]::IsOSPlatform('windows'))">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\tools\Nuclei.IconDesignSystem\Validate-Icons.ps1&quot; -Production" />
   </Target>
 
 </Project>

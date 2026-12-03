@@ -65,11 +65,14 @@ reported. The canvas draws a cached thumbnail rather than resampling the full im
 
 ## Build
 
-Open `Nuclei-v4.sln`, or validate without installing into Grasshopper:
+Open `Nuclei-v4.sln`, or build from `Nuclei-v4`. Builds leave Grasshopper Libraries untouched by default:
 
 ```powershell
 dotnet build .\Nuclei4\Nuclei4.csproj -c Release -f net7.0-windows -p:SkipGrasshopperInstall=true
 ```
+
+For intentional local GH1 deployment, select one target framework and pass
+`-p:InstallToGrasshopper=true` without `SkipGrasshopperInstall`.
 
 The source namespace and assembly identity are both `Nuclei4`. The assembly
 output remains `Nuclei4.gha`, and the V4 component identity is unchanged.

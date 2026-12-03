@@ -11,7 +11,7 @@ namespace Nuclei4.GH2
 {
     /// <summary>
     /// Preserves the variable voxel inputs and menu mode of the GH1 Union and
-    /// Intersection components while inserting GH2's merge-mode input last.
+    /// Intersection components with the same menu choice in GH2.
     /// </summary>
     public sealed class NucleiGh1VoxelMergeMigrator : IMigrateComponent, IMigrateBase
     {
@@ -40,16 +40,18 @@ namespace Nuclei4.GH2
                 _grasshopper2Id.ToString("D"),
                 new[] { (0, 0), (1, 1) },
                 new[] { (0, 0) });
-            rule.WithValue(2, new object[] { ReadMergeMode(component) });
 
-            // The destination starts as V1, V2, Mode. Permit each legacy
+            // The destination starts as V1, V2. Permit each legacy
             // variable input through the base migration, then restore it after
-            // inserting the matching GH2 Voxel input before Mode.
+            // inserting the matching GH2 Voxel input.
             for (int i = 2; i < inputCount; i++)
                 rule.Dropping(i);
 
             if (!(((IMigrateComponent)rule).Migrate(component) is Component migrated))
                 throw new InvalidOperationException("The GH2 voxel merge component could not be created.");
+            if (migrated is not Gh2VoxelMergeComponent merge)
+                throw new InvalidOperationException("The GH2 voxel merge menu is unavailable.");
+            merge.SetMergeMode(ReadMergeMode(component));
 
             for (int i = 2; i < inputCount; i++)
                 migrated.DoCreateParameter(Side.Input, i, null);

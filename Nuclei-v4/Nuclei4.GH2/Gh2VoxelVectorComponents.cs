@@ -15,7 +15,7 @@ namespace Nuclei4.GH2
     public sealed class Gh2DefineVoxelVectors : NucleiGh2Component
     {
         public Gh2DefineVoxelVectors()
-            : base(new Nomen("Define Voxel Vectors", "Define Vectors", "Nuclei", "Environment")) { }
+            : base(new Nomen("Define Voxel Vectors", "Define Voxel Vectors", "Nuclei", "Environment")) { }
         public Gh2DefineVoxelVectors(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)
@@ -55,7 +55,7 @@ namespace Nuclei4.GH2
     public sealed class Gh2ExtractVoxelVectors : NucleiGh2Component
     {
         public Gh2ExtractVoxelVectors()
-            : base(new Nomen("Extract Voxel Vector", "Extract Vector", "Nuclei", "Environment")) { }
+            : base(new Nomen("Extract Voxel Vector", "Extract Voxel Vector", "Nuclei", "Environment")) { }
         public Gh2ExtractVoxelVectors(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)
@@ -86,7 +86,7 @@ namespace Nuclei4.GH2
     public sealed class Gh2VoxelVectorsBlend : NucleiGh2Component
     {
         public Gh2VoxelVectorsBlend()
-            : base(new Nomen("Voxel Vectors Blend", "Blend Vectors", "Nuclei", "Environment")) { }
+            : base(new Nomen("Voxel Vectors Blend", "Voxel Vectors Blend", "Nuclei", "Environment")) { }
         public Gh2VoxelVectorsBlend(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)
@@ -202,7 +202,7 @@ namespace Nuclei4.GH2
     public sealed class Gh2DefineDiscreteVectors : NucleiGh2Component
     {
         public Gh2DefineDiscreteVectors()
-            : base(new Nomen("Define Discrete Vectors", "Discrete Vectors", "Nuclei", "Environment")) { }
+            : base(new Nomen("Define Discrete Vectors", "Define Discrete Vectors", "Nuclei", "Environment")) { }
         public Gh2DefineDiscreteVectors(IReader reader) : base(reader) { }
 
         protected override void AddInputs(InputAdder adder)

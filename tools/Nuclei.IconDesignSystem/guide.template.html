@@ -1,0 +1,59 @@
+<div id="nuclei-icon-design-system-v1">
+  <style>
+    #nuclei-icon-design-system-v1 { color-scheme:light dark; --ds-bg:light-dark(#f6f5f4,#191b1e); --ds-surface:light-dark(#fff,#222428); --ds-ink:light-dark(#25232a,#f5f2f5); --ds-muted:light-dark(#716b75,#b5aeb9); --ds-line:light-dark(#dcd7df,#49444e); --ds-icon-size:48px; background:var(--ds-bg); color:var(--ds-ink); padding:22px; font:14px/1.45 "Segoe UI",sans-serif; }
+    #nuclei-icon-design-system-v1 * { box-sizing:border-box; }
+    #nuclei-icon-design-system-v1 h1,#nuclei-icon-design-system-v1 h2,#nuclei-icon-design-system-v1 p { margin:0; }
+    #nuclei-icon-design-system-v1 h1 { font-size:24px; font-weight:500; }
+    #nuclei-icon-design-system-v1 h2 { font-size:17px; font-weight:500; margin:24px 0 10px; }
+    #nuclei-icon-design-system-v1 header { padding-right:90px; }
+    #nuclei-icon-design-system-v1 .ds-meta { color:var(--ds-muted); font-size:12px; }
+    #nuclei-icon-design-system-v1 .ds-palette { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; }
+    #nuclei-icon-design-system-v1 .ds-token { display:flex; flex-direction:column; gap:4px; }
+    #nuclei-icon-design-system-v1 .ds-swatch { height:30px; border:1px solid var(--ds-line); border-radius:4px; }
+    #nuclei-icon-design-system-v1 .ds-lines { display:flex; flex-wrap:wrap; gap:18px 34px; }
+    #nuclei-icon-design-system-v1 .ds-stroke { display:flex; flex-direction:column; gap:7px; min-width:130px; }
+    #nuclei-icon-design-system-v1 .ds-stroke-sample { height:16px; display:flex; align-items:center; }
+    #nuclei-icon-design-system-v1 .ds-stroke-sample span { display:block; width:90px; background:#a61e4d; border-radius:8px; }
+    #nuclei-icon-design-system-v1 .ds-rules { display:flex; flex-wrap:wrap; gap:10px 24px; padding:13px 0; margin-top:18px; border-top:1px solid var(--ds-line); border-bottom:1px solid var(--ds-line); }
+    #nuclei-icon-design-system-v1 .ds-controls { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin-top:20px; }
+    #nuclei-icon-design-system-v1 select { background:var(--ds-surface); color:var(--ds-ink); border:1px solid var(--ds-line); border-radius:4px; padding:8px 10px; font:14px "Segoe UI",sans-serif; }
+    #nuclei-icon-design-system-v1 .ds-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+    #nuclei-icon-design-system-v1 figure { margin:0; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:10px; padding:14px 10px; background:var(--ds-surface); border:1px solid var(--ds-line); border-radius:6px; min-width:0; }
+    #nuclei-icon-design-system-v1 .ds-art { min-height:100px; display:flex; align-items:center; justify-content:center; }
+    #nuclei-icon-design-system-v1 img { display:block; width:var(--ds-icon-size); height:var(--ds-icon-size); object-fit:contain; }
+    #nuclei-icon-design-system-v1 figcaption { text-align:center; font-size:12px; overflow-wrap:anywhere; }
+    #nuclei-icon-design-system-v1 details { margin-top:24px; }
+    #nuclei-icon-design-system-v1 summary { font-weight:500; }
+    #nuclei-icon-design-system-v1 .ds-family { margin-top:12px; }
+    #nuclei-icon-design-system-v1 .ds-dark { display:none; }
+    @media(prefers-color-scheme:dark) { #nuclei-icon-design-system-v1 .ds-light { display:none; } #nuclei-icon-design-system-v1 .ds-dark { display:block; } }
+    @media(max-width:450px) { #nuclei-icon-design-system-v1 { padding:16px; } #nuclei-icon-design-system-v1 header { padding-right:0; } }
+    @media(pointer:coarse) { #nuclei-icon-design-system-v1 select { min-height:44px; font-size:16px; } }
+  </style>
+  <header><h1>Nuclei · icon design system</h1><p class="ds-meta">Version 1.0 · 24-unit canvas · approved family</p></header>
+  <h2>Colour roles</h2><div class="ds-palette"></div>
+  <h2>Stroke hierarchy <span class="ds-meta">source units · samples at 4×</span></h2><div class="ds-lines"></div>
+  <div class="ds-rules"><span>Upper-left reflections</span><span>Consolas Bold → paths</span><span>Shared rounded X</span><span>Dark family outlines</span><span>Slime yellow · Ant green</span></div>
+  <div class="ds-controls"><label for="nds-size-v1">Inspect at</label><select id="nds-size-v1" class="cursor-interaction" aria-label="Reference icon size"><option value="24">24 px</option><option value="48" selected>48 px</option><option value="96">96 px</option></select><span class="ds-meta" data-size-status aria-live="polite">48 px</span></div>
+  <h2>Shared visual vocabulary</h2><div class="ds-grid ds-grammar"></div>
+  <h2>Starter recipes <span class="ds-meta">generated examples</span></h2><div class="ds-grid ds-examples"></div>
+  <details><summary class="cursor-interaction">Approved family · 41 icons</summary><div class="ds-grid ds-family"></div></details>
+  <script>
+    (()=>{
+      const root=document.getElementById('nuclei-icon-design-system-v1'),data=__DATA__,schema='nuclei-icon-design-system-v1';
+      const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+      const swatches=[['Data / outline','dark'],['Operation','pink'],['Light surface','light'],['Pale carrier · 55/45 mix','pale'],['White reflection','white']];
+      for(const [name,key] of swatches){const item=el('div','ds-token'),swatch=el('div','ds-swatch');swatch.style.background=data.tokens.resolvedDefault[key];item.append(swatch,el('span','',name),el('span','ds-meta',data.tokens.resolvedDefault[key]));root.querySelector('.ds-palette').append(item);}
+      for(const [name,width] of Object.entries(data.tokens.strokeWidths)){const item=el('div','ds-stroke'),sample=el('div','ds-stroke-sample'),bar=el('span');bar.style.height=width*4+'px';sample.append(bar);item.append(sample,el('span','',width+' · '+name));root.querySelector('.ds-lines').append(item);}
+      function figure(icon,name){const f=el('figure'),art=el('div','ds-art');for(const theme of ['light','dark']){const img=el('img','ds-'+theme);img.src=icon.images[theme];img.alt=name||icon.name;img.width=96;img.height=96;art.append(img);}f.append(art,el('figcaption','',name||icon.name));return f;}
+      const grammar=[['SlimeParticleGroup','Organic particle'],['ConstructVoxels','Line grid'],['Gh2ExtractParticlePositions','Shared extraction arrow'],['Gh2VoxelAttractorPoint','Rounded point + magnet'],['Gh2ParticlePreviewComponent','Preview eye'],['Gh2VolumeToMesh','Conversion badge']];
+      for(const [id,name] of grammar)root.querySelector('.ds-grammar').append(figure(data.icons.find(i=>i.id===id),name));
+      for(const example of data.examples)root.querySelector('.ds-examples').append(figure(example));
+      for(const icon of data.icons)root.querySelector('.ds-family').append(figure(icon));
+      root.querySelector('summary').textContent='Approved family · '+data.icons.length+' icons';
+      const select=root.querySelector('select');function apply(size){if(![24,48,96].includes(Number(size)))return;select.value=String(size);root.style.setProperty('--ds-icon-size',size+'px');root.querySelector('[data-size-status]').textContent=size+' px';}
+      select.addEventListener('change',()=>{apply(select.value);window.openai?.setWidgetState?.({modelContent:{schema,size:Number(select.value)},privateContent:null}).catch(()=>{});});
+      function restore(snapshot){if(snapshot?.modelContent?.schema===schema)apply(snapshot.modelContent.size);}restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+    })();
+  </script>
+</div>

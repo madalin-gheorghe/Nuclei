@@ -57,12 +57,14 @@ namespace Nuclei4.GH2
         public Gh2VoxelPreviewComponent()
             : base(new Nomen("Voxel Preview", "Voxel Preview", "Nuclei", "Preview"))
         {
+            Gh2PlanarPreviewLayers.EnsureEnabled();
             DocumentChanged += OnDocumentChanged;
             DisplayChanged += OnDisplayChanged;
         }
 
         public Gh2VoxelPreviewComponent(IReader reader) : base(reader)
         {
+            Gh2PlanarPreviewLayers.EnsureEnabled();
             highResolutionPreview = reader.TryRead(HighResolutionPreviewKey, false);
             DocumentChanged += OnDocumentChanged;
             DisplayChanged += OnDisplayChanged;
@@ -123,7 +125,7 @@ namespace Nuclei4.GH2
             access.GetItem(1, out int valueIndex);
             access.GetItem(2, out double minimum);
             access.GetItem(3, out double maximum);
-            access.GetItem(4, out Color color);
+            Color color = Gh2DataAccess.GetColour(access, 4);
             if (field == null || Display == ObjectDisplay.Hidden)
             {
                 ClearFrame();
@@ -186,12 +188,26 @@ namespace Nuclei4.GH2
 
         public override bool DisplayCapable => true;
 
+        internal bool HasVisiblePlanarGpuFrame => Display != ObjectDisplay.Hidden
+            && gpuFrame != null && gpuFrame.IsValid
+            && (gpuFrame.ResX == 1 || gpuFrame.ResY == 1 || gpuFrame.ResZ == 1);
+
         public override BoundingBox DisplayBounds() => bounds;
+
+        internal bool HasPlanarFrame => gpuFrame != null && gpuFrame.IsValid
+            ? gpuFrame.ResX == 1 || gpuFrame.ResY == 1 || gpuFrame.ResZ == 1
+            : !tridimensional && bounds.IsValid;
 
         public override void DisplayFaces(Rhino.Display.DisplayPipeline pipeline, Guises guises, ref BoundingBox displayBounds)
         {
-            if (pipeline == null || Display == ObjectDisplay.Hidden) return;
             displayBounds = bounds;
+            if (HasPlanarFrame) return;
+            DrawFrame(pipeline);
+        }
+
+        internal void DrawFrame(Rhino.Display.DisplayPipeline pipeline)
+        {
+            if (pipeline == null || Display == ObjectDisplay.Hidden) return;
             GpuDensityFieldPreviewFrame frame = gpuFrame;
             if (frame != null && frame.IsValid)
             {
