@@ -6,7 +6,7 @@ Diffusion spreads those signals into nearby cells, and decay controls how long t
 
 ![Ants Intro: example simulation result.](<../.gitbook/assets/result (1).jpg>)
 
-[Download 16\_Ants Intro.gh](files/13-ants-intro.gh)
+[Download 16\_Ants Intro.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/13-ants-intro.gh)
 
 ![Ants Intro: Grasshopper definition showing its connected components and controls.](../assets/examples/13-ants-intro/definition-clean.png)
 

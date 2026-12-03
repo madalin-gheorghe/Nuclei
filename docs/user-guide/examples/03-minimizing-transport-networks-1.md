@@ -6,7 +6,7 @@ As the simulation develops, particles reinforce frequently followed routes and t
 
 ![Minimizing Transport Networks 1: example simulation result.](<../.gitbook/assets/result (2).jpg>)
 
-[Download 02\_Minimizing Transport Networks Simple.gh](files/03-minimizing-transport-networks-1.gh)
+[Download 02\_Minimizing Transport Networks Simple.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/03-minimizing-transport-networks-1.gh)
 
 ![Minimizing Transport Networks 1: Grasshopper definition showing its connected components and controls.](../assets/examples/03-minimizing-transport-networks-1/definition-clean.png)
 

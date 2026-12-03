@@ -6,7 +6,7 @@ The definition also converts the mapped minimum-density field to a volume, allow
 
 ![Function Voxels: example simulation result.](<../.gitbook/assets/result (16).jpg>)
 
-[Download 15\_Function Voxels.gh](files/16-function-voxels.gh)
+[Download 15\_Function Voxels.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/16-function-voxels.gh)
 
 ![Function Voxels: Grasshopper definition showing its connected components and controls.](../assets/examples/16-function-voxels/definition-clean.png)
 

@@ -6,7 +6,7 @@ Particles respond to this prepared signal while continuing to deposit their own.
 
 ![Attractor Curves 2: example simulation result.](<../.gitbook/assets/result (4).jpg>)
 
-[Download 11\_Attractor Curves 2.gh](files/07-attractor-curves-2.gh)
+[Download 11\_Attractor Curves 2.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/07-attractor-curves-2.gh)
 
 ![Attractor Curves 2: Grasshopper definition showing its connected components and controls.](../assets/examples/07-attractor-curves-2/definition-clean.png)
 

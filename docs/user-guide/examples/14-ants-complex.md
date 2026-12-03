@@ -6,7 +6,7 @@ The ants explore the available space and reinforce routes through their food and
 
 ![Ants Complex: example simulation result.](<../.gitbook/assets/result (13).jpg>)
 
-[Download 17\_Ants Complex.gh](files/14-ants-complex.gh)
+[Download 17\_Ants Complex.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/14-ants-complex.gh)
 
 ![Ants Complex: Grasshopper definition showing its connected components and controls.](../assets/examples/14-ants-complex/definition-clean.png)
 

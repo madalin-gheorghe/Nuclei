@@ -6,7 +6,7 @@ The setup also uses different food strength and population settings from the fir
 
 ![Minimizing Transport Networks 2: example simulation result.](<../.gitbook/assets/result (3).jpg>)
 
-[Download 03\_Minimizing Transport Networks Complex.gh](files/04-minimizing-transport-networks-2.gh)
+[Download 03\_Minimizing Transport Networks Complex.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/04-minimizing-transport-networks-2.gh)
 
 ![Minimizing Transport Networks 2: Grasshopper definition showing its connected components and controls.](../assets/examples/04-minimizing-transport-networks-2/definition-clean.png)
 

@@ -6,7 +6,7 @@ Particles respond to those directions while also sensing and reinforcing the sli
 
 ![Vector Fields 2: example simulation result.](<../.gitbook/assets/result (8).jpg>)
 
-[Download 13\_Vector Fields 2.gh](files/09-vector-fields-2.gh)
+[Download 13\_Vector Fields 2.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/09-vector-fields-2.gh)
 
 ![Vector Fields 2: Grasshopper definition showing its connected components and controls.](../assets/examples/09-vector-fields-2/definition-clean.png)
 

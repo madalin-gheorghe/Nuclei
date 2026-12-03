@@ -6,7 +6,7 @@ The group colors help you follow their paths within the combined network. Watch 
 
 ![Multiple Populations: example simulation result.](<../.gitbook/assets/result (9).jpg>)
 
-[Download 06\_Multiple Populations.gh](files/10-multiple-populations.gh)
+[Download 06\_Multiple Populations.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/10-multiple-populations.gh)
 
 ![Multiple Populations: Grasshopper definition showing its connected components and controls.](../assets/examples/10-multiple-populations/definition-clean.png)
 

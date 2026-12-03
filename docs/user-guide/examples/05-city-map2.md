@@ -6,7 +6,7 @@ This version includes a different set of particle controls and a lower signal de
 
 ![City Map + Multiple Populations: example simulation result.](<../.gitbook/assets/result (15).jpg>)
 
-[Download 09\_City Map + Multiple Populations.gh](files/05-city-map2.gh)
+[Download 09\_City Map + Multiple Populations.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/05-city-map2.gh)
 
 ![City Map — alternate definition: Grasshopper definition showing its connected components and controls.](../assets/examples/05-city-map2/definition-clean.png)
 

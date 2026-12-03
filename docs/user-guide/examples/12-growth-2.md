@@ -6,7 +6,7 @@ Follow how the population and its trails develop together as these rules are app
 
 ![Growth 2: example simulation result.](<../.gitbook/assets/result (12).jpg>)
 
-[Download 05\_Growth 2.gh](files/12-growth-2.gh)
+[Download 05\_Growth 2.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/12-growth-2.gh)
 
 ![Growth 2: Grasshopper definition showing its connected components and controls.](../assets/examples/12-growth-2/definition-clean.png)
 
