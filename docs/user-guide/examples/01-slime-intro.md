@@ -6,7 +6,7 @@ This example introduces the complete workflow: create the environment, add parti
 
 ![Slime Intro: example simulation result.](../assets/examples/01-slime-intro/result.jpg)
 
-[Download 01\_Slime Intro.gh](https://github.com/madalin-gheorghe/Nuclei/raw/8ca6a7737ae4137973c249e635aca3537e5d2fc7/docs/user-guide/examples/files/01-slime-intro.gh)
+[Download 01\_Slime Intro.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/01-slime-intro.gh)
 
 ![Slime Intro: Grasshopper definition showing its connected components and controls.](../assets/examples/01-slime-intro/definition-clean.png)
 

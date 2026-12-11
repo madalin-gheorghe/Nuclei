@@ -17,8 +17,6 @@ The [Nuclei V4 GitBook Guide](https://nuclei.gitbook.io/docs/) includes installa
 
 The [V3](examples/v3) and [V4](examples/v4) example folders follow the revised example order and include refreshed definitions and result images. Every V4 example also provides its saved components, controls, and connections as downloadable JSON, with shared JSON Schemas and a reading guide.
 
-The GH1 example pages are regenerated from the 18 source definitions with `tools/docs/Refresh-Gh1GitBook.ps1`; the batch checks the saved graph against a native Grasshopper capture before publication.
-
 
 ## Versions
 

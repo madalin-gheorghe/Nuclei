@@ -6,7 +6,7 @@ The particles still deposit and follow a shared signal, but their sensing condit
 
 ![Gradient Map: example simulation result.](../assets/examples/02-gradient-map/result.jpg)
 
-[Download 07\_Gradient Map.gh](https://github.com/madalin-gheorghe/Nuclei/raw/8ca6a7737ae4137973c249e635aca3537e5d2fc7/docs/user-guide/examples/files/02-gradient-map.gh)
+[Download 07\_Gradient Map.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/02-gradient-map.gh)
 
 ![Gradient Map: Grasshopper canvas showing the embedded image, sensor distance mapping, and solver wiring.](../assets/examples/02-gradient-map/definition-clean.png)
 

@@ -6,7 +6,7 @@ As the particles move, they deposit their own signal and reinforce the paths the
 
 ![City Map: example simulation result.](../assets/examples/05-city-map/result.jpg)
 
-[Download 08\_City Map.gh](https://github.com/madalin-gheorghe/Nuclei/raw/8ca6a7737ae4137973c249e635aca3537e5d2fc7/docs/user-guide/examples/files/05-city-map.gh)
+[Download 08\_City Map.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/05-city-map.gh)
 
 ![City Map: Grasshopper definition showing its connected components and controls.](../assets/examples/05-city-map/definition-clean.png)
 

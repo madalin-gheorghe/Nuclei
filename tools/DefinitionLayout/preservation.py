@@ -1,5 +1,6 @@
 """Keep source payloads intact and compare saved native archives."""
 import hashlib
+import re
 import System
 import xml.etree.ElementTree as ET
 from GH_IO.Serialization import GH_Archive
@@ -137,6 +138,72 @@ def retain_assets(source, output):
     finally: edited.Dispose(); original.Dispose()
 
 
+def retain_gh2_saved_options(source, output):
+    """Keep archived preview flags, list selections, and curve bytes on the review copy."""
+    def read(archive):
+        stream = archive.GetEntry('Document.root').Open()
+        try: return IO.ReadNodeFromStream(stream,None)
+        finally: stream.Dispose()
+
+    def objects(root):
+        container = next(n for n in root.Nodes if str(n.Name)=='Objects')
+        for blob in container.Nodes:
+            obj = next(n for n in blob.Nodes if str(n.Name)=='obj')
+            yield next(str(i.Value.RawData) for i in obj.Items if str(i.Name)=='id'),obj
+
+    def retain_curves(before, after):
+        old_fields = {unicode(i.Name):i for i in before.Items}
+        new_fields = {unicode(i.Name):i for i in after.Items}
+        tag = u'\u03c4'
+        if tag in old_fields and tag in new_fields and not list(before.Nodes) and not list(after.Nodes):
+            old_type = unicode(old_fields[tag].Value.RawData).split(', ')[:2]
+            new_type = unicode(new_fields[tag].Value.RawData).split(', ')[:2]
+            if old_type == new_type and old_type in (
+                ['Rhino.Geometry.PolylineCurve','RhinoCommon'],
+                ['Rhino.Geometry.ArcCurve','RhinoCommon']
+            ):
+                fields = [key for key in old_fields if re.match(u'^\u03b9#\d+$',key)]
+                if len(fields) == 1 and fields[0] in new_fields and set(old_fields) == set(new_fields):
+                    key = fields[0]
+                    if str(old_fields[key].Value.Type) == str(new_fields[key].Value.Type) == 'Byte':
+                        after.ReplaceItem(old_fields[key])
+                        return True
+        old_children = list(before.Nodes)
+        new_children = list(after.Nodes)
+        if [unicode(n.Name) for n in old_children] != [unicode(n.Name) for n in new_children]:
+            return False
+        changed = False
+        for old_child,new_child in zip(old_children,new_children):
+            changed = retain_curves(old_child,new_child) or changed
+        return changed
+
+    original, edited = ZipFile.OpenRead(source), ZipFile.Open(output,ZipArchiveMode.Update)
+    try:
+        saved = dict(objects(read(original)))
+        root = read(edited)
+        changed = False
+        for oid,obj in objects(root):
+            if oid not in saved: continue
+            changed = retain_curves(saved[oid],obj) or changed
+            previous = {str(i.Name):i for i in saved[oid].Items}
+            current = {str(i.Name):i for i in obj.Items}
+            for name in ('HighResolutionPreview','ListSelection'):
+                if name in previous:
+                    old = previous[name]
+                    if name in current:
+                        obj.ReplaceItem(old)
+                    else:
+                        obj.AddItem(old)
+                    changed = True
+        if changed:
+            encoded = IO.WriteNodeToByteArray(root,None)
+            edited.GetEntry('Document.root').Delete()
+            stream = edited.CreateEntry('Document.root').Open()
+            try: stream.Write(encoded,0,encoded.Length)
+            finally: stream.Dispose()
+    finally: edited.Dispose(); original.Dispose()
+
+
 def gh2_content(path, applied):
     archive = ZipFile.OpenRead(path)
     try:
@@ -157,7 +224,19 @@ def gh2_content(path, applied):
             return tuple(value(v) for v in x)
         return unicode(x)
     def items(node):
-        return dict((str(i.Name),(str(i.Value.Type),value(i.Value.RawData))) for i in node.Items)
+        fields = {}
+        for item in node.Items:
+            name = unicode(item.Name)
+            data = value(item.Value.RawData)
+            # Rhino and Grasshopper rewrite assembly versions in native type tags on save.
+            # Keep comparing the type identity and all serialized values.
+            if re.match(u'^\u03c4(?:#\d+)?$', name) and isinstance(data, basestring):
+                data = re.sub(r'^(Rhino\.Geometry\.[\w.]+, RhinoCommon), Version=\d+(?:\.\d+){3}(, Culture=neutral, PublicKeyToken=552281e97c755530)$',
+                              r'\1\2', data)
+                data = re.sub(r'^(Grasshopper2\.Types\.[\w.]+, Grasshopper2), Version=\d+(?:\.\d+){3}(, Culture=neutral, PublicKeyToken=null)$',
+                              r'\1\2', data)
+            fields[name] = (str(item.Value.Type),data)
+        return fields
     def canonical(node, oid, owner=False):
         name = str(node.Name)
         values = items(node)

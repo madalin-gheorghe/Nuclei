@@ -84,7 +84,10 @@ For GH1 use `.gh` on both sides and select a slider from the GH1 input. Each out
 
 ## Review a whole canvas in Rhino
 
-Double-click **Review Remaining.cmd** to prepare GH2 examples 10–18 in one private Rhino session. The batch pairs each file with its GH1 original, reopens each copy, and opens an illustrated index under `reviews/GH2-layouts/Batch_*`. Each run creates a separate review folder. To rerun selected examples from PowerShell, use `& ./tools/DefinitionLayout/Review-Remaining.ps1 -Numbers 12,13`.
+The default batch reviews GH2 examples 10, 11, and 14–18 in one private Rhino session. Vector Fields 1 and 2 are reserved for manual review. The batch reads the current GH2 examples from `examples/v4/gh2/`, pairs each with its GH1 original, and reopens each review copy. The illustrated index goes under `.local-work/gh2-validation/reviews/Batch_*`. To review selected examples from PowerShell, use `& ./tools/DefinitionLayout/Review-Remaining.ps1 -Numbers 10,11`.
+
+For an installed standalone Yak adapter, pass `-PluginDirectory $adapter`
+using the adapter directory from the conversion example above.
 
 Double-click **Review Definition.cmd**, choose a saved Grasshopper file, and wait for the output folder to open. Open **Review.html** to inspect the canvas or open the definition itself in Rhino. Each run creates a dated folder under **Layout Reviews** beside the chosen file.
 

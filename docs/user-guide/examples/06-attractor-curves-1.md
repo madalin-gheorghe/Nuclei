@@ -6,7 +6,7 @@ The curves establish the attraction pattern, while particles add their own signa
 
 ![Attractor Curves 1: example simulation result.](../assets/examples/06-attractor-curves-1/result.jpg)
 
-[Download 10\_Attractor Curves 1.gh](https://github.com/madalin-gheorghe/Nuclei/raw/8ca6a7737ae4137973c249e635aca3537e5d2fc7/docs/user-guide/examples/files/06-attractor-curves-1.gh)
+[Download 10\_Attractor Curves 1.gh](https://github.com/madalin-gheorghe/Nuclei/raw/de5c9a5d650cdc0c982762a9435535567cdae112/docs/user-guide/examples/files/06-attractor-curves-1.gh)
 
 ![Attractor Curves 1: Grasshopper definition showing its connected components and controls.](../assets/examples/06-attractor-curves-1/definition-clean.png)
 

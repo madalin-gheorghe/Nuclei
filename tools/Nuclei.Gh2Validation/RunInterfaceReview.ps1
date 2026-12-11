@@ -9,7 +9,7 @@ if ($Mode -in 'definitionlayout','layoutcapture','missingconversion') {
 $profile=Join-Path $run 'profile'; $gh1=Join-Path $run 'gh1'; $gh2=Join-Path $run 'gh2'
 New-Item -ItemType Directory -Force "$profile\roaming\Settings","$gh1\Libraries",$gh2,"$run\tools" | Out-Null
 $source=Join-Path $repo 'src\v4\Nuclei4.GH2\bin\Release\net8.0-windows'
-if($PluginDirectory){$gh2=(Resolve-Path -LiteralPath $PluginDirectory).Path;if($Mode -ne 'missingconversion'){$source=$gh2}}
+if($PluginDirectory){$gh2=(Resolve-Path -LiteralPath $PluginDirectory).Path;if($Mode -notin 'missingconversion','definitionlayout','layoutcapture' -or (Test-Path -LiteralPath "$gh2\Nuclei4.dll")){$source=$gh2}}
 else{Get-ChildItem $source -File | Where-Object Extension -in '.dll','.rhp','.json','.gha','.config' | Copy-Item -Destination $gh2}
 Get-ChildItem $source -File | Where-Object { $_.Extension -in '.dll','.gha','.json','.config' -and $_.Name -match '^(Nuclei4|Vortice\.|SharpGen\.)' } | Copy-Item -Destination "$gh1\Libraries"
 if(!(Test-Path -LiteralPath "$gh1\Libraries\Nuclei4.gha")){
@@ -29,6 +29,8 @@ if ($Mode -eq 'layoutcapture') {
 }
 if ($Mode -eq 'missingconversion') {
  $bootstrap=$bootstrap.Replace("'gh2_interface_probe.py'","'../DefinitionLayout/convert_missing.py'")
+}
+if ($Mode -in 'missingconversion','definitionlayout','layoutcapture') {
  # Standalone Yak loads the inner adapter from bytes. Check its owning host
  # against the explicitly selected RHP when the adapter has no file location.
  $bootstrap=$bootstrap.Replace(" if len(result['candidate_assemblies'])!=1 or os.path.normcase(os.path.abspath(result['candidate_assemblies'][0]['path']))!=os.path.normcase(expected):raise Exception('staged GH2 candidate not uniquely loaded')", @'
@@ -56,7 +58,7 @@ $env:NUCLEI_GH1_PRIVATE_ROOT=$gh1;$env:NUCLEI_INTERFACE_TOOLS=$PSScriptRoot;$env
 $env:NUCLEI_INTERFACE_LEAVE_OPEN=if($LeaveOpen){'1'}else{'0'}
 [IO.File]::WriteAllText("$profile\roaming\Settings\CustomPluginInclude.txt",$env:NUCLEI_GH2_TEST_PLUGIN+[Environment]::NewLine)
 $candidateFiles=@("$gh2\Nuclei4.GH2.rhp")
-if ($Mode -ne 'missingconversion' -or !$PluginDirectory) {
+if (Test-Path -LiteralPath "$gh2\Nuclei4.dll") {
     $candidateFiles+=@("$gh2\Nuclei4.dll","$gh2\Nuclei4.Gpu.D3D11.dll")
 }
 Get-FileHash -LiteralPath $candidateFiles | Select-Object Path,Hash | ConvertTo-Json | Set-Content "$run\candidate.json"
