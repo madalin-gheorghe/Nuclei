@@ -4,7 +4,7 @@
   "title": "Attractor Curves 1",
   "source": {
     "file": "../files/06-attractor-curves-1.gh",
-    "sha256": "0adf18a70062fb0fc67e714af8ff3a231ee32bd73d5d9ea39deed503a56537a3",
+    "sha256": "ac5142e141c7cc311e2acf9b0666f94b508f41d069b156af6646a494785020c9",
     "documentId": "81a09eac-6d40-4cfc-a471-227e24b1a80b"
   },
   "extraction": {
@@ -550,7 +550,7 @@
         {
           "name": "Version",
           "type": "gh_string",
-          "value": "9.0.26251.12303"
+          "value": "9.2.26342.13001"
         }
       ],
       "chunks": [],
@@ -577,7 +577,7 @@
         {
           "name": "Version",
           "type": "gh_string",
-          "value": "9.0.26251.12303"
+          "value": "9.2.26342.13001"
         }
       ],
       "chunks": [],
@@ -604,7 +604,7 @@
         {
           "name": "Version",
           "type": "gh_string",
-          "value": "9.0.26251.12303"
+          "value": "9.2.26342.13001"
         }
       ],
       "chunks": [],
@@ -631,7 +631,7 @@
         {
           "name": "Version",
           "type": "gh_string",
-          "value": "9.0.26251.12303"
+          "value": "9.2.26342.13001"
         }
       ],
       "chunks": [],
@@ -643,12 +643,12 @@
         {
           "name": "AssemblyFullName",
           "type": "gh_string",
-          "value": "Nuclei4, Version=4.1.0.0, Culture=neutral, PublicKeyToken=null"
+          "value": "Nuclei4, Version=4.2.0.0, Culture=neutral, PublicKeyToken=null"
         },
         {
           "name": "AssemblyVersion",
           "type": "gh_string",
-          "value": "4.1.0.0"
+          "value": "4.2.0.0"
         },
         {
           "name": "Author",
@@ -1326,9 +1326,15 @@
             "value": "340786e7-6257-427e-aace-4850fb9f63ae"
           },
           {
+            "name": "ID",
+            "type": "gh_guid",
+            "index": 10,
+            "value": "f2b47509-2e88-4e82-ba27-824e13aee3a2"
+          },
+          {
             "name": "ID_Count",
             "type": "gh_int32",
-            "value": "10"
+            "value": "11"
           },
           {
             "name": "InstanceGuid",
@@ -1363,7 +1369,8 @@
         "82afd9c8-dc05-4346-8dee-91abc272a85f",
         "cb6e96ca-2d14-43b6-9c61-8b59ffdb5daf",
         "f17e0640-9165-4102-854f-cf017f8ea62f",
-        "340786e7-6257-427e-aace-4850fb9f63ae"
+        "340786e7-6257-427e-aace-4850fb9f63ae",
+        "f2b47509-2e88-4e82-ba27-824e13aee3a2"
       ]
     },
     {
@@ -1599,12 +1606,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>60</X>\n                          <Y>100</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>83</X>\n                          <Y>100</Y>\n                          <W>240</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>60.517548</X>\n                          <Y>100.74631</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>83.51755</X>\n                          <Y>100.74631</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -1703,12 +1710,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>60</X>\n                          <Y>138</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>149</X>\n                          <Y>138</Y>\n                          <W>174</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>60.517548</X>\n                          <Y>138.7468</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>149.51755</X>\n                          <Y>138.7468</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -1934,12 +1941,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4437</X>\n                          <Y>487</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3266</X>\n                          <Y>487</Y>\n                          <W>192</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4437.7705</X>\n                          <Y>487.60464</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3266.85</X>\n                          <Y>487.60464</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -2038,12 +2045,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4437</X>\n                          <Y>601</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3257</X>\n                          <Y>601</Y>\n                          <W>201</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4437.7705</X>\n                          <Y>601.8339</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3257.85</X>\n                          <Y>601.8339</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -2142,12 +2149,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4437</X>\n                          <Y>525</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3270</X>\n                          <Y>525</Y>\n                          <W>187</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4437.858</X>\n                          <Y>525.5408</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3270.9375</X>\n                          <Y>525.5408</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -2310,12 +2317,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>60</X>\n                          <Y>62</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>141</X>\n                          <Y>62</Y>\n                          <W>182</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>60.749786</X>\n                          <Y>62.879265</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>141.74979</X>\n                          <Y>62.879265</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -2601,12 +2608,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2722</X>\n                          <Y>522</Y>\n                          <W>61</W>\n                          <H>44</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2099</X>\n                          <Y>360</Y>\n                          <W>61</W>\n                          <H>44</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2753</X>\n                          <Y>544</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2130</X>\n                          <Y>382</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -2705,12 +2712,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2411</X>\n                          <Y>562</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1859</X>\n                          <Y>401</Y>\n                          <W>193</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2411.1597</X>\n                          <Y>562.5074</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>1859.0964</X>\n                          <Y>401.38467</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -2809,12 +2816,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2411</X>\n                          <Y>524</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1856</X>\n                          <Y>363</Y>\n                          <W>196</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2411.1572</X>\n                          <Y>524.2915</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>1856.094</X>\n                          <Y>363.1688</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -2850,7 +2857,7 @@
           {
             "name": "ListCount",
             "type": "gh_int32",
-            "value": "8"
+            "value": "7"
           },
           {
             "name": "ListMode",
@@ -3022,7 +3029,7 @@
               {
                 "name": "Name",
                 "type": "gh_string",
-                "value": "Slime Food"
+                "value": "Food"
               },
               {
                 "name": "Selected",
@@ -3032,28 +3039,6 @@
             ],
             "chunks": [],
             "index": 6
-          },
-          {
-            "name": "ListItem",
-            "items": [
-              {
-                "name": "Expression",
-                "type": "gh_string",
-                "value": "13"
-              },
-              {
-                "name": "Name",
-                "type": "gh_string",
-                "value": "Ant Food"
-              },
-              {
-                "name": "Selected",
-                "type": "gh_bool",
-                "value": "false"
-              }
-            ],
-            "chunks": [],
-            "index": 7
           }
         ]
       },
@@ -3063,12 +3048,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4044</X>\n                          <Y>303</Y>\n                          <W>160</W>\n                          <H>176</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2853</X>\n                          <Y>147</Y>\n                          <W>160</W>\n                          <H>154</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4081</X>\n                          <Y>303</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2890</X>\n                          <Y>147</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -3141,12 +3126,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3474</X>\n                          <Y>416</Y>\n                          <W>144</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2509</X>\n                          <Y>324</Y>\n                          <W>144</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3556.096</X>\n                          <Y>426.90683</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2590.9802</X>\n                          <Y>334.78412</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -3393,12 +3378,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4405</X>\n                          <Y>915</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3288</X>\n                          <Y>898</Y>\n                          <W>170</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4405.0225</X>\n                          <Y>915.979</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3288.102</X>\n                          <Y>898.979</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -3497,12 +3482,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4405</X>\n                          <Y>953</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3287</X>\n                          <Y>936</Y>\n                          <W>171</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4405.2964</X>\n                          <Y>953.4888</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3287.376</X>\n                          <Y>936.4888</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -3601,12 +3586,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4405</X>\n                          <Y>877</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3252</X>\n                          <Y>860</Y>\n                          <W>206</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4405.2524</X>\n                          <Y>877.7864</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3252.332</X>\n                          <Y>860.7864</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -3705,12 +3690,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4405</X>\n                          <Y>839</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3261</X>\n                          <Y>822</Y>\n                          <W>197</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4405.162</X>\n                          <Y>839.65405</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3261.2417</X>\n                          <Y>822.65405</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -3809,12 +3794,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4405</X>\n                          <Y>801</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3248</X>\n                          <Y>784</Y>\n                          <W>210</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4405.517</X>\n                          <Y>801.7552</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3248.5967</X>\n                          <Y>784.7552</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -3913,12 +3898,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4405</X>\n                          <Y>763</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3295</X>\n                          <Y>746</Y>\n                          <W>163</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4405.26</X>\n                          <Y>763.4327</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3295.3394</X>\n                          <Y>746.4327</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -3980,7 +3965,7 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4970</X>\n                          <Y>81</Y>\n                          <W>97</W>\n                          <H>22</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3756</X>\n                          <Y>81</Y>\n                          <W>97</W>\n                          <H>22</H>\n                        </item>"
           }
         ],
         "chunks": []
@@ -4076,7 +4061,7 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>5159</X>\n                          <Y>202</Y>\n                          <W>156</W>\n                          <H>24</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3945</X>\n                          <Y>202</Y>\n                          <W>156</W>\n                          <H>24</H>\n                        </item>"
           }
         ],
         "chunks": []
@@ -4175,12 +4160,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4438</X>\n                          <Y>1039</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3282</X>\n                          <Y>1009</Y>\n                          <W>176</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4438.0225</X>\n                          <Y>1039.7213</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3282.102</X>\n                          <Y>1009.5592</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -5032,12 +5017,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1687</X>\n                          <Y>419</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1188</X>\n                          <Y>327</Y>\n                          <W>215</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>1687.9517</X>\n                          <Y>419.18375</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>1188.366</X>\n                          <Y>327.06104</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -5233,12 +5218,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2264</X>\n                          <Y>411</Y>\n                          <W>89</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1717</X>\n                          <Y>319</Y>\n                          <W>89</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2309.4421</X>\n                          <Y>421.25522</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>1761.8564</X>\n                          <Y>329.1325</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -5468,9 +5453,39 @@
             "value": "3a672ac9-483b-4050-9584-2da2c809520e"
           },
           {
+            "name": "ID",
+            "type": "gh_guid",
+            "index": 22,
+            "value": "7990404b-c571-4210-9e83-722de2083aaf"
+          },
+          {
+            "name": "ID",
+            "type": "gh_guid",
+            "index": 23,
+            "value": "1cf26e18-3c1b-46ec-8f24-ec6f355b1b61"
+          },
+          {
+            "name": "ID",
+            "type": "gh_guid",
+            "index": 24,
+            "value": "6852ddb9-c3e3-46dc-a24d-847ca709166d"
+          },
+          {
+            "name": "ID",
+            "type": "gh_guid",
+            "index": 25,
+            "value": "364d0ba3-c45e-4595-9f70-61565dc208a6"
+          },
+          {
+            "name": "ID",
+            "type": "gh_guid",
+            "index": 26,
+            "value": "d1a34200-e25c-4d88-b248-32ae06dc5b9b"
+          },
+          {
             "name": "ID_Count",
             "type": "gh_int32",
-            "value": "22"
+            "value": "27"
           },
           {
             "name": "InstanceGuid",
@@ -5517,7 +5532,12 @@
         "47150742-a5ca-4e31-8120-1c8a5df26826",
         "c4766ecd-33e0-4556-8084-79272b48c729",
         "59c70537-3dfb-49d9-9945-593313632d55",
-        "3a672ac9-483b-4050-9584-2da2c809520e"
+        "3a672ac9-483b-4050-9584-2da2c809520e",
+        "7990404b-c571-4210-9e83-722de2083aaf",
+        "1cf26e18-3c1b-46ec-8f24-ec6f355b1b61",
+        "6852ddb9-c3e3-46dc-a24d-847ca709166d",
+        "364d0ba3-c45e-4595-9f70-61565dc208a6",
+        "d1a34200-e25c-4d88-b248-32ae06dc5b9b"
       ]
     },
     {
@@ -5891,12 +5911,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3351</X>\n                          <Y>409</Y>\n                          <W>65</W>\n                          <H>64</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2412</X>\n                          <Y>316</Y>\n                          <W>65</W>\n                          <H>64</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3382</X>\n                          <Y>441</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2443</X>\n                          <Y>348</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -6052,12 +6072,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2721</X>\n                          <Y>409</Y>\n                          <W>62</W>\n                          <H>28</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2314</X>\n                          <Y>334</Y>\n                          <W>62</W>\n                          <H>28</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2753</X>\n                          <Y>423</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2346</X>\n                          <Y>348</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -7356,12 +7376,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1527</X>\n                          <Y>357</Y>\n                          <W>102</W>\n                          <H>64</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1037</X>\n                          <Y>264</Y>\n                          <W>102</W>\n                          <H>64</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>1559</X>\n                          <Y>389</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>1069</X>\n                          <Y>296</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -7517,12 +7537,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>574</X>\n                          <Y>450</Y>\n                          <W>85</W>\n                          <H>28</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>683</X>\n                          <Y>417</Y>\n                          <W>85</W>\n                          <H>28</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>614</X>\n                          <Y>464</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>723</X>\n                          <Y>431</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -7813,12 +7833,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1423</X>\n                          <Y>476</Y>\n                          <W>66</W>\n                          <H>44</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>933</X>\n                          <Y>383</Y>\n                          <W>66</W>\n                          <H>44</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>1455</X>\n                          <Y>498</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>965</X>\n                          <Y>405</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -8104,12 +8124,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1013</X>\n                          <Y>466</Y>\n                          <W>61</W>\n                          <H>44</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>816</X>\n                          <Y>373</Y>\n                          <W>61</W>\n                          <H>44</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>1044</X>\n                          <Y>488</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>847</X>\n                          <Y>395</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -8208,12 +8228,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>702</X>\n                          <Y>468</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>573</X>\n                          <Y>376</Y>\n                          <W>196</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>702.83606</X>\n                          <Y>468.48334</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>573.7729</X>\n                          <Y>376.36063</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -8312,12 +8332,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1112</X>\n                          <Y>498</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>719</X>\n                          <Y>481</Y>\n                          <W>159</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>1112.3754</X>\n                          <Y>498.51154</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>719.3122</X>\n                          <Y>481.38882</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -8608,12 +8628,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2821</X>\n                          <Y>532</Y>\n                          <W>66</W>\n                          <H>44</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2198</X>\n                          <Y>370</Y>\n                          <W>66</W>\n                          <H>44</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2853</X>\n                          <Y>554</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2230</X>\n                          <Y>392</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -8904,12 +8924,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3236</X>\n                          <Y>542</Y>\n                          <W>77</W>\n                          <H>44</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2299</X>\n                          <Y>380</Y>\n                          <W>77</W>\n                          <H>44</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3267</X>\n                          <Y>564</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2330</X>\n                          <Y>402</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -9008,12 +9028,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2925</X>\n                          <Y>564</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2072</X>\n                          <Y>442</Y>\n                          <W>193</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2925.1602</X>\n                          <Y>564.6761</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2072.097</X>\n                          <Y>442.56815</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -9546,12 +9566,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3676</X>\n                          <Y>321</Y>\n                          <W>65</W>\n                          <H>44</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2699</X>\n                          <Y>301</Y>\n                          <W>65</W>\n                          <H>44</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3707</X>\n                          <Y>343</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2730</X>\n                          <Y>323</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -9624,12 +9644,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3522</X>\n                          <Y>323</Y>\n                          <W>96</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2557</X>\n                          <Y>231</Y>\n                          <W>96</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3580.3901</X>\n                          <Y>333.90683</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2615.0496</X>\n                          <Y>241.78412</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -9697,12 +9717,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2276</X>\n                          <Y>323</Y>\n                          <W>77</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1728</X>\n                          <Y>231</Y>\n                          <W>77</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2314.742</X>\n                          <Y>333.21573</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>1767.1562</X>\n                          <Y>241.09302</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -9775,12 +9795,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3799</X>\n                          <Y>343</Y>\n                          <W>187</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>2826</X>\n                          <Y>323</Y>\n                          <W>187</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3902.7585</X>\n                          <Y>353.95682</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2929.6953</X>\n                          <Y>333.95682</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -10230,12 +10250,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1008</X>\n                          <Y>337</Y>\n                          <W>66</W>\n                          <H>44</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>811</X>\n                          <Y>244</Y>\n                          <W>66</W>\n                          <H>44</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>1040</X>\n                          <Y>359</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>843</X>\n                          <Y>266</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -10334,12 +10354,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4405</X>\n                          <Y>725</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3257</X>\n                          <Y>708</Y>\n                          <W>201</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4405.6104</X>\n                          <Y>725.42413</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3257.69</X>\n                          <Y>708.42413</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -11452,12 +11472,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1998</X>\n                          <Y>357</Y>\n                          <W>208</W>\n                          <H>104</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>1449</X>\n                          <Y>264</Y>\n                          <W>208</W>\n                          <H>104</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>2112</X>\n                          <Y>409</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>1563</X>\n                          <Y>316</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -11608,12 +11628,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>554</X>\n                          <Y>337</Y>\n                          <W>105</W>\n                          <H>28</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>663</X>\n                          <Y>252</Y>\n                          <W>105</W>\n                          <H>28</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>608</X>\n                          <Y>351</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>717</X>\n                          <Y>266</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -11684,6 +11704,11 @@
           "savedState": {
             "name": "param_input",
             "items": [
+              {
+                "name": "Access",
+                "type": "gh_int32",
+                "value": "1"
+              },
               {
                 "name": "Description",
                 "type": "gh_string",
@@ -12042,11 +12067,6 @@
             "value": "true"
           },
           {
-            "name": "HighResolutionPreview",
-            "type": "gh_bool",
-            "value": "false"
-          },
-          {
             "name": "IconDisplay",
             "type": "gh_int32",
             "value": "2"
@@ -12075,12 +12095,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>5377</X>\n                          <Y>232</Y>\n                          <W>69</W>\n                          <H>104</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4163</X>\n                          <Y>232</Y>\n                          <W>69</W>\n                          <H>104</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>5432</X>\n                          <Y>284</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4218</X>\n                          <Y>284</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -12377,314 +12397,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4252</X>\n                          <Y>359</Y>\n                          <W>127</W>\n                          <H>64</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3064</X>\n                          <Y>281</Y>\n                          <W>127</W>\n                          <H>64</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4322</X>\n                          <Y>391</Y>\n                        </item>"
-          }
-        ],
-        "chunks": []
-      },
-      "groupMembers": []
-    },
-    {
-      "id": "8374aef9-ee04-47f4-9bd1-55f0982795ce",
-      "componentGuid": "6a35ef3b-11f7-4d48-8103-683e82b2dd5d",
-      "name": "Define Voxel Values",
-      "nickname": "Voxel Values",
-      "libraryId": "a4810f34-10b6-480c-a6d0-607aac4e8d2a",
-      "inputs": [
-        {
-          "id": "a7f11563-fcfd-4987-b53c-a36cd4589cb3",
-          "index": 0,
-          "name": "Voxels",
-          "nickname": "voxels",
-          "savedState": {
-            "name": "param_input",
-            "items": [
-              {
-                "name": "Description",
-                "type": "gh_string",
-                "value": "Connects to Voxel Constructor"
-              },
-              {
-                "name": "InstanceGuid",
-                "type": "gh_guid",
-                "value": "a7f11563-fcfd-4987-b53c-a36cd4589cb3"
-              },
-              {
-                "name": "Name",
-                "type": "gh_string",
-                "value": "Voxels"
-              },
-              {
-                "name": "NickName",
-                "type": "gh_string",
-                "value": "voxels"
-              },
-              {
-                "name": "Optional",
-                "type": "gh_bool",
-                "value": "false"
-              },
-              {
-                "name": "Source",
-                "type": "gh_guid",
-                "index": 0,
-                "value": "02e56791-972c-4c66-8066-17b0bf83f83b"
-              },
-              {
-                "name": "SourceCount",
-                "type": "gh_int32",
-                "value": "1"
-              }
-            ],
-            "chunks": [],
-            "index": 0
-          }
-        },
-        {
-          "id": "3191b8a9-bc13-4d6e-87e8-749665ce2dd0",
-          "index": 1,
-          "name": "Type",
-          "nickname": "type",
-          "savedState": {
-            "name": "param_input",
-            "items": [
-              {
-                "name": "Description",
-                "type": "gh_string",
-                "value": "Type of Voxel Value"
-              },
-              {
-                "name": "InstanceGuid",
-                "type": "gh_guid",
-                "value": "3191b8a9-bc13-4d6e-87e8-749665ce2dd0"
-              },
-              {
-                "name": "Name",
-                "type": "gh_string",
-                "value": "Type"
-              },
-              {
-                "name": "NickName",
-                "type": "gh_string",
-                "value": "type"
-              },
-              {
-                "name": "Optional",
-                "type": "gh_bool",
-                "value": "false"
-              },
-              {
-                "name": "Source",
-                "type": "gh_guid",
-                "index": 0,
-                "value": "4af89105-e259-4f71-8189-e9364990ec79"
-              },
-              {
-                "name": "SourceCount",
-                "type": "gh_int32",
-                "value": "1"
-              }
-            ],
-            "chunks": [
-              {
-                "name": "PersistentData",
-                "items": [
-                  {
-                    "name": "Count",
-                    "type": "gh_int32",
-                    "value": "1"
-                  }
-                ],
-                "chunks": [
-                  {
-                    "name": "Branch",
-                    "items": [
-                      {
-                        "name": "Count",
-                        "type": "gh_int32",
-                        "value": "1"
-                      },
-                      {
-                        "name": "Path",
-                        "type": "gh_string",
-                        "value": "{0}"
-                      }
-                    ],
-                    "chunks": [
-                      {
-                        "name": "Item",
-                        "items": [
-                          {
-                            "name": "number",
-                            "type": "gh_int32",
-                            "value": "0"
-                          }
-                        ],
-                        "chunks": [],
-                        "index": 0
-                      }
-                    ],
-                    "index": 0
-                  }
-                ]
-              }
-            ],
-            "index": 1
-          }
-        },
-        {
-          "id": "1013bebe-fd7d-406d-be83-6c87e2e97286",
-          "index": 2,
-          "name": "Multiplier Value",
-          "nickname": "multiplier",
-          "savedState": {
-            "name": "param_input",
-            "items": [
-              {
-                "name": "Access",
-                "type": "gh_int32",
-                "value": "2"
-              },
-              {
-                "name": "Description",
-                "type": "gh_string",
-                "value": "Value Assigned to Voxel will Multiply the Particle Settings"
-              },
-              {
-                "name": "InstanceGuid",
-                "type": "gh_guid",
-                "value": "1013bebe-fd7d-406d-be83-6c87e2e97286"
-              },
-              {
-                "name": "Name",
-                "type": "gh_string",
-                "value": "Multiplier Value"
-              },
-              {
-                "name": "NickName",
-                "type": "gh_string",
-                "value": "multiplier"
-              },
-              {
-                "name": "Optional",
-                "type": "gh_bool",
-                "value": "false"
-              },
-              {
-                "name": "Source",
-                "type": "gh_guid",
-                "index": 0,
-                "value": "f2b47509-2e88-4e82-ba27-824e13aee3a2"
-              },
-              {
-                "name": "SourceCount",
-                "type": "gh_int32",
-                "value": "1"
-              }
-            ],
-            "chunks": [],
-            "index": 2
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "id": "0358b2de-1ae6-4046-ad08-268bf5fbf94b",
-          "index": 0,
-          "name": "Output Voxels",
-          "nickname": "voxels",
-          "savedState": {
-            "name": "param_output",
-            "items": [
-              {
-                "name": "Description",
-                "type": "gh_string",
-                "value": "Output Voxels"
-              },
-              {
-                "name": "InstanceGuid",
-                "type": "gh_guid",
-                "value": "0358b2de-1ae6-4046-ad08-268bf5fbf94b"
-              },
-              {
-                "name": "Name",
-                "type": "gh_string",
-                "value": "Output Voxels"
-              },
-              {
-                "name": "NickName",
-                "type": "gh_string",
-                "value": "voxels"
-              },
-              {
-                "name": "Optional",
-                "type": "gh_bool",
-                "value": "false"
-              },
-              {
-                "name": "SourceCount",
-                "type": "gh_int32",
-                "value": "0"
-              }
-            ],
-            "chunks": [],
-            "index": 0
-          }
-        }
-      ],
-      "savedState": {
-        "name": "Container",
-        "items": [
-          {
-            "name": "Description",
-            "type": "gh_string",
-            "value": "Define Voxel Differentiated Values"
-          },
-          {
-            "name": "Hidden",
-            "type": "gh_bool",
-            "value": "true"
-          },
-          {
-            "name": "IconDisplay",
-            "type": "gh_int32",
-            "value": "2"
-          },
-          {
-            "name": "InstanceGuid",
-            "type": "gh_guid",
-            "value": "8374aef9-ee04-47f4-9bd1-55f0982795ce"
-          },
-          {
-            "name": "Name",
-            "type": "gh_string",
-            "value": "Define Voxel Values"
-          },
-          {
-            "name": "NickName",
-            "type": "gh_string",
-            "value": "Voxel Values"
-          }
-        ],
-        "chunks": []
-      },
-      "canvas": {
-        "name": "Attributes",
-        "items": [
-          {
-            "name": "Bounds",
-            "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4769</X>\n                          <Y>359</Y>\n                          <W>127</W>\n                          <H>64</H>\n                        </item>"
-          },
-          {
-            "name": "Pivot",
-            "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4839</X>\n                          <Y>391</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3134</X>\n                          <Y>313</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -12883,12 +12601,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4749</X>\n                          <Y>1035</Y>\n                          <W>147</W>\n                          <H>28</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3535</X>\n                          <Y>1005</Y>\n                          <W>147</W>\n                          <H>28</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4811</X>\n                          <Y>1049</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3597</X>\n                          <Y>1019</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -13103,12 +12821,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4818</X>\n                          <Y>90</Y>\n                          <W>94</W>\n                          <H>44</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3604</X>\n                          <Y>90</Y>\n                          <W>94</W>\n                          <H>44</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4855</X>\n                          <Y>112</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3641</X>\n                          <Y>112</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -13524,12 +13242,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>5163</X>\n                          <Y>80</Y>\n                          <W>147</W>\n                          <H>84</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3949</X>\n                          <Y>80</Y>\n                          <W>147</W>\n                          <H>84</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>5243</X>\n                          <Y>122</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4029</X>\n                          <Y>122</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -14014,12 +13732,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4748</X>\n                          <Y>485</Y>\n                          <W>148</W>\n                          <H>84</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3534</X>\n                          <Y>485</Y>\n                          <W>148</W>\n                          <H>84</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4805</X>\n                          <Y>527</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3591</X>\n                          <Y>527</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -14118,12 +13836,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4437</X>\n                          <Y>563</Y>\n                          <W>263</W>\n                          <H>20</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3295</X>\n                          <Y>563</Y>\n                          <W>163</W>\n                          <H>20</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4437.793</X>\n                          <Y>563.07306</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3295.8726</X>\n                          <Y>563.07306</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -15057,12 +14775,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4716</X>\n                          <Y>683</Y>\n                          <W>180</W>\n                          <H>204</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3502</X>\n                          <Y>666</Y>\n                          <W>180</W>\n                          <H>204</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4813</X>\n                          <Y>785</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3599</X>\n                          <Y>768</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -15336,12 +15054,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>5368</X>\n                          <Y>83</Y>\n                          <W>78</W>\n                          <H>64</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4154</X>\n                          <Y>83</Y>\n                          <W>78</W>\n                          <H>64</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>5432</X>\n                          <Y>115</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4218</X>\n                          <Y>115</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -15403,7 +15121,7 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4614</X>\n                          <Y>1128</Y>\n                          <W>96</W>\n                          <H>22</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3360</X>\n                          <Y>1092</Y>\n                          <W>96</W>\n                          <H>22</H>\n                        </item>"
           }
         ],
         "chunks": []
@@ -15602,12 +15320,12 @@
           {
             "name": "Bounds",
             "type": "gh_drawing_rectanglef",
-            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>4758</X>\n                          <Y>1125</Y>\n                          <W>138</W>\n                          <H>28</H>\n                        </item>"
+            "xmlValue": "<item name=\"Bounds\" type_name=\"gh_drawing_rectanglef\" type_code=\"35\">\n                          <X>3544</X>\n                          <Y>1089</Y>\n                          <W>138</W>\n                          <H>28</H>\n                        </item>"
           },
           {
             "name": "Pivot",
             "type": "gh_drawing_pointf",
-            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>4806</X>\n                          <Y>1139</Y>\n                        </item>"
+            "xmlValue": "<item name=\"Pivot\" type_name=\"gh_drawing_pointf\" type_code=\"31\">\n                          <X>3592</X>\n                          <Y>1103</Y>\n                        </item>"
           }
         ],
         "chunks": []
@@ -15683,6 +15401,77 @@
       "groupMembers": [
         "17519c88-a7a9-45e7-90ca-566671a0e472",
         "1ffa42cf-f44b-4f49-a779-3639fc224cff"
+      ]
+    },
+    {
+      "id": "4039a25a-7cce-4a53-8bd2-1b9ea6afb102",
+      "componentGuid": "c552a431-af5b-46a9-a8a4-0fcbc27ef596",
+      "name": "Group",
+      "nickname": "Wrap Settings",
+      "libraryId": null,
+      "inputs": [],
+      "outputs": [],
+      "savedState": {
+        "name": "Container",
+        "items": [
+          {
+            "name": "Border",
+            "type": "gh_int32",
+            "value": "1"
+          },
+          {
+            "name": "Colour",
+            "type": "gh_drawing_color",
+            "xmlValue": "<item name=\"Colour\" type_name=\"gh_drawing_color\" type_code=\"36\">\n                      <ARGB>75;255;215;32</ARGB>\n                    </item>"
+          },
+          {
+            "name": "Description",
+            "type": "gh_string",
+            "value": "A group of Grasshopper objects"
+          },
+          {
+            "name": "ID",
+            "type": "gh_guid",
+            "index": 0,
+            "value": "ea84aa18-c902-49d3-b489-97780d33e669"
+          },
+          {
+            "name": "ID",
+            "type": "gh_guid",
+            "index": 1,
+            "value": "04dded19-053f-4ce4-b5ac-484e240570ab"
+          },
+          {
+            "name": "ID_Count",
+            "type": "gh_int32",
+            "value": "2"
+          },
+          {
+            "name": "InstanceGuid",
+            "type": "gh_guid",
+            "value": "4039a25a-7cce-4a53-8bd2-1b9ea6afb102"
+          },
+          {
+            "name": "Name",
+            "type": "gh_string",
+            "value": "Group"
+          },
+          {
+            "name": "NickName",
+            "type": "gh_string",
+            "value": "Wrap Settings"
+          }
+        ],
+        "chunks": []
+      },
+      "canvas": {
+        "name": "Attributes",
+        "items": [],
+        "chunks": []
+      },
+      "groupMembers": [
+        "ea84aa18-c902-49d3-b489-97780d33e669",
+        "04dded19-053f-4ce4-b5ac-484e240570ab"
       ]
     }
   ],
@@ -16177,45 +15966,6 @@
       "to": {
         "nodeId": "340786e7-6257-427e-aace-4850fb9f63ae",
         "parameterId": "f19dca10-55ae-4fff-8c08-3cec57e4e2a7",
-        "portIndex": 2
-      },
-      "sourceOrder": 0
-    },
-    {
-      "from": {
-        "nodeId": "167edab1-ec46-4368-a004-8becdfaebee5",
-        "parameterId": "02e56791-972c-4c66-8066-17b0bf83f83b",
-        "portIndex": 0
-      },
-      "to": {
-        "nodeId": "8374aef9-ee04-47f4-9bd1-55f0982795ce",
-        "parameterId": "a7f11563-fcfd-4987-b53c-a36cd4589cb3",
-        "portIndex": 0
-      },
-      "sourceOrder": 0
-    },
-    {
-      "from": {
-        "nodeId": "4af89105-e259-4f71-8189-e9364990ec79",
-        "parameterId": "4af89105-e259-4f71-8189-e9364990ec79",
-        "portIndex": null
-      },
-      "to": {
-        "nodeId": "8374aef9-ee04-47f4-9bd1-55f0982795ce",
-        "parameterId": "3191b8a9-bc13-4d6e-87e8-749665ce2dd0",
-        "portIndex": 1
-      },
-      "sourceOrder": 0
-    },
-    {
-      "from": {
-        "nodeId": "f2b47509-2e88-4e82-ba27-824e13aee3a2",
-        "parameterId": "f2b47509-2e88-4e82-ba27-824e13aee3a2",
-        "portIndex": null
-      },
-      "to": {
-        "nodeId": "8374aef9-ee04-47f4-9bd1-55f0982795ce",
-        "parameterId": "1013bebe-fd7d-406d-be83-6c87e2e97286",
         "portIndex": 2
       },
       "sourceOrder": 0
