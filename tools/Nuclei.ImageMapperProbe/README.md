@@ -11,7 +11,7 @@ unchanged mapping during dragging, undo/redo, saved dimensions, and old definiti
 
 ```powershell
 dotnet build tools/Nuclei.ImageMapperProbe -c Release -m:1
-dotnet tools/Nuclei.ImageMapperProbe/bin/Release/net8.0-windows/Nuclei.ImageMapperProbe.dll C:/Nuclei/Nuclei-v4/Nuclei4/bin/Release/net7.0-windows/Nuclei4.gha C:/Nuclei/.codex-temp/image-mapper-check --run
+dotnet tools/Nuclei.ImageMapperProbe/bin/Release/net8.0-windows/Nuclei.ImageMapperProbe.dll C:/Nuclei/src/v4/Nuclei4/bin/Release/net7.0-windows/Nuclei4.gha C:/Nuclei/.codex-temp/image-mapper-check --run
 ```
 
 Use a new scratch output directory for every run. The host creates only synthetic

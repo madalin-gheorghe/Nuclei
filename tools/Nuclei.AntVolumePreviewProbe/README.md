@@ -4,7 +4,7 @@ This headless probe constructs the real D3D11 solver, requests voxel preview fra
 
 ```powershell
 dotnet build tools/Nuclei.AntVolumePreviewProbe/Nuclei.AntVolumePreviewProbe.csproj -c Release -m:1 -p:BuildInParallel=false -nr:false
-dotnet tools/Nuclei.AntVolumePreviewProbe/bin/Release/net8.0-windows/Nuclei.AntVolumePreviewProbe.dll --nuclei-output Nuclei-v4/Nuclei4/bin/Release/net7.0-windows --json .codex-temp/ant-volume-preview.json
+dotnet tools/Nuclei.AntVolumePreviewProbe/bin/Release/net8.0-windows/Nuclei.AntVolumePreviewProbe.dll --nuclei-output src/v4/Nuclei4/bin/Release/net7.0-windows --json .codex-temp/ant-volume-preview.json
 ```
 
 The fixtures use different ramps for slime, food pheromone, and base pheromone, plus a separate remaining-food region. Every atlas texel is checked against the source field and the selected displayed ant scalar (the existing slime-only normal behavior is preserved); half-float gradient tolerance is 0.1% (minimum 0.001). Checks cover both ant channels, combined ants, ants plus slime, slime versions, clamped edges, atlas padding, switching fields/scales, repeated cached requests, all three planar orientations, absent ants, and empty ant fields beside a nonempty slime field. Planar RGBA texels remain checked against their original bilinear sampling semantics and must not acquire a volume gradient.

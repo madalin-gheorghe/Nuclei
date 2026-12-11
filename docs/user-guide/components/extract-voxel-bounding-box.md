@@ -4,7 +4,7 @@ Extract the bounding box of the voxel grid.
 
 **Location:** Nuclei4 → Environment
 
-![Extract Voxel Bounding Box with its connected controls and wires.](../.gitbook/assets/extract-voxel-bounding-box-wired.png)
+![Extract Voxel Bounding Box with its connected controls and wires.](../assets/components/extract-voxel-bounding-box-wired.png)
 
 ## Use it
 

@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <Rhino8Root Condition="'$(Rhino8Root)' == '' and '$(NUCLEI_RHINO8_ROOT)' != ''">$(NUCLEI_RHINO8_ROOT)</Rhino8Root>
+    <Rhino8Root Condition="'$(Rhino8Root)' == ''">$(ProgramFiles)\Rhino 8</Rhino8Root>
+    <Rhino9Root Condition="'$(Rhino9Root)' == '' and '$(NUCLEI_RHINO9_ROOT)' != ''">$(NUCLEI_RHINO9_ROOT)</Rhino9Root>
+    <Rhino9Root Condition="'$(Rhino9Root)' == '' and Exists('$(ProgramFiles)\Rhino 9\System\Rhino.exe')">$(ProgramFiles)\Rhino 9</Rhino9Root>
+    <Rhino9Root Condition="'$(Rhino9Root)' == ''">$(ProgramFiles)\Rhino 9 WIP</Rhino9Root>
+  </PropertyGroup>
+</Project>

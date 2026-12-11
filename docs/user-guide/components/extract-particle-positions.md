@@ -4,7 +4,7 @@ Extract current particle positions as Rhino points.
 
 **Location:** Nuclei4 → Particles
 
-![Extract Particle Positions with its connected controls and wires.](../.gitbook/assets/extract-particle-positions-wired.png)
+![Extract Particle Positions with its connected controls and wires.](../assets/components/extract-particle-positions-wired.png)
 
 ## Use it
 

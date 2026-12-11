@@ -10,7 +10,7 @@ internal static partial class ChecksStage
     static void CaptureWalkthrough(string output)
     {
         bool ant = Environment.GetCommandLineArgs().Contains("--ant");
-        string source = ant ? @"C:\Nuclei\Nuclei Definitions\v4\13_Ants Intro.gh" : @"C:\Nuclei\Nuclei Definitions\v4\01_Slime Intro.gh";
+        string source = ant ? @"C:\Nuclei\examples\v4\13_Ants Intro.gh" : @"C:\Nuclei\examples\v4\01_Slime Intro.gh";
         string originalHash = Hash(source);
         var io = new GH_DocumentIO();
         Check(io.Open(source), "Open original definition for capture");

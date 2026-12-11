@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"
 
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
 if ([string]::IsNullOrWhiteSpace($BuildDirectory)) {
-    $BuildDirectory = Join-Path $repositoryRoot "Nuclei-v4\Nuclei4\bin\Release\net7.0-windows"
+    $BuildDirectory = Join-Path $repositoryRoot "src\v4\Nuclei4\bin\Release\net7.0-windows"
 }
 $BuildDirectory = (Resolve-Path -LiteralPath $BuildDirectory).Path
 

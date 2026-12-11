@@ -4,7 +4,7 @@ Advance the simulation and provide its evolving particles and voxel field.
 
 **Location:** Nuclei4 → Solver
 
-![Nuclei4 Solver GPU with Reset, incoming field, particle and settings wires, and two output wires.](../.gitbook/assets/nuclei4-solver-gpu-wired.png)
+![Nuclei4 Solver GPU with Reset, incoming field, particle and settings wires, and two output wires.](../assets/components/nuclei4-solver-gpu-wired.png)
 
 ## Use it
 

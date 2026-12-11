@@ -1,0 +1,11 @@
+<svg version="1.1" baseProfile="full" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+  <defs />
+  <g fill="none" stroke="none">
+    <path d="M 8.4 8.06224 L 3.98765 12.47459 C -1.06816 17.5304, 6.4696 25.06816, 11.52541 20.01235 L 15.93776 15.6 L 13.63966 13.3019 L 9.31924 17.62233 C 7.29691 19.64465, 4.35535 16.70309, 6.37767 14.68076 L 10.6981 10.36034 L 8.4 8.06224" fill="#E64980" stroke="#A61E4D" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 6.28575 10.17649 L 8.4 8.06224 L 10.6981 10.36034 L 8.58385 12.47459 L 6.28575 10.17649" fill="#FFFFFF" fill-opacity="0.7" stroke="#A61E4D" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 11.52541 15.41615 L 13.63966 13.3019 L 15.93776 15.6 L 13.82351 17.71425 L 11.52541 15.41615" fill="#FFFFFF" fill-opacity="0.7" stroke="#A61E4D" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 22.300001 5.3 A 3.6 3.6 0 0 1 15.1 5.2999997 A 3.6 3.6 0 0 1 22.300001 5.3000007" fill="#FFFFFF" stroke="#333333" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 20.5 5.3 A 1.8 1.8 0 0 1 16.900002 5.3 A 1.8 1.8 0 0 1 20.5 5.3000007" fill="#FFFFFF" stroke="#333333" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 19.25 5.3 A 0.55 0.55 0 0 1 18.150002 5.3 A 0.55 0.55 0 0 1 19.25 5.3" fill="#A61E4D" />
+  </g>
+</svg>

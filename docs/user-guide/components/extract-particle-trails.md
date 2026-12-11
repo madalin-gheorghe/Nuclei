@@ -4,7 +4,7 @@ Extract recorded trail points in separate branches so each particle can become i
 
 **Location:** Nuclei4 → Particles
 
-![Extract Particle Trails with a solver particle collection entering and a trail-point tree leaving.](../.gitbook/assets/extract-particle-trails-wired.png)
+![Extract Particle Trails with a solver particle collection entering and a trail-point tree leaving.](../assets/components/extract-particle-trails-wired.png)
 
 ## Use it
 

@@ -1,0 +1,25 @@
+# GH2 Nonempty Solver Headless Boundary
+
+Updated 2026-11-27 12:16 Europe/Bucharest
+
+- Task ID: GH2-46; status: complete (headless feasibility audit only).
+- Objective: determine whether a nonempty Construct Voxels → Slime Particle Group → Solver GPU → Particle Positions run can be verified in the installed GH2 runtime without opening Rhino.
+- Authorization/exclusions: local read-only/headless investigation requested by the coordinator; no Rhino UI, product source/package/example changes, `docs/ACTIVE_WORK.md` edits, GitHub operations, install, commit, or publication.
+- Contracts: `C:\Nuclei\AGENTS.md`, `C:\Nuclei\src\v4\AGENTS.md`, `docs/V4_PRESERVATION_CONTRACT.md`; current V4 reset/particle-generation code remains authoritative.
+- Branch/starting revision: `main`; pre-existing unrelated and GH2 worktree edits are preserved. Task-owned files are only `.codex-temp-gh2-reference/test_gh2_slime_reflected_plane_smoke.ps1`, its log, and this handover. No source/build/package files were changed.
+- Acceptance: exercise the installed GH2 Slime Intro graph with one synthetic particle and determine whether its normal Solver GPU Process can reset and step the nonempty state headlessly; distinguish any direct-engine workaround from actual component workflow evidence.
+
+## Evidence
+
+- The harness starts from `.codex-temp-gh2-reference/test_slime_intro_rebuilt_solver.ps1`, which loads the current GH2 RHP in installed GH2 9.1, opens the 10-component/10-wire Slime Intro graph, replaces its archived solver with the current Tree-access solver, and sets the starter count to zero to avoid Rhino-native particle seeding. That empty-group reset completes and creates a solver session at iteration 0.
+- To bypass `ParticleGenerator.CreateRandomPlane`, the probe creates a synthetic `Particle` using a reflected `Rhino.Geometry.Plane` with origin and axes assigned through the current private struct fields, then injects it into the constructed slime group. The component accepts the group; ordinary nonempty reset then fails and reports `GPU reset error: Unable to load DLL 'rhcommon_c' ... 0x8007045A`; iteration stays 0. Exact output: `.codex-temp-gh2-reference/gh2-slime-reflected-plane-smoke.log`; harness: `.codex-temp-gh2-reference/test_gh2_slime_reflected_plane_smoke.ps1`.
+- Failure boundary is shared V4 `SolverGpuInputSnapshot.CaptureParticles` → `TryPrepareResetParticle` → `PrepareResetPlane` in `src/v4/Nuclei4/SolverGpuBuffers.cs`. That path invokes Rhino-native vector/plane operations even after the input plane was constructed without Rhino. The regular slime seed path also reaches `ParticleGenerator.CreateRandomPlane` and Rhino-native `Vector3d.Unitize` (`src/v4/Nuclei4/ParticleGenerator.cs`).
+- The first synthetic probe against the archive's saved solver schema stayed at iteration 0 because it did not replace the old solver. The accepted diagnostic uses the rebuilt-solver harness, reproduces the same reset failure, and confirms that the current solver schema is active. No GPU step, nonempty position extraction, density comparison, or GH1/GH2 parity result was obtained.
+- Current smoke recheck (2026-11-27 12:13 Europe/Bucharest): `verify_gh2_slime_zero_particle_step.ps1` now captures the archive's saved count before setting the in-memory probe count to zero, avoiding a stale final assertion that expected the parameter to remain 1,000 after it was deliberately overridden. It confirms the original archive still stores 1,000, the zero-particle solver session resets, and one Step reaches iteration 1. Log `.codex-temp-gh2-reference/gh2-slime-zero-step-current.log`. The current saved-count graph was also run without overriding its count; Construct Voxels completed but the Slime Particle Group faulted at `ParticleGenerator.CreateRandomPlane` → `Vector3d.Unitize` because `rhcommon_c` cannot initialize (`0x8007045A`). That failed full-count solve reinforces the known host boundary and does not alter the archive. No nonempty particle or GPU result was obtained.
+
+## Interpretation and next action
+
+- Normal GH2 `SolverGpu.Process` cannot be meaningfully exercised with nonempty particles in this non-Rhino process because its V4 reset preparation calls the unavailable Rhino native library. This is a host boundary, not evidence of a GH2 behavior mismatch.
+- A direct-engine test with a manually assembled `GpuSolverInput`/snapshot and sink may test shader execution and buffer comparisons, but would bypass Slime Particle Group and the normal V4 reset preparation path; it cannot close the requested end-to-end workflow or GH1/GH2 parity requirement. This option was not attempted.
+- Next required check: run a short Rhino-hosted GH1 and GH2 session with identical field, deterministic seed positions, settings, and fixed iteration count; compare Particle Positions and voxel density. Keep the user informed before taking computer control, per their preference.
+- The audit process exited after the probe; no live process/session remains. There is no build to rerun. Rollback, if requested, is limited to deleting the task-owned temporary harness/log and this handover; no repository source was changed.

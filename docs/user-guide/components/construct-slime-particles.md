@@ -4,7 +4,7 @@ Create a starting slime population with shared movement, sensing, deposit, and d
 
 **Location:** Nuclei4 → Particles
 
-![Construct Slime Particles with behavior sliders, an incoming voxel field, and a particle-group output wire.](../.gitbook/assets/construct-slime-particles-wired.png)
+![Construct Slime Particles with behavior sliders, an incoming voxel field, and a particle-group output wire.](../assets/components/construct-slime-particles-wired.png)
 
 ## Use it
 

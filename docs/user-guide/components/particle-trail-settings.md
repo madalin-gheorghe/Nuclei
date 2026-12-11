@@ -4,7 +4,7 @@ Set the number of recent positions retained in each particle trail.
 
 **Location:** Nuclei4 → Particles
 
-![Particle Trail Settings with its connected controls and wires.](../.gitbook/assets/particle-trail-settings-wired.png)
+![Particle Trail Settings with its connected controls and wires.](../assets/components/particle-trail-settings-wired.png)
 
 ## Use it
 

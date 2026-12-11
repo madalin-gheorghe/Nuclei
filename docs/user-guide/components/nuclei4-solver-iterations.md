@@ -4,7 +4,7 @@ Limit a simulation to a chosen number of steps.
 
 **Location:** Nuclei4 → Solver
 
-![Nuclei4 Solver Iterations with its connected controls and wires.](../.gitbook/assets/nuclei4-solver-iterations-wired.png)
+![Nuclei4 Solver Iterations with its connected controls and wires.](../assets/components/nuclei4-solver-iterations-wired.png)
 
 ## Use it
 

@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../build/RhinoPaths.props" />
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
@@ -7,10 +8,11 @@
     <Nullable>disable</Nullable>
     <PlatformTarget>x64</PlatformTarget>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RhinoSystemDir Condition="'$(RhinoSystemDir)' == ''">$(Rhino9Root)\System</RhinoSystemDir>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="RhinoCommon">
-      <HintPath>C:\Program Files\Rhino 9 WIP\System\netcore\RhinoCommon.dll</HintPath>
+      <HintPath>$(RhinoSystemDir)\netcore\RhinoCommon.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <PackageReference Include="Vortice.Direct3D11" Version="2.4.1-beta" />

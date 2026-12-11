@@ -1,6 +1,6 @@
 # Nuclei V3.3 definition converter
 
-This tool recreates the top-level `.gh` files in `Nuclei Definitions\v3` with
+This tool recreates the top-level `.gh` files in `examples\v3` with
 the mapped Nuclei4 component identities. It never edits the source files and
 requires the target directory not to exist.
 
@@ -8,7 +8,7 @@ Run from the repository root:
 
 ```powershell
 dotnet build tools\Nuclei.DefinitionConverter\Nuclei.DefinitionConverter.csproj -c Release
-dotnet run --project tools\Nuclei.DefinitionConverter\Nuclei.DefinitionConverter.csproj -c Release --no-build -- --source ".\Nuclei Definitions\v3" --target ".\Nuclei Definitions\v4_updated" --map ".\tools\Nuclei.DefinitionConverter\v3.3-to-v4.json" --v4-gha ".\Nuclei-v4\Nuclei4\bin\Release\net48\Nuclei4.gha"
+dotnet run --project tools\Nuclei.DefinitionConverter\Nuclei.DefinitionConverter.csproj -c Release --no-build -- --source ".\examples\v3" --target ".\examples\v4_updated" --map ".\tools\Nuclei.DefinitionConverter\v3.3-to-v4.json" --v4-gha ".\src\v4\Nuclei4\bin\Release\net48\Nuclei4.gha"
 ```
 
 The converter fails closed for an unmapped Nuclei3 object, unexpected schema,

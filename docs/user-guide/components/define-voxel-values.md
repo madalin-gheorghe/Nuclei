@@ -4,7 +4,7 @@ Assign a scalar map, such as speed, sensing distance, food, or density limits, t
 
 **Location:** Nuclei4 → Environment
 
-![Define Voxel Values with its connected controls, incoming voxel field, and modified-field output wire.](../.gitbook/assets/define-voxel-values-wired.png)
+![Define Voxel Values with its connected controls, incoming voxel field, and modified-field output wire.](../assets/components/define-voxel-values-wired.png)
 
 ## Use it
 

@@ -5,7 +5,9 @@ The archive exporter reads the exact `.gh` downloads without loading components,
 From the repository root, with .NET 8, an installed Grasshopper `GH_IO.dll`, and Python:
 
 ```powershell
-dotnet run --project tools/docs/DefinitionArchiveExporter -- 'C:\Program Files\Rhino 9 WIP\Plug-ins\Grasshopper\GH_IO.dll' docs/user-guide/examples/files .codex-temp/definition-json-export/xml
+. ./tools/Resolve-RhinoRoot.ps1
+$ghIo = Join-Path (Resolve-RhinoRoot -Major 9) 'Plug-ins/Grasshopper/GH_IO.dll'
+dotnet run --project tools/docs/DefinitionArchiveExporter -- $ghIo docs/user-guide/examples/files .codex-temp/definition-json-export/xml
 python tools/docs/build_json_references.py .codex-temp/definition-json-export/xml
 ```
 

@@ -22,7 +22,7 @@ These are UI, style-selection and serialization tests, not image-quality or spee
 
 ```powershell
 dotnet build C:\Nuclei\tools\Nuclei.VolumeRendererModeProbe\Nuclei.VolumeRendererModeProbe.csproj -c Release -m:1 -nr:false
-dotnet C:\Nuclei\tools\Nuclei.VolumeRendererModeProbe\bin\Release\net8.0-windows\Nuclei.VolumeRendererModeProbe.dll C:\Nuclei\Nuclei-v4\Nuclei4\bin\Release\net7.0-windows\Nuclei4.gha C:\Nuclei\.codex-temp\volume-renderer-mode-new-run --run
+dotnet C:\Nuclei\tools\Nuclei.VolumeRendererModeProbe\bin\Release\net8.0-windows\Nuclei.VolumeRendererModeProbe.dll C:\Nuclei\src\v4\Nuclei4\bin\Release\net7.0-windows\Nuclei4.gha C:\Nuclei\.codex-temp\volume-renderer-mode-new-run --run
 ```
 
 Use a new output directory below `C:/Nuclei/.codex-temp`; existing output is rejected. The directory receives synthetic `.gh` fixtures, an isolated Grasshopper profile, and `results.json` containing assertions, archive hashes and the exact tested GHA hash. No Rhino host starts without `--run`.

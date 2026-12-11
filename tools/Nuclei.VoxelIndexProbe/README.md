@@ -6,7 +6,7 @@ and odd indices above 2²⁵. Checks movement, exact parent indices, voxel owner
 population and an inactive slot's sentinel. Requires the hardware GPU backend.
 
 ```powershell
-dotnet run --project tools/Nuclei.VoxelIndexProbe -c Release -- --nuclei-output Nuclei-v4/Nuclei4/bin/Release/net7.0-windows
+dotnet run --project tools/Nuclei.VoxelIndexProbe -c Release -- --nuclei-output src/v4/Nuclei4/bin/Release/net7.0-windows
 ```
 
 Pass `--expect-freeze` against an unpatched deployment to verify the old precision

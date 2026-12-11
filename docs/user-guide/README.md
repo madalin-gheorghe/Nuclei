@@ -4,7 +4,7 @@
 
 Nuclei is a generative-design plugin that lets you explore how simple particle behaviors create complex forms. Particles sense their surroundings, move through a voxel field, and leave signals that guide other particles. Over time, those interactions can produce branching networks, connected paths, and volumetric patterns.
 
-![3D slime simulation showing particle trails alongside the resulting volumetric structure.](<.gitbook/assets/result (14).jpg>)
+![3D slime simulation showing particle trails alongside the resulting volumetric structure.](assets/examples/15-3d-intro/result.jpg)
 
 ## What can you make?
 

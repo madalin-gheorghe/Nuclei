@@ -25,7 +25,7 @@ The default probe loads, in order:
 2. the installed Dendro GHA;
 3. the installed ghgl and MeshEdit GHAs;
 4. the exact V4 GHA from this repository;
-5. `Nuclei Definitions\v4_updated\15_3D Intro_v3.gh` from the discovered repository root.
+5. `examples\v4_updated\15_3D Intro_v3.gh` from the discovered repository root.
 
 It then rejects unresolved objects, verifies every resolved `Nuclei4` object
 came from the requested GHA path and hash, and prints a JSON result. It never

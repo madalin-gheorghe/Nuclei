@@ -4,7 +4,7 @@ Builds deterministic small D3D11 fixtures without opening Rhino. Every fixture r
 
 ```powershell
 dotnet build tools/Nuclei.AntDiffusionProbe/Nuclei.AntDiffusionProbe.csproj -c Release -m:1 -p:BuildInParallel=false -nr:false
-dotnet tools/Nuclei.AntDiffusionProbe/bin/Release/net8.0-windows/Nuclei.AntDiffusionProbe.dll --nuclei-output Nuclei-v4/Nuclei4/bin/Release/net7.0-windows --json .codex-temp/ant-diffusion.json
+dotnet tools/Nuclei.AntDiffusionProbe/bin/Release/net8.0-windows/Nuclei.AntDiffusionProbe.dll --nuclei-output src/v4/Nuclei4/bin/Release/net7.0-windows --json .codex-temp/ant-diffusion.json
 ```
 
 The 33 fixtures cover odd, noncubic 3D and all three planar layouts; wrapping and closed boundaries; radii 0, 1, 2, 5, 16 and 17 (the tiled limit and fallback); zero and independent food/base diffusion; zero and positive decay; partial voxel selections; obstacles; and minimum/maximum limits including minimum greater than maximum. Eight steps exercise the warm-up and all six 3D axis orders. Five live fixtures run fourteen steps while changing rates, decay, radius and wrapping, explicitly exercising different current buffers for food and base. Deterministic, separated particles move, deposit, carry food, and consume available food without contested destinations.

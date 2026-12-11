@@ -1,14 +1,14 @@
 [
   {
-    "Path": "C:\\Nuclei\\Nuclei-v4\\Nuclei4\\bin\\Release\\net7.0-windows\\Nuclei4.Gpu.D3D11.dll",
+    "Path": "C:\\Nuclei\\src\\v4\\Nuclei4\\bin\\Release\\net7.0-windows\\Nuclei4.Gpu.D3D11.dll",
     "Hash": "1AFE1EA96D2BA699DB3AFA79137ED8E52DC15DA1E2A755765A4848968A6A0D8F"
   },
   {
-    "Path": "C:\\Nuclei\\Nuclei-v4\\Nuclei4\\bin\\Release\\net7.0-windows\\Nuclei4.gha",
+    "Path": "C:\\Nuclei\\src\\v4\\Nuclei4\\bin\\Release\\net7.0-windows\\Nuclei4.gha",
     "Hash": "5EAEBE587674521C8314973D79237F4DCC7BD586FC9115F1E2780A279411E64C"
   },
   {
-    "Path": "C:\\Nuclei\\Nuclei-v4\\Nuclei4.Gpu.D3D11\\GpuFullSlimeSolverEngine.cs",
+    "Path": "C:\\Nuclei\\src\\v4\\Nuclei4.Gpu.D3D11\\GpuFullSlimeSolverEngine.cs",
     "Hash": "BB75730327DA7984B12D832FE9B3E50835E471EF37CC5BB5AB084ECC30A8DB7D"
   },
   {

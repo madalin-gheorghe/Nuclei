@@ -21,10 +21,12 @@ internal static class Program
         try
         {
             string directory = Path.GetFullPath(Option(args, "--nuclei-output")
-                ?? "Nuclei-v4/Nuclei4/bin/Release/net7.0-windows");
+                ?? "src/v4/Nuclei4/bin/Release/net7.0-windows");
             Load(directory);
             DensityOnly = args.Contains("--density-only");
             Console.WriteLine("Assembly: " + directory);
+            RunStaticDensitySelectors();
+            RunAuthoredVolumeSelectors();
             foreach (var shape in new[] { (9, 8, 7), (9, 8, 1), (9, 1, 7), (1, 8, 7) })
                 Run(shape.Item1, shape.Item2, shape.Item3, "mixed");
             Run(9, 8, 7, "empty-ants-slime-decoy");
@@ -90,9 +92,9 @@ internal static class Program
             foreach (int scale in new[] { 1, 10, 1 })
             {
             var retained = new Dictionary<int, (object Frame, byte[] Gradient)>();
-            foreach (int requested in ants ? new[] { 8, 9, 10, 11, 13, 7, 12, 8 } : new[] { 7, 11, 13, 12 })
+            foreach (int requested in ants ? new[] { 8, 9, 10, 11, 13, 6, 7, 12, 8 } : new[] { 7, 11, 13, 6, 12 })
             {
-                int field = requested == 12 ? 7 : requested;
+                int field = requested == 12 ? 7 : requested == 6 ? 13 : requested;
                 object frame = Invoke(engine, "CreateVoxelFieldPreviewFrame", requested, dimension, 0f, float.MaxValue, scale)
                     ?? throw new InvalidOperationException($"Missing {scenario} preview {requested}.");
                 Assert(Get<int>(frame, "ValueIndex") == field, "Unexpected source field.");
@@ -171,6 +173,65 @@ internal static class Program
             Console.WriteLine($"PASS {scenario} {nx}x{ny}x{nz}");
         }
         finally { ((IDisposable)engine).Dispose(); }
+    }
+
+    static void RunStaticDensitySelectors()
+    {
+        object input = Create("Nuclei4.GpuSolverInput");
+        Set(input, "ResX", 3); Set(input, "ResY", 3); Set(input, "ResZ", 1); Set(input, "VoxelSize", 1f);
+        float[] minimum = Enumerable.Repeat(0.6f, 9).ToArray();
+        float[] maximum = Enumerable.Repeat(0.8f, 9).ToArray();
+        maximum[0] = 0;
+        Set(input, "StaticMinimumDensityValues", minimum);
+        Set(input, "StaticMaximumDensityValues", maximum);
+        Set(input, "HasStaticPreviewInput", true);
+        object settings = Create("Nuclei4.SolverGpuSettings");
+        object dimension = RequiredType("Nuclei4.SolverGpuDimensionMode").GetMethod("FromResolution", Static)!
+            .Invoke(null, new object[] { 3, 3, 1 })!;
+        object sink = RuntimeHelpers.GetUninitializedObject(RequiredType("Nuclei4.Gh1GpuSolverOutputSink"));
+        using var engine = (IDisposable)RequiredType("Nuclei4.GpuFullSlimeSolverEngine").GetConstructors(Instance)
+            .Single(c => c.GetParameters().Length == 8).Invoke(new[] { input, sink, settings, false, false, false, 0, 1 });
+        object minFrame = Invoke(engine, "CreateVoxelFieldPreviewFrame", 0, dimension, 0f, float.MaxValue, 1)!;
+        object maxFrame = Invoke(engine, "CreateVoxelFieldPreviewFrame", 1, dimension, 0f, float.MaxValue, 1)!;
+        Assert(Get<int>(minFrame, "ValueIndex") == 0 && Get<int>(maxFrame, "ValueIndex") == 1,
+            "Minimum and Maximum Density selectors were swapped.");
+        byte[] minBytes = Read(engine, minFrame, false);
+        byte[] maxBytes = Read(engine, maxFrame, false);
+        Assert(Math.Abs(BitConverter.ToSingle(minBytes, 0) - 0.6f) < 1e-5,
+            "Minimum Density preview sampled the Maximum Density map.");
+        Assert(BitConverter.ToSingle(maxBytes, 0) == 0,
+            "Authored maxDensity=0 boundary cell disappeared from Maximum Density preview.");
+        Assert(Math.Abs(BitConverter.ToSingle(maxBytes, 4 * 4) - 0.8f) < 1e-5,
+            "Maximum Density preview lost the nonblocked scalar map.");
+        Console.WriteLine("PASS static minimum/maximum selector separation and boundary obstacle");
+    }
+
+    static void RunAuthoredVolumeSelectors()
+    {
+        object data = RequiredType("Nuclei4.VoxelGridData").GetMethod("CreateFullDomain", Static)!
+            .Invoke(null, new object[] { 3, 3, 3, 1d })!;
+        float[] minimum = Enumerable.Repeat(0.6f, 27).ToArray();
+        float[] maximum = Enumerable.Repeat(0.8f, 27).ToArray();
+        maximum[0] = 0;
+        object minMap = Activator.CreateInstance(RequiredType("Nuclei4.VoxelScalarMap"), new object[] { -1d, minimum })!;
+        object maxMap = Activator.CreateInstance(RequiredType("Nuclei4.VoxelScalarMap"), new object[] { -1d, maximum })!;
+        Set(data, "MinimumDensity", minMap);
+        Set(data, "MaximumDensity", maxMap);
+        object field = RequiredType("Nuclei4.VoxelField").GetConstructors(Instance)
+            .Single(c => c.GetParameters().Length == 3).Invoke(new[] { data, null, null });
+        using var source = (IDisposable)Create("Nuclei4.VoxelVolumePreviewSource");
+        object minFrame = Invoke(source, "Get", field, 0, 0f, float.MaxValue)!;
+        object gpu = Get<object>(source, "source");
+        byte[] minBytes = Read(gpu, minFrame, false);
+        object maxFrame = Invoke(source, "Get", field, 1, 0f, float.MaxValue)!;
+        byte[] maxBytes = Read(gpu, maxFrame, false);
+        Assert(Get<int>(minFrame, "ValueIndex") == 0 && Get<int>(maxFrame, "ValueIndex") == 1,
+            "GH2 authored volume Minimum and Maximum Density selectors were swapped.");
+        Assert(Math.Abs(BitConverter.ToSingle(minBytes, 0) - 0.6f) < 1e-5,
+            "GH2 authored volume Minimum Density sampled the Maximum Density map.");
+        Assert(BitConverter.ToSingle(maxBytes, 0) == 0,
+            "GH2 authored volume lost the maxDensity=0 blocked cell.");
+        Console.WriteLine("PASS GH2 authored 3D minimum/maximum selector separation and blocked cell");
     }
 
     static void ValidateDensity(object frame, byte[] raw, float[] slime, float[] food, float[] home, float[] remaining, int nx, int ny, int nz)
@@ -257,14 +318,16 @@ internal static class Program
         var device = Get<ID3D11Device>(engine, "device"); var context = Get<ID3D11DeviceContext>(engine, "context");
         using var source = device.OpenSharedResource<ID3D11Texture2D>(Get<IntPtr>(frame, gradient ? "GradientSharedHandle" : "SharedHandle"));
         var d = source.Description;
-        Assert(d.Format == (gradient ? Format.R16G16B16A16_Float : Format.R32G32B32A32_Float), "Unexpected atlas format: " + d.Format);
+        Assert(gradient ? d.Format == Format.R16G16B16A16_Float
+            : d.Format == Format.R32G32B32A32_Float || d.Format == Format.R32_Float,
+            "Unexpected atlas format: " + d.Format);
         using var staging = device.CreateTexture2D(new Texture2DDescription(d.Format, d.Width, d.Height, 1, 1,
             BindFlags.None, ResourceUsage.Staging, CpuAccessFlags.Read, 1, 0, ResourceOptionFlags.None));
         context.CopyResource(staging, source);
         var mapped = context.Map(staging, 0, MapMode.Read, Vortice.Direct3D11.MapFlags.None);
         try
         {
-            int rowBytes = d.Width * (gradient ? 8 : 16); byte[] bytes = new byte[rowBytes * d.Height];
+            int rowBytes = d.Width * (gradient ? 8 : d.Format == Format.R32_Float ? 4 : 16); byte[] bytes = new byte[rowBytes * d.Height];
             for (int row = 0; row < d.Height; row++) Marshal.Copy(mapped.DataPointer + row * mapped.RowPitch, bytes, row * rowBytes, rowBytes);
             return bytes;
         }

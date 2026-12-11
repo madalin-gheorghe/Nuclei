@@ -1,8 +1,9 @@
 # Nuclei V4 Architecture
 
 V4 is a GPU-first product with one shared architecture and thin Grasshopper
-adapters. The currently shipped adapter remains GH1. GH2 and macOS Metal are
-planned extension points; neither is implemented or shipped by this split.
+adapters. The currently shipped adapter remains GH1. A separate Rhino 9 Windows
+GH2 adapter is now in progress in `Nuclei4.GH2`; macOS Metal remains a planned
+extension point.
 
 The product namespace remains `Nuclei4`. Existing GH1 component identities,
 public model/Goo types, archive schemas, shader contracts, and the
@@ -12,20 +13,20 @@ public model/Goo types, archive schemas, shader contracts, and the
 
 The graph and lifecycle below describe the intended boundaries. Current exceptions
 and verification limits are recorded here and in the
-[review report](../Nuclei-v4/REVIEW_2026-11-24.md). Historical passing results at the
+[review report](../src/v4/REVIEW_2026-11-24.md). Historical passing results at the
 end of this document are not current acceptance evidence.
 
 | Project/path | Current responsibility and owning entry points |
 | --- | --- |
-| `Nuclei4` | GH1 compatibility/composition assembly. [Solver_GPU.cs](../Nuclei-v4/Nuclei4/Solver_GPU.cs) selects graph demand, resets, steps, caps iterations and detaches output callbacks. [SolverGpuBuffers.cs](../Nuclei-v4/Nuclei4/SolverGpuBuffers.cs) captures host inputs. [Gh1GpuSolverOutputSink.cs](../Nuclei-v4/Nuclei4/Gh1GpuSolverOutputSink.cs) applies readbacks. |
-| `Nuclei4.Core` | [GpuPlatform.cs](../Nuclei-v4/Nuclei4.Core/GpuPlatform.cs) and [VoxelPreviewField.cs](../Nuclei-v4/Nuclei4.Core/VoxelPreviewField.cs): platform/field identities, no host or native resource ownership. |
-| `Nuclei4.Gpu.Abstractions` | [GpuSolverInput.cs](../Nuclei-v4/Nuclei4.Gpu.Abstractions/GpuSolverInput.cs), [GpuBackendContracts.cs](../Nuclei-v4/Nuclei4.Gpu.Abstractions/GpuBackendContracts.cs), output views and settings: coarse array-based input/demand/readback contracts. |
-| `Nuclei4.Gpu.D3D11` | [GpuFullSlimeSolverEngine.cs](../Nuclei-v4/Nuclei4.Gpu.D3D11/GpuFullSlimeSolverEngine.cs): session, device/context, resident buffers, dispatch, staging, mesh extraction, preview textures and embedded HLSL. [GpuImageMapper.cs](../Nuclei-v4/Nuclei4.Gpu.D3D11/GpuImageMapper.cs) owns a separate device/cache. |
+| `Nuclei4` | GH1 compatibility/composition assembly. [Solver_GPU.cs](../src/v4/Nuclei4/Solver_GPU.cs) selects graph demand, resets, steps, caps iterations and detaches output callbacks. [SolverGpuBuffers.cs](../src/v4/Nuclei4/SolverGpuBuffers.cs) captures host inputs. [Gh1GpuSolverOutputSink.cs](../src/v4/Nuclei4/Gh1GpuSolverOutputSink.cs) applies readbacks. |
+| `Nuclei4.Core` | [GpuPlatform.cs](../src/v4/Nuclei4.Core/GpuPlatform.cs) and [VoxelPreviewField.cs](../src/v4/Nuclei4.Core/VoxelPreviewField.cs): platform/field identities, no host or native resource ownership. |
+| `Nuclei4.Gpu.Abstractions` | [GpuSolverInput.cs](../src/v4/Nuclei4.Gpu.Abstractions/GpuSolverInput.cs), [GpuBackendContracts.cs](../src/v4/Nuclei4.Gpu.Abstractions/GpuBackendContracts.cs), output views and settings: coarse array-based input/demand/readback contracts. |
+| `Nuclei4.Gpu.D3D11` | [GpuFullSlimeSolverEngine.cs](../src/v4/Nuclei4.Gpu.D3D11/GpuFullSlimeSolverEngine.cs): session, device/context, resident buffers, dispatch, staging, mesh extraction, preview textures and embedded HLSL. [GpuImageMapper.cs](../src/v4/Nuclei4.Gpu.D3D11/GpuImageMapper.cs) owns a separate device/cache. |
 | `Nuclei4.Display.Abstractions` | Borrowed handle descriptors and frame metadata. **Currently references RhinoCommon and Rhino geometry**, so it is not fully host-neutral. Compute inherits this dependency and directly references RhinoCommon too. |
-| `Nuclei4.Display.D3D11` | [GpuDensityFieldD3DRenderer.cs](../Nuclei-v4/Nuclei4.Display.D3D11/GpuDensityFieldD3DRenderer.cs), particle/trail renderers and [NewVolumeD3DRenderer.cs](../Nuclei-v4/Nuclei4.Display.D3D11/NewVolumeD3DRenderer.cs): Rhino D3D interop, opened shared views and render targets. |
-| GH1 authoring/helpers | [VoxelGridData.cs](../Nuclei-v4/Nuclei4/VoxelGridData.cs) stores authored maps/selections; [Voxel_PeriodicSurface.cs](../Nuclei-v4/Nuclei4/Voxel_PeriodicSurface.cs) uses [GpuPeriodicSurface.cs](../Nuclei-v4/Nuclei4/GpuPeriodicSurface.cs). GPU helpers still exist inside GH1; not all compute has moved to the backend. |
-| `tools/Nuclei.ShaderCompiler` | [Program.cs](../Nuclei-v4/tools/Nuclei.ShaderCompiler/Program.cs) extracts C# verbatim HLSL and compiles named entry points. Three project targets embed overlapping outputs. Image mapper/periodic shaders compile at runtime separately. |
-| `Nuclei4.GH2`, `BenchmarkSuite1` | GH2 is documentation only. BenchmarkSuite1 is an auxiliary executable, not the shipped adapter; root `tools` contains additional reflective verification hosts. |
+| `Nuclei4.Display.D3D11` | [GpuDensityFieldD3DRenderer.cs](../src/v4/Nuclei4.Display.D3D11/GpuDensityFieldD3DRenderer.cs), particle/trail renderers and [NewVolumeD3DRenderer.cs](../src/v4/Nuclei4.Display.D3D11/NewVolumeD3DRenderer.cs): Rhino D3D interop, opened shared views and render targets. |
+| GH1 authoring/helpers | [VoxelGridData.cs](../src/v4/Nuclei4/VoxelGridData.cs) stores authored maps/selections; [Voxel_PeriodicSurface.cs](../src/v4/Nuclei4/Voxel_PeriodicSurface.cs) uses [GpuPeriodicSurface.cs](../src/v4/Nuclei4/GpuPeriodicSurface.cs). GPU helpers still exist inside GH1; not all compute has moved to the backend. |
+| `tools/Nuclei.ShaderCompiler` | [Program.cs](../src/v4/tools/Nuclei.ShaderCompiler/Program.cs) extracts C# verbatim HLSL and compiles named entry points. Three project targets embed overlapping outputs. Image mapper/periodic shaders compile at runtime separately. |
+| `Nuclei4.GH2`, `BenchmarkSuite1` | GH2 contains the official McNeel template project and first-pass slime workflow components. It references shared V4 compute/display projects and currently the V4 model/helper assembly; isolated Rhino 9 loading and model assembly coexistence remain unverified. BenchmarkSuite1 is an auxiliary executable, not the shipped adapter; root `tools` contains additional reflective verification hosts. |
 
 Flow: GH inputs → snapshot/settings/demand → resident compute session → borrowed
 preview descriptors to renderers, or demanded staging readback → GH1 output sink →
@@ -39,8 +40,8 @@ exists but the GH1 reset path does not use it. Fast reuse below is a design targ
 not a description of the active reset implementation. Process-wide `Globals` still
 couples group extraction and some dimensional/background display decisions.
 
-Use [V4 agent rules](../Nuclei-v4/AGENTS.md), [coding guide](../Nuclei-v4/CODING_GUIDE.md)
-and [review checklist](../Nuclei-v4/REVIEW_GUIDE.md) for safe commands and current
+Use [V4 agent rules](../src/v4/AGENTS.md), [coding guide](../src/v4/CODING_GUIDE.md)
+and [review checklist](../src/v4/REVIEW_GUIDE.md) for safe commands and current
 review practice. The preservation verifier currently fails against older constants;
 do not treat its historical green result as approval for current binary changes.
 
@@ -51,7 +52,7 @@ Arrows mean "depends on". Dashed nodes are future design targets.
 ```mermaid
 flowchart TB
     GH1["Nuclei4<br/>Current GH1 adapter<br/>ships Nuclei4.gha"]
-    GH2["Nuclei4.GH2<br/>Future GPU-only GH2 adapter<br/>design only"]
+    GH2["Nuclei4.GH2<br/>Separate GPU-only GH2 adapter<br/>in progress"]
 
     Core["Nuclei4.Core<br/>host-neutral data and platform identity"]
     GPUA["Nuclei4.Gpu.Abstractions<br/>solver inputs, outputs, capabilities, session contracts"]
@@ -63,7 +64,7 @@ flowchart TB
     MetalDisplay["Nuclei4.Display.Metal<br/>Future macOS preview backend"]
 
     RhinoGH1["Rhino + Grasshopper 1"]
-    RhinoGH2["Rhino + Grasshopper 2 SDK<br/>future"]
+    RhinoGH2["Rhino 9 + Grasshopper 2 SDK<br/>Windows adapter target"]
     D3D11["Direct3D 11<br/>hardware, then WARP fallback"]
     Metal["Apple Metal<br/>future"]
 
@@ -170,7 +171,7 @@ It translates those types into host-neutral GPU input and applies demanded outpu
 through a coarse output sink. The architecture split must not change component
 GUIDs, names, parameters, defaults, archive keys, menu state, or output behavior.
 
-The future GH2 project is a separate, GPU-only adapter. It will translate GH2 SDK
+The GH2 project is a separate, GPU-only adapter. It translates GH2 SDK
 types into the same neutral contracts and select the available platform backend.
 It must not duplicate solver kernels or make the shared layers depend on GH2.
 GH1 remains supported alongside it.
@@ -183,9 +184,12 @@ GH1 remains supported alongside it.
 - **Implemented by this split:** `Nuclei4.Core`, GPU abstractions and D3D11
   backend, display abstractions and D3D11 backend, and a coarse GH1 output sink.
   The main `Nuclei4.gha` remains the GH1 compatibility/composition assembly.
-- **Not implemented now:** a GH2 SDK adapter, Metal compute, Metal display, and
-  macOS packaging. Their boundaries are reserved so these can be added without
-  rewriting solver behavior or changing the GH1 compatibility surface.
+- **In progress:** the GH2 SDK adapter project and Rhino 9 Windows build target.
+  GH2 components, runtime loading, workflow parity, and previews are not yet
+  verified.
+- **Not implemented now:** Metal compute, Metal display, and macOS packaging.
+  Their boundaries remain open so they can be added without rewriting solver
+  behavior or changing the GH1 compatibility surface.
 
 The executable compatibility and performance gates are defined in
 `docs/V4_PRESERVATION_CONTRACT.md`.

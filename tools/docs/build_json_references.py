@@ -126,7 +126,7 @@ for page in sorted((ROOT/'examples').glob('*.md')):
         else: encoded=json.dumps(value,ensure_ascii=False,separators=(',',':'))
         display.append('  '+json.dumps(key)+': '+encoded)
     block+='{\n'+',\n'.join(display)+'\n}\n```\n\n</details>\n'
-    text=re.sub(r'\n*<details>\n<summary>Grasshopper definition \(JSON\)</summary>[\s\S]*?</details>\s*$', '',text)
+    text=re.sub(r'\n*<details>\s*<summary>Grasshopper definition \(JSON\)</summary>[\s\S]*?</details>\s*', '\n', text)
     page.write_text(text.rstrip()+block,encoding='utf8')
     stats.append({'example':page.stem,'nodes':len(nodes),'connections':len(edges),'omittedBinaryPayloads':len(omissions)})
 

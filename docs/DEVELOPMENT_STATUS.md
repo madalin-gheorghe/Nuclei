@@ -4,8 +4,8 @@
 
 | Version | Runtime | Solver | Plugin output | Solution |
 | --- | --- | --- | --- | --- |
-| V3.3 | Rhino 8 | CPU | `Nuclei3.gha` | `Nuclei-v3/Nuclei-v3.sln` |
-| V4.1 | Rhino 9 on Windows | Direct3D 11 GPU | `Nuclei4.gha` | `Nuclei-v4/Nuclei-v4.sln` |
+| V3.3 | Rhino 8 | CPU | `Nuclei3.gha` | `src/v3/Nuclei-v3.sln` |
+| V4.1 | Rhino 9 on Windows | Direct3D 11 GPU | `Nuclei4.gha` | `src/v4/Nuclei-v4.sln` |
 
 V3 and V4 use separate library and component GUID families. Moving the projects
 into separate folders did not change any source GUID literal.

@@ -28,7 +28,7 @@ internal static partial class Program
     {
         try
         {
-            string directory = Path.GetFullPath(Option(args, "--nuclei-output") ?? "Nuclei-v4/Nuclei4/bin/Release/net7.0-windows");
+            string directory = Path.GetFullPath(Option(args, "--nuclei-output") ?? "src/v4/Nuclei4/bin/Release/net7.0-windows");
             Load(directory);
             string hash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(directory, "Nuclei4.Gpu.D3D11.dll"))));
             Console.WriteLine($"ASSEMBLY {directory}; backend sha256={hash}");

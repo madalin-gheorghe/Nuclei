@@ -15,6 +15,7 @@ packages/
 .codex-backups/
 .codex-baseline-worktree/
 .codex-temp/
+/.codex-temp-gh2-reference/
 /.codex-temp-v4-review-20261124-current/
 .diag-work/
 .build-appdata*/
@@ -39,18 +40,18 @@ packages/
 *.tmp
 *.cache
 **/_rhino9_validation.progress.json
-Nuclei Definitions/v4/_conversion_manifest.json
-Nuclei Definitions/v4/_rhino9_validation.json
+examples/v4/_conversion_manifest.json
+examples/v4/_rhino9_validation.json
 
 # OS files
 Thumbs.db
 .DS_Store
 
 # Local comparison / reference material (not part of the shipped product)
-Nuclei-v2-old/*
-!Nuclei-v2-old/README.md
-!Nuclei-v2-old/Nuclei2.OldBanner/
-!Nuclei-v2-old/release/
+src/v2-legacy/*
+!src/v2-legacy/README.md
+!src/v2-legacy/Nuclei2.OldBanner/
+!src/v2-legacy/release/
 .tools/
 tmp/
 /.local-context/
@@ -58,7 +59,7 @@ tmp/
 /output/
 /docs/reference/
 /CLAUDE.md
-/Nuclei Definitions/map/
+/examples/map/
 /tools/_city_*.xml
 /tools/Nuclei.ArchitectureProbe/LocalProjectReferenceTargets.targets
 
@@ -67,5 +68,10 @@ tmp/
 !/docs/performance/README.md
 
 # Local converted-definition staging, metadata, and one-off nested SDK selection
-Nuclei Definitions/v4_updated/
-Nuclei-v4/Nuclei4/global.json
+examples/v4_updated/
+src/v4/Nuclei4/global.json
+
+# Local Explorer organization
+/.local-work/
+/releases/Food4Rhino/
+/reviews/GH2-layouts/

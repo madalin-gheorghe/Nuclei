@@ -6,10 +6,10 @@ Nuclei is a Grasshopper generative-design plugin for particle simulations and vo
 
 ## Project layout
 
-- `Nuclei-v2-old` — legacy V2 release material.
-- `Nuclei-v3` — CPU implementation and ongoing V3 work.
-- `Nuclei-v4` — GPU implementation and ongoing V4 work.
-- `Nuclei Definitions` — versioned Grasshopper examples.
+- `src/v2-legacy` — legacy V2 release material.
+- `src/v3` — CPU implementation and ongoing V3 work.
+- `src/v4` — GPU implementation and ongoing V4 work.
+- `examples` — versioned Grasshopper examples.
 - `docs` — user and technical documentation, including GitBook-facing material.
 - `tools` — build, verification, and maintenance utilities.
 

@@ -4,7 +4,7 @@ Select voxels along curves.
 
 **Location:** Nuclei4 → Environment
 
-![Curve Attractor for Voxels with its connected controls and wires.](../.gitbook/assets/curve-attractor-for-voxels-wired.png)
+![Curve Attractor for Voxels with its connected controls and wires.](../assets/components/curve-attractor-for-voxels-wired.png)
 
 ## Use it
 

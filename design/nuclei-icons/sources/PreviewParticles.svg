@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Particle Preview — normal</title><desc>Eye and particle pupil. Nuclei GH2 family study inspired by approved Solver B. All paints are semantic roles.</desc>
+<path d="M 1.5 12 C 6 3.5 18 3.5 22.5 12 C 18 20.5 6 20.5 1.5 12 Z" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<circle cx="12" cy="12" r="4.8" fill="gh:Analysis" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<circle cx="12" cy="12" r="2.2" fill="gh:AnalysisDark"/>
+<circle cx="11.2" cy="11.1" r="0.7" fill="gh:AnalysisShine"/>
+<path d="M 3.2 11.6 C 6 7.6 8.8 6.4 11.8 6.4 C 7.7 8.1 6.9 9.4 5 10.7 C 4.2 11.4 3.7 11.7 3.2 11.6 Z" fill="gh:AnalysisShine"/>
+</svg>

@@ -4,7 +4,7 @@ Display each particle’s recent path in the Rhino viewport.
 
 **Location:** Nuclei4 → Preview
 
-![Particle Trail Preview with its connected controls and wires.](../.gitbook/assets/particle-trail-preview-wired.png)
+![Particle Trail Preview with its connected controls and wires.](../assets/components/particle-trail-preview-wired.png)
 
 ## Use it
 

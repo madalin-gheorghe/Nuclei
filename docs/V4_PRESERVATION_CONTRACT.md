@@ -371,13 +371,13 @@ and `Average`. `Voxels_AND` and `Voxels_OR` default to
 Run from the repository root:
 
 ```powershell
-dotnet build .\Nuclei-v4\Nuclei4\Nuclei4.csproj -c Release -f net48 --no-incremental -p:SkipGrasshopperInstall=true
-dotnet build .\Nuclei-v4\Nuclei4\Nuclei4.csproj -c Release -f net7.0-windows --no-incremental -p:SkipGrasshopperInstall=true
+dotnet build .\src\v4\Nuclei4\Nuclei4.csproj -c Release -f net48 --no-incremental -p:SkipGrasshopperInstall=true
+dotnet build .\src\v4\Nuclei4\Nuclei4.csproj -c Release -f net7.0-windows --no-incremental -p:SkipGrasshopperInstall=true
 dotnet run --project .\tools\Nuclei.ArchitectureProbe\Nuclei.ArchitectureProbe.csproj -c Release -- --rhino-inside
 dotnet run --project .\tools\Nuclei.ArchitectureProbe\Nuclei.ArchitectureProbe.csproj -c Release -- --rhino-inside --gpu
 dotnet run --project .\tools\Nuclei.ArchitectureProbe\Nuclei.ArchitectureProbe.csproj -c Release -- --rhino-inside --benchmark-gpu
 pwsh -NoProfile -File .\tools\Verify-V4Preservation.ps1
-rg -n "Nuclei3" Nuclei-v4
+rg -n "Nuclei3" src/v4
 ```
 
 The final command must return no matches. The normal probe must retain its large

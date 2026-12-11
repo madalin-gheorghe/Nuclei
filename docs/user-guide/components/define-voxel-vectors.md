@@ -4,7 +4,7 @@ Assign directions to voxels to influence particle movement.
 
 **Location:** Nuclei4 → Environment
 
-![Define Voxel Vectors with its connected controls and wires.](../.gitbook/assets/define-voxel-vectors-wired.png)
+![Define Voxel Vectors with its connected controls and wires.](../assets/components/define-voxel-vectors-wired.png)
 
 ## Use it
 

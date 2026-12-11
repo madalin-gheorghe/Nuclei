@@ -4,7 +4,7 @@ Control how slime and ant populations respond to each other’s signals.
 
 **Location:** Nuclei4 → Particles
 
-![Particle Settings Slime Ant Interaction with its connected controls and wires.](../.gitbook/assets/particle-settings-slime-ant-interaction-wired.png)
+![Particle Settings Slime Ant Interaction with its connected controls and wires.](../assets/components/particle-settings-slime-ant-interaction-wired.png)
 
 ## Use it
 

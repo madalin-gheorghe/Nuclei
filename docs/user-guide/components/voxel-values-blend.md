@@ -4,7 +4,7 @@ Smooth a chosen property across nearby voxels.
 
 **Location:** Nuclei4 → Environment
 
-![Voxel Values Blend with its connected controls and wires.](../.gitbook/assets/voxel-values-blend-wired.png)
+![Voxel Values Blend with its connected controls and wires.](../assets/components/voxel-values-blend-wired.png)
 
 ## Use it
 

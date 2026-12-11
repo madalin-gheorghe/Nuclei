@@ -4,7 +4,7 @@ Restrict particle movement to a supplied set of directions.
 
 **Location:** Nuclei4 → Environment
 
-![Define Discrete Vectors with its connected controls and wires.](../.gitbook/assets/define-discrete-vectors-wired.png)
+![Define Discrete Vectors with its connected controls and wires.](../assets/components/define-discrete-vectors-wired.png)
 
 ## Use it
 

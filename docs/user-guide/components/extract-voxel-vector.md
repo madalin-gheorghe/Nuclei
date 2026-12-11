@@ -4,7 +4,7 @@ Extract the directions stored in a voxel field.
 
 **Location:** Nuclei4 → Environment
 
-![Extract Voxel Vector with its connected controls and wires.](../.gitbook/assets/extract-voxel-vector-wired.png)
+![Extract Voxel Vector with its connected controls and wires.](../assets/components/extract-voxel-vector-wired.png)
 
 ## Use it
 

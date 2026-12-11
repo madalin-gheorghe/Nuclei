@@ -4,7 +4,7 @@ Keep only voxels shared by all connected selections.
 
 **Location:** Nuclei4 → Environment
 
-![Voxel Selection Intersection with its connected controls and wires.](../.gitbook/assets/voxel-selection-intersection-wired.png)
+![Voxel Selection Intersection with its connected controls and wires.](../assets/components/voxel-selection-intersection-wired.png)
 
 ## Use it
 

@@ -18,7 +18,7 @@ internal static class Program
         {
             CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
             string directory = Path.GetFullPath(Option(args, "--nuclei-output")
-                ?? "Nuclei-v4/Nuclei4/bin/Release/net7.0-windows");
+                ?? "src/v4/Nuclei4/bin/Release/net7.0-windows");
             Load(directory);
             Console.WriteLine("Assembly: " + directory);
             switch (Option(args, "--mode") ?? "correctness")

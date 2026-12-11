@@ -4,7 +4,7 @@ Remove particles when their age and neighborhood meet the death conditions.
 
 **Location:** Nuclei4 → Particles
 
-![Particle Death Settings with its connected controls and wires.](../.gitbook/assets/particle-death-settings-wired.png)
+![Particle Death Settings with its connected controls and wires.](../assets/components/particle-death-settings-wired.png)
 
 ## Use it
 

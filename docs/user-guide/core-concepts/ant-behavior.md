@@ -43,7 +43,7 @@ Actual-food detection reduces exploration forces to help the ant turn toward the
 
 If ant interaction with slime is enabled, scalar density can also influence their sensing.
 
-**Ant Food stays fixed and emits Food Pheromone.** Each step, its remaining quantity is added to the food-pheromone field after ant consumption and before diffusion and decay. This lets ants detect a diffused scent before reaching the edible food.
+**Food stays at its source and emits Food Pheromone.** Slime and ants draw from one shared quantity. Each step, the remaining quantity is added to the food-pheromone field after ant consumption and before diffusion and decay. This lets ants detect a diffused scent before reaching the edible food.
 
 ### 3. Leaving an outward trail
 
@@ -84,10 +84,10 @@ After delivering food, the ant reverses its incoming heading and enters a protec
 
 | Field | Sources | Diffusion and decay |
 |---|---|---|
-| Food Pheromone | Remaining Ant Food and ants carrying food | Food Pheromone settings |
+| Food Pheromone | Remaining Food and ants carrying food | Food Pheromone settings |
 | Base Pheromone | Searching ants | Base Pheromone settings |
 
-Both fields use the **shared ant Falloff and diffusion range**, while keeping their own diffusion and decay rates. Falloff works like slime: 0 keeps local weighted diffusion; 1 averages evenly across the range. Intermediate values gradually change the mixing and signal retention. Ant Food stays fixed; its emitted scent follows these food-pheromone settings. These mechanics apply in 2D and 3D.
+Both fields use the **shared ant Falloff and diffusion range**, while keeping their own diffusion and decay rates. Falloff works like slime: 0 keeps local weighted diffusion; 1 averages evenly across the range. Intermediate values gradually change the mixing and signal retention. Food stays fixed; its emitted scent follows these food-pheromone settings. These mechanics apply in 2D and 3D.
 
 Repeated trips reinforce trails. When ants stop using a route, its pheromones fade according to the decay settings. The edible food itself does not spread into neighbouring voxels.
 

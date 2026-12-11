@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../build/RhinoPaths.props" />
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net48</TargetFramework>
@@ -14,19 +15,19 @@
     <Compile Include="NetFxBootstrap.cs" />
     <Compile Include="NetFxHost.cs" />
     <Reference Include="RhinoCommon">
-      <HintPath>C:\Program Files\Rhino 9 WIP\System\RhinoCommon.dll</HintPath>
+      <HintPath>$(Rhino9Root)\System\RhinoCommon.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Grasshopper">
-      <HintPath>C:\Program Files\Rhino 9 WIP\Plug-ins\Grasshopper\Grasshopper.dll</HintPath>
+      <HintPath>$(Rhino9Root)\Plug-ins\Grasshopper\Grasshopper.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="GH_IO">
-      <HintPath>C:\Program Files\Rhino 9 WIP\Plug-ins\Grasshopper\GH_IO.dll</HintPath>
+      <HintPath>$(Rhino9Root)\Plug-ins\Grasshopper\GH_IO.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Newtonsoft.Json">
-      <HintPath>C:\Program Files\Rhino 9 WIP\System\Newtonsoft.Json.dll</HintPath>
+      <HintPath>$(Rhino9Root)\System\Newtonsoft.Json.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

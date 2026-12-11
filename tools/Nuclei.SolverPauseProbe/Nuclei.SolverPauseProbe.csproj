@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../build/RhinoPaths.props" />
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFrameworks>net48;net8.0-windows</TargetFrameworks>
@@ -10,16 +11,16 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="RhinoCommon">
-      <HintPath Condition="'$(TargetFramework)' != 'net48'">C:\Program Files\Rhino 9 WIP\System\netcore\RhinoCommon.dll</HintPath>
-      <HintPath Condition="'$(TargetFramework)' == 'net48'">C:\Program Files\Rhino 9 WIP\System\RhinoCommon.dll</HintPath>
+      <HintPath Condition="'$(TargetFramework)' != 'net48'">$(Rhino9Root)\System\netcore\RhinoCommon.dll</HintPath>
+      <HintPath Condition="'$(TargetFramework)' == 'net48'">$(Rhino9Root)\System\RhinoCommon.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Grasshopper">
-      <HintPath>C:\Program Files\Rhino 9 WIP\Plug-ins\Grasshopper\Grasshopper.dll</HintPath>
+      <HintPath>$(Rhino9Root)\Plug-ins\Grasshopper\Grasshopper.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="GH_IO">
-      <HintPath>C:\Program Files\Rhino 9 WIP\Plug-ins\Grasshopper\GH_IO.dll</HintPath>
+      <HintPath>$(Rhino9Root)\Plug-ins\Grasshopper\GH_IO.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

@@ -28,9 +28,10 @@ internal static partial class Program
                 Set(input, "HasSlimeParticles", mixed);
                 float[] food = new float[n], slime = new float[n], scent = new float[n], density = new float[n];
                 food[center] = reference ? 0 : 3.25f;
-                // An overlapping source must project each channel only once.
+                // Legacy overlapping sources merge by maximum, then both
+                // species project from the same remaining quantity.
                 slime[center] = reference ? 0 : 1.5f;
-                if (reference) { scent[center] = 3.25f; if (mixed) density[center] = 1.5f; }
+                if (reference) { scent[center] = 3.25f; if (mixed) density[center] = 3.25f; }
                 Set(input, "InitialAntFood", food); Set(input, "InitialFood", slime);
                 Set(input, "AntFoodPheromone", scent); Set(input, "AntBasePheromone", new float[n]);
                 Set(input, "VoxelDensity", density);
@@ -49,11 +50,10 @@ internal static partial class Program
             Assert(initial["antFoodRemainingReadback"].AsSpan().SequenceEqual(a["antFoodRemainingReadback"]), "Emission consumed or moved food.");
             if (diffuse > 0)
                 Assert(Enumerable.Range(0, n).Any(i => i != center && BitConverter.ToSingle(a["antFoodReadback"], i * 4) > 0), "Scent did not spread.");
-            // Simulate exhausted food in its GPU channel; the source index stays
-            // cached, but must no longer inject anything. Both engines now decay
-            // and diffuse the identical existing fields for three more steps.
+            // Exhaust the shared remaining-food channel only. The cached source
+            // index and legacy static source channel must not keep either scent
+            // alive after ants have consumed the food.
             Invoke(actual, "UploadFoodChannel", new float[n], Get<int>(actual, "foodRemainingOffset"));
-            Invoke(actual, "UploadFoodChannel", new float[n], Get<int>(actual, "foodSourceOffset"));
             for (int step = 1; step <= 3; step++)
             {
                 Invoke(actual, "Step", settings, dimension, step, false, false, false);

@@ -4,7 +4,7 @@ Allow particles to divide when their age and neighborhood meet the conditions.
 
 **Location:** Nuclei4 → Particles
 
-![Particle Division Settings with its connected controls and wires.](../.gitbook/assets/particle-division-settings-wired.png)
+![Particle Division Settings with its connected controls and wires.](../assets/components/particle-division-settings-wired.png)
 
 ## Use it
 

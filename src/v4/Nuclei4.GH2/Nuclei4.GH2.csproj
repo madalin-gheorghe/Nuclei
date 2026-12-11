@@ -1,0 +1,127 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	
+  <PropertyGroup>
+    <!-- Rhino 9 Windows host; the V4 compute and display backend is D3D11. -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <TargetExt>.rhp</TargetExt>
+    <NoWarn>NU1701</NoWarn>
+    <BuildYakPackage>false</BuildYakPackage>
+    <DefineConstants Condition="'$(NucleiStandalone)' == 'true'">$(DefineConstants);NUCLEI_STANDALONE</DefineConstants>
+  </PropertyGroup>
+  
+  <PropertyGroup>
+    <!-- Specifies information for Assembly, Yak, and GH2 PlugIn Info -->
+    <Version>4.2.2</Version>
+    <Title>Nuclei</Title>
+    <Company>Nuclei</Company>
+    <Description>Nuclei simulation tools for Rhino 9 on Windows</Description>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="Grasshopper2" Version="9.0.26300.9401" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Nuclei4.Core\Nuclei4.Core.csproj" />
+    <ProjectReference Include="..\Nuclei4.Gpu.Abstractions\Nuclei4.Gpu.Abstractions.csproj" />
+    <ProjectReference Include="..\Nuclei4.Gpu.D3D11\Nuclei4.Gpu.D3D11.csproj" />
+    <ProjectReference Include="..\Nuclei4.Display.Abstractions\Nuclei4.Display.Abstractions.csproj" />
+    <ProjectReference Include="..\Nuclei4.Display.D3D11\Nuclei4.Display.D3D11.csproj" />
+    <!-- Reuse the stable V4 model, voxel packing, deterministic seeding and GH1 output materializer. -->
+    <ProjectReference Include="..\Nuclei4\Nuclei4.csproj" AdditionalProperties="SkipGrasshopperInstall=true;NucleiStandalone=$(NucleiStandalone)" />
+  </ItemGroup>
+
+  <Target Name="ValidateStandaloneFramework" BeforeTargets="Build" Condition="'$(NucleiStandalone)' == 'true'">
+    <Error Condition="'$(TargetFramework)' != 'net8.0-windows'" Text="Standalone GH2 requires net8.0-windows for Rhino 9 modern .NET." />
+    <Error Condition="'$(BuildYakPackage)' == 'true'" Text="Standalone GH2 and Yak packaging must be built separately." />
+  </Target>
+  <Target Name="EmbedStandaloneDependencies" BeforeTargets="AssignTargetPaths" DependsOnTargets="ResolveReferences" Condition="'$(NucleiStandalone)' == 'true'">
+    <ItemGroup>
+      <StandalonePayload Include="@(ReferenceCopyLocalPaths)" Condition="('%(Extension)' == '.dll' and ('%(Filename)' == 'Nuclei4.Core' or '%(Filename)' == 'Nuclei4.Gpu.Abstractions' or '%(Filename)' == 'Nuclei4.Gpu.D3D11' or '%(Filename)' == 'Nuclei4.Display.Abstractions' or '%(Filename)' == 'Nuclei4.Display.D3D11' or '%(Filename)' == 'SharpGen.Runtime' or '%(Filename)' == 'SharpGen.Runtime.COM' or '%(Filename)' == 'Vortice.Mathematics' or '%(Filename)' == 'Vortice.DirectX' or '%(Filename)' == 'Vortice.DXGI' or '%(Filename)' == 'Vortice.D3DCompiler' or '%(Filename)' == 'Vortice.Direct3D11')) or ('%(Extension)' == '.gha' and '%(Filename)' == 'Nuclei4')" />
+      <StandalonePayload Update="@(StandalonePayload)" RequiredVersion="4.2.2.0" Condition="'%(Filename)' == 'Nuclei4' or $([System.String]::Copy('%(Filename)').StartsWith('Nuclei4.'))" />
+      <StandalonePayload Update="@(StandalonePayload)" RequiredVersion="2.0.0.0" Condition="$([System.String]::Copy('%(Filename)').StartsWith('SharpGen.'))" />
+      <StandalonePayload Update="@(StandalonePayload)" RequiredVersion="1.4.0.0" Condition="'%(Filename)' == 'Vortice.Mathematics'" />
+      <StandalonePayload Update="@(StandalonePayload)" RequiredVersion="2.4.1.0" Condition="$([System.String]::Copy('%(Filename)').StartsWith('Vortice.')) and '%(Filename)' != 'Vortice.Mathematics'" />
+      <EmbeddedResource Include="@(StandalonePayload)" LogicalName="Nuclei4.Standalone.%(Filename).dll" WithCulture="false" Type="Non-Resx" />
+    </ItemGroup>
+    <Error Condition="'@(StandalonePayload->Count())' != '13'" Text="Standalone GH2 requires exactly 13 resolved private assembly files; found @(StandalonePayload->Count())." />
+    <GetAssemblyIdentity AssemblyFiles="@(StandalonePayload)"><Output TaskParameter="Assemblies" ItemName="StandaloneIdentities" /></GetAssemblyIdentity>
+    <Error Condition="'%(StandaloneIdentities.Version)' != '%(StandaloneIdentities.RequiredVersion)'" Text="Standalone GH2 has an incompatible dependency: %(StandaloneIdentities.Identity) is %(StandaloneIdentities.Version), expected %(StandaloneIdentities.RequiredVersion)." />
+  </Target>
+  
+  <ItemGroup>
+    <EmbeddedResource Include="Icons\*.ghicon" />
+    <EmbeddedResource Include="Icons\Components\*.ghicon" LogicalName="Nuclei4.GH2.Artwork.%(Filename)%(Extension)" />
+    <Content Include="Examples\Slime_Intro.ghz" Link="Examples\Nuclei4_Slime_Intro.ghz" TargetPath="Examples\Nuclei4_Slime_Intro.ghz" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The GH1 project reference contributes host SDK assemblies to the
+       transitive copy-local set. Rhino 9 supplies the host assemblies; shipping
+       GH1 8 copies beside the GH2 adapter would conflict with the Rhino 9 SDK. -->
+  <Target Name="RemoveRhinoHostAssembliesFromOutput" AfterTargets="Build">
+    <Delete Files="$(TargetDir)RhinoCommon.dll;$(TargetDir)Rhino.UI.dll;$(TargetDir)Eto.dll;$(TargetDir)Grasshopper.dll;$(TargetDir)GH_IO.dll" />
+  </Target>
+
+  <!-- Rhino's dependency loader probes .dll names. Keep the GH1 .gha intact,
+       and supply the identical shared assembly under its normal probing name. -->
+  <Target Name="StageV4DependencyForRhino" AfterTargets="Build" BeforeTargets="BuildYakPackage" Condition="'$(NucleiStandalone)' != 'true'">
+    <Copy SourceFiles="$(TargetDir)Nuclei4.gha" DestinationFiles="$(TargetDir)Nuclei4.dll" />
+  </Target>
+
+  <Target Name="ValidateNucleiRuntimeBundle" AfterTargets="StageV4DependencyForRhino" BeforeTargets="BuildYakPackage" Condition="'$(NucleiStandalone)' != 'true'">
+    <ItemGroup>
+      <NucleiRuntimeBundle Include="$(TargetDir)Nuclei4.dll;$(TargetDir)Nuclei4.Core.dll;$(TargetDir)Nuclei4.Display.Abstractions.dll;$(TargetDir)Nuclei4.Display.D3D11.dll;$(TargetDir)Nuclei4.Gpu.Abstractions.dll;$(TargetDir)Nuclei4.Gpu.D3D11.dll" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(NucleiRuntimeBundle.Identity)')" Text="Nuclei runtime bundle is incomplete: %(NucleiRuntimeBundle.Identity)." />
+    <GetAssemblyIdentity AssemblyFiles="@(NucleiRuntimeBundle)">
+      <Output TaskParameter="Assemblies" ItemName="NucleiRuntimeBundleIdentities" />
+    </GetAssemblyIdentity>
+    <Error Condition="'%(NucleiRuntimeBundleIdentities.Version)' != '$(AssemblyVersion)'" Text="Nuclei runtime bundle contains mixed versions: %(NucleiRuntimeBundleIdentities.Identity) is %(NucleiRuntimeBundleIdentities.Version), expected $(AssemblyVersion)." />
+    <ItemGroup>
+      <GpuRuntimeBundle Include="$(TargetDir)SharpGen.Runtime.dll;$(TargetDir)SharpGen.Runtime.COM.dll" RequiredVersion="2.0.0.0" />
+      <GpuRuntimeBundle Include="$(TargetDir)Vortice.Mathematics.dll" RequiredVersion="1.4.0.0" />
+      <GpuRuntimeBundle Include="$(TargetDir)Vortice.DirectX.dll;$(TargetDir)Vortice.DXGI.dll;$(TargetDir)Vortice.D3DCompiler.dll;$(TargetDir)Vortice.Direct3D11.dll" RequiredVersion="2.4.1.0" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(GpuRuntimeBundle.Identity)')" Text="Nuclei GPU runtime bundle is incomplete: %(GpuRuntimeBundle.Identity)." />
+    <GetAssemblyIdentity AssemblyFiles="@(GpuRuntimeBundle)">
+      <Output TaskParameter="Assemblies" ItemName="GpuRuntimeBundleIdentities" />
+    </GetAssemblyIdentity>
+    <Error Condition="'%(GpuRuntimeBundleIdentities.Version)' != '%(GpuRuntimeBundleIdentities.RequiredVersion)'" Text="Nuclei GPU runtime bundle contains an incompatible dependency: %(GpuRuntimeBundleIdentities.Identity) is %(GpuRuntimeBundleIdentities.Version), expected %(GpuRuntimeBundleIdentities.RequiredVersion)." />
+  </Target>
+
+  <Import Project="../../../build/RhinoPaths.props" />
+
+  <Target Name="BuildYakPackage" AfterTargets="Build" Condition="'$(BuildYakPackage)' == 'true'">
+    <PropertyGroup>
+      <YakExecutable Condition="'$(YakExecutable)' == '' and '$(Rhino9Root)' != ''">$(Rhino9Root)\System\Yak.exe</YakExecutable>
+      <YakExecutable Condition="$(YakExecutable) == '' and $([MSBuild]::IsOSPlatform(macos)) and Exists('/Applications/Rhino 9.app/Contents/Resources/bin/yak')">/Applications/Rhino 9.app/Contents/Resources/bin/yak</YakExecutable>
+      <YakStageDirectory>$(TargetDir)yak-stage</YakStageDirectory>
+    </PropertyGroup>
+    
+    <Error Condition="!Exists('$(YakExecutable)')" Text="Yak was not found. Set YakExecutable to the full executable path or set Rhino9Root to a Rhino installation containing Yak." />
+
+    <!-- Yak prefers the .gha when both names refer to Nuclei4, leaving out the
+         .dll required by the GH2 runtime. Stage only the GH2 dependency name. -->
+    <RemoveDir Directories="$(YakStageDirectory)" Condition="Exists('$(YakStageDirectory)')" />
+    <MakeDir Directories="$(YakStageDirectory)" />
+    <ItemGroup>
+      <YakStageFiles Include="$(TargetDir)*.*" Exclude="$(TargetDir)*.yak;$(TargetDir)Nuclei4.gha;$(TargetDir)manifest.yml" />
+    </ItemGroup>
+    <Copy SourceFiles="@(YakStageFiles)" DestinationFolder="$(YakStageDirectory)" />
+    <Error Condition="!Exists('$(YakStageDirectory)\Nuclei4.dll')" Text="Yak staging is missing Nuclei4.dll." />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\manifest.yml" DestinationFolder="$(YakStageDirectory)" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\..\..\docs\THIRD_PARTY_NOTICES.md" DestinationFolder="$(YakStageDirectory)" />
+    <Exec Command="&quot;$(YakExecutable)&quot; build --platform win" WorkingDirectory="$(YakStageDirectory)" />
+    <ItemGroup>
+      <BuiltYak Include="$(YakStageDirectory)\*.yak" />
+    </ItemGroup>
+    <Error Condition="'@(BuiltYak->Count())' != '1'" Text="Expected one staged Yak package; found @(BuiltYak->Count())." />
+    <Copy SourceFiles="@(BuiltYak)" DestinationFolder="$(TargetDir)" />
+  </Target>
+
+  <Target Name="ValidateGh2IconDesignSystem" BeforeTargets="BeforeBuild" Condition="$([MSBuild]::IsOSPlatform('windows'))">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\..\tools\Nuclei.IconDesignSystem\Validate-Icons.ps1&quot; -Production" />
+  </Target>
+
+</Project>

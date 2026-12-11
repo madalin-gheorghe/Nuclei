@@ -4,7 +4,7 @@ Extract values for a chosen voxel property.
 
 **Location:** Nuclei4 → Environment
 
-![Extract Voxel Values with its connected controls and wires.](../.gitbook/assets/extract-voxel-values-wired.png)
+![Extract Voxel Values with its connected controls and wires.](../assets/components/extract-voxel-values-wired.png)
 
 ## Use it
 

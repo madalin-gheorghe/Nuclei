@@ -1,0 +1,1747 @@
+{
+  "version": "1.0.0",
+  "approval": "Complete family approved by user and installed 2026-12-03",
+  "icons": [
+    {
+      "id": "ConstructVoxels",
+      "name": "Construct Voxels",
+      "artwork": "Environment",
+      "section": "Environment",
+      "components": [
+        "ConstructVoxels"
+      ],
+      "source": "design/nuclei-icons/sources/Environment.svg",
+      "sourceSha256": "A87771D0CB7C6295CDF76E5DFC3266CBE00DE5AA1C920CA90E380B3EFFF7BDEB",
+      "nativeSha256": "5EB85832B712AC0E25B9865780837C6008C2E86097C3F6DA92FC289D65201D8D",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/Environment.svg",
+        "dark": "design/nuclei-icons/reference/dark/Environment.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelAttractorCurve",
+      "name": "Curve Attractor for Voxels",
+      "artwork": "VoxelCurveAttractor",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelAttractorCurve"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelCurveAttractor.svg",
+      "sourceSha256": "CD56E2776FD4BEE7669220758075526BDD9EF146EA9A12955BC11F36F21B6DB9",
+      "nativeSha256": "44E5C0FFD68D365E39C563A1CE8CACC6E2BA02D2E06EB197BBC513783C160528",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelCurveAttractor.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelCurveAttractor.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 2,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 3,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 4,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2DefineDiscreteVectors",
+      "name": "Define Discrete Vectors",
+      "artwork": "discretize",
+      "section": "Environment",
+      "components": [
+        "Gh2DefineDiscreteVectors"
+      ],
+      "source": "design/nuclei-icons/sources/discretize.svg",
+      "sourceSha256": "A1F8DF4127534F813DEB0E837489618D19B9BBA02C8B689BAD6AF26AFA635906",
+      "nativeSha256": "166A5B0134E594D4BA65CA0CA4CE5DDD907D1D8027634F4BDBD2244A657252AD",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/discretize.svg",
+        "dark": "design/nuclei-icons/reference/dark/discretize.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 2,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 3,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 4,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 5,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 6,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 7,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 8,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2DefineVoxelValues",
+      "name": "Define Voxel Values",
+      "artwork": "EnvironmentWithValues2",
+      "section": "Environment",
+      "components": [
+        "Gh2DefineVoxelValues"
+      ],
+      "source": "design/nuclei-icons/sources/EnvironmentWithValues2.svg",
+      "sourceSha256": "C0802C5A52008234BDA4B7FEF99D4E1282F62E72732A066E8E24531F917A2B70",
+      "nativeSha256": "4051C06C11F8FA57C38AF05BF4504CC036735EF4008170BB4AB93EC5579ACC3B",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/EnvironmentWithValues2.svg",
+        "dark": "design/nuclei-icons/reference/dark/EnvironmentWithValues2.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 2,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 3,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 4,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 5,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2DefineVoxelVectors",
+      "name": "Define Voxel Vectors",
+      "artwork": "EnvironmentVectors3",
+      "section": "Environment",
+      "components": [
+        "Gh2DefineVoxelVectors"
+      ],
+      "source": "design/nuclei-icons/sources/EnvironmentVectors3.svg",
+      "sourceSha256": "DD10040B6900758252F70B0451E3DA5587A7C6C3A5C0B4D081E20317D41D790F",
+      "nativeSha256": "F1AA1693C8460296E0C68F91E25045C2A7F60067961ACB45FC785B456642C230",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/EnvironmentVectors3.svg",
+        "dark": "design/nuclei-icons/reference/dark/EnvironmentVectors3.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2ExtractVoxelBoundingBox",
+      "name": "Extract Voxel Bounding Box",
+      "artwork": "VoxelBox",
+      "section": "Environment",
+      "components": [
+        "Gh2ExtractVoxelBoundingBox"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelBox.svg",
+      "sourceSha256": "3725BED038C80E1EA3E4E4C9B81B36AC15D8B19587D1728B407C6C540F9391B8",
+      "nativeSha256": "C95AD3CF0330C492B083536C6F67483610854EA43192EE68A0396DA79FC5793F",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelBox.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelBox.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 2,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 3,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2ExtractVoxelPositions",
+      "name": "Extract Voxel Positions",
+      "artwork": "VoxelPosition",
+      "section": "Environment",
+      "components": [
+        "Gh2ExtractVoxelPositions"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelPosition.svg",
+      "sourceSha256": "5206353D8AD03C673C4A8A99C8B00CC19B50536EA3ED8A60C7FDAE5634298BA7",
+      "nativeSha256": "391CECB2AE8C9BED6AF4B1A753AA9522629FC3C3A877E9A371A1C33FC0903BCC",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelPosition.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelPosition.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 2,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2ExtractVoxelValues",
+      "name": "Extract Voxel Values",
+      "artwork": "VoxelDensity",
+      "section": "Environment",
+      "components": [
+        "Gh2ExtractVoxelValues"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelDensity.svg",
+      "sourceSha256": "9A25A5683B90832D00E0A60D377F2545FD8DC8F1A5791728B3696F91C6A28706",
+      "nativeSha256": "31726D88414A340A1C4EFE2FDD4DCAEC7C6F70423DB375B1A9183C9FCCF7FC32",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelDensity.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelDensity.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 6,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2ExtractVoxelVectors",
+      "name": "Extract Voxel Vector",
+      "artwork": "VoxelVector",
+      "section": "Environment",
+      "components": [
+        "Gh2ExtractVoxelVectors"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelVector.svg",
+      "sourceSha256": "29CF46B72840FAC2F3D7FEACC154341D33A64D8758882AB7CA7709B25A02A6B6",
+      "nativeSha256": "F09931FDCCE05FF9ADB026C7B2E1F747A7986928493AAB2217F7A5BB6908D0BF",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelVector.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelVector.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 2,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelPeriodicSurface",
+      "name": "Function Attractor",
+      "artwork": "VoxelFunctionAttractor",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelPeriodicSurface"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelFunctionAttractor.svg",
+      "sourceSha256": "E3D803DAC695D8390A64219BCD2A67C0AA6A7F14AA89AD95A03A7E1922CFC192",
+      "nativeSha256": "E9EC13A5B41025E2ABBEAFC88865E1C26452B0A3AE4415901EDAEDFAF3A31766",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelFunctionAttractor.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelFunctionAttractor.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 2,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 3,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 4,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelImageMapper",
+      "name": "Image Mapper for Voxels",
+      "artwork": "VoxelImageMapper",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelImageMapper"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelImageMapper.svg",
+      "sourceSha256": "71B917E3FA0096D56AC152582E203FE27C0994C600CDAC46FF293102FBF2FD52",
+      "nativeSha256": "D14CCA74E203695C1DC314038B967E5F84FCC80597C1113536849393957DAAB6",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelImageMapper.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelImageMapper.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 16,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 17,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 18,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 19,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 20,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 21,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 22,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 23,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 24,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 25,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 26,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 27,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 28,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 30,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 31,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelAttractorMesh",
+      "name": "Mesh Attractor for Voxel",
+      "artwork": "VoxelMeshAttractor",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelAttractorMesh"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelMeshAttractor.svg",
+      "sourceSha256": "191C29A4B89CA14C757CFF99830EF020AF2E05E7935B01D2D7CC5AE28AF40DC4",
+      "nativeSha256": "82D1D1C2FF1A2BC5BEB3F5C7A56E4A4D4E48110E9A507C92D9ACDA7F6800E6EB",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelMeshAttractor.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelMeshAttractor.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 7,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 8,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 9,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 10,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelAttractorPoint",
+      "name": "Point Attractor for Voxels",
+      "artwork": "VoxelPointAttractor",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelAttractorPoint"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelPointAttractor.svg",
+      "sourceSha256": "3CD487513BC7E6E80B98F2836A7627AFB5139A3DC1FFFABCF7C87D97860E41F0",
+      "nativeSha256": "6F0B8A1215188947CD2F14035680B2EE4CD66D61EC75FFA1B1256FB8C360B8D1",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelPointAttractor.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelPointAttractor.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 2,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 3,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelMeshInclusion",
+      "name": "Voxel Inclusion in Mesh",
+      "artwork": "VoxelMeshInclusion",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelMeshInclusion"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelMeshInclusion.svg",
+      "sourceSha256": "EBB7596B832B707E7F16C31CC6E7CDB1B1E0A9BE53C72824E0CD8A198BBC0373",
+      "nativeSha256": "E2C5F97476AEC585A3ABE5D6F847F426A05BC75776FB0224532425EDCF0ED87A",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelMeshInclusion.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelMeshInclusion.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 7,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelSelectionDifference",
+      "name": "Voxel Selection Difference",
+      "artwork": "VoxelsDifference",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelSelectionDifference"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelsDifference.svg",
+      "sourceSha256": "C10A38C940C04657CF163C44FD6E1F06C34AEF71D546CF1835F0F5DE22003A13",
+      "nativeSha256": "20680B434C7BD40A3D98A71AB66F4C25671460BFD7CE7DB30A708559009D6DCF",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelsDifference.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelsDifference.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelSelectionIntersection",
+      "name": "Voxel Selection Intersection",
+      "artwork": "VoxelsIntersection",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelSelectionIntersection"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelsIntersection.svg",
+      "sourceSha256": "B030777AA087255407F9728289BD65A946E90375D0A7E421C35870EC78DF7479",
+      "nativeSha256": "F11A014E12815CEFBEC306779D0D523FE24B601B3B1427FF51CB086B69637057",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelsIntersection.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelsIntersection.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 2,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelSelectionUnion",
+      "name": "Voxel Selection Union",
+      "artwork": "VoxelsUnion",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelSelectionUnion"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelsUnion.svg",
+      "sourceSha256": "178FC92EA2B848715021737EC1A4D3F562A7B75189C5105D73246D3EF77CBD10",
+      "nativeSha256": "51A820626DA880111ED7D74048B5CA794BECA3BA90C8A89635F79E0EF93CE350",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelsUnion.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelsUnion.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelSettingsAnt",
+      "name": "Voxel Settings Ant",
+      "artwork": "EnvironmentSettings_Ant",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelSettingsAnt"
+      ],
+      "source": "design/nuclei-icons/sources/EnvironmentSettings_Ant.svg",
+      "sourceSha256": "49FCE911BA362ECE5F7735A242076D90233FA4A02166045472B4675F66E88504",
+      "nativeSha256": "6720081259CAF14D317FCD943F907065A8F0B58B75BD1A073F56D79946D815E4",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/EnvironmentSettings_Ant.svg",
+        "dark": "design/nuclei-icons/reference/dark/EnvironmentSettings_Ant.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 3,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 4,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 6,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelSettingsSlime",
+      "name": "Voxel Settings Slime",
+      "artwork": "EnvironmentSettings_Slime",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelSettingsSlime"
+      ],
+      "source": "design/nuclei-icons/sources/EnvironmentSettings_Slime.svg",
+      "sourceSha256": "67CDC81747A42C88649C7AF8909C5B7D4DB39009F8D2F486B813AF028226AC0E",
+      "nativeSha256": "1B440D3584A6618C4A9D34379BA66DE2447507D3813ED1B9B2F7D5C7F391C689",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/EnvironmentSettings_Slime.svg",
+        "dark": "design/nuclei-icons/reference/dark/EnvironmentSettings_Slime.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 3,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 4,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 6,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelValuesBlendAll",
+      "name": "Voxel Values Blend",
+      "artwork": "EnvironmentWithValues",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelValuesBlendAll"
+      ],
+      "source": "design/nuclei-icons/sources/EnvironmentWithValues.svg",
+      "sourceSha256": "4D3DBF7407537760F39E12A8C119CB6F3FE6CA4EF714A45CF680E6F2E4CE63E7",
+      "nativeSha256": "81EEA48F3ED49D0CD8C44340885D3598E82DBC56D532E45E9921E3C6E9A4DAB9",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/EnvironmentWithValues.svg",
+        "dark": "design/nuclei-icons/reference/dark/EnvironmentWithValues.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "emphasis",
+          "width": 1
+        },
+        {
+          "index": 1,
+          "role": "emphasis",
+          "width": 1
+        },
+        {
+          "index": 2,
+          "role": "emphasis",
+          "width": 1
+        },
+        {
+          "index": 3,
+          "role": "emphasis",
+          "width": 1
+        },
+        {
+          "index": 4,
+          "role": "emphasis",
+          "width": 1
+        },
+        {
+          "index": 5,
+          "role": "emphasis",
+          "width": 1
+        },
+        {
+          "index": 6,
+          "role": "emphasis",
+          "width": 1
+        },
+        {
+          "index": 7,
+          "role": "emphasis",
+          "width": 1
+        },
+        {
+          "index": 8,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 9,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 10,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 11,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 12,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 13,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 14,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 15,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelVectorsBlend",
+      "name": "Voxel Vectors Blend",
+      "artwork": "VoxelBlendVectors2",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelVectorsBlend"
+      ],
+      "source": "design/nuclei-icons/sources/VoxelBlendVectors2.svg",
+      "sourceSha256": "30A28EBFF306C080304B478CE17F2D0B43AB26E457E33A0E469832611DA6E79B",
+      "nativeSha256": "B83B819DF5667136FDD579CDE0DB8B2BEA125ABFE5AA8FB106595E117B23ED66",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/VoxelBlendVectors2.svg",
+        "dark": "design/nuclei-icons/reference/dark/VoxelBlendVectors2.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 2,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 3,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelSettingsWrap",
+      "name": "Voxel Wrap Settings",
+      "artwork": "EnvironmentSettings_Wrap",
+      "section": "Environment",
+      "components": [
+        "Gh2VoxelSettingsWrap"
+      ],
+      "source": "design/nuclei-icons/sources/EnvironmentSettings_Wrap.svg",
+      "sourceSha256": "619E202A0A13743AAD71ABC8BF2BFC2DB652347348D04DA273DA3C405F9E1F9B",
+      "nativeSha256": "EAA91EC2D245A01FABCD6718B43DEF80C03FC153326A895601B0C4918E225537",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/EnvironmentSettings_Wrap.svg",
+        "dark": "design/nuclei-icons/reference/dark/EnvironmentSettings_Wrap.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 2,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 3,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 4,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 5,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 6,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 7,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 8,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2LegacyPointCharge",
+      "name": "Point Charge",
+      "artwork": "PointCharge",
+      "section": "Migration",
+      "components": [
+        "Gh2LegacyPointCharge"
+      ],
+      "source": "design/nuclei-icons/sources/PointCharge.svg",
+      "sourceSha256": "C49D72874E954C2E6053031A5A960F0D9828C71A66246408C51148C461224FA8",
+      "nativeSha256": "36A9EC92E947FAD2D33441665DDA719F9328200635620B1DB763E56448DC3296",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/PointCharge.svg",
+        "dark": "design/nuclei-icons/reference/dark/PointCharge.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 2,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 3,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 4,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "ConstructAntParticles",
+      "name": "Construct Ant Particles",
+      "artwork": "Particle_Ant",
+      "section": "Particles",
+      "components": [
+        "ConstructAntParticles"
+      ],
+      "source": "design/nuclei-icons/sources/Particle_Ant.svg",
+      "sourceSha256": "AA71F3E7034A7C81681D586ABD38C8A7D0E12592CF95633A1F63608386BC0134",
+      "nativeSha256": "CD2B069919C90C2E9F2249AD3B3372E1FC92AA8F8DE86FB7742DB6E3A386C50B",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/Particle_Ant.svg",
+        "dark": "design/nuclei-icons/reference/dark/Particle_Ant.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "SlimeParticleGroup",
+      "name": "Construct Slime Particles",
+      "artwork": "Particle_Slime",
+      "section": "Particles",
+      "components": [
+        "SlimeParticleGroup"
+      ],
+      "source": "design/nuclei-icons/sources/Particle_Slime.svg",
+      "sourceSha256": "62C79C4D4367C5B6CCEEAD8FBD76B33B359BC0BB71EF1758062A79010491D83A",
+      "nativeSha256": "630291062C1B7591EC1F010281EBA54A7B5D32D648A8757DD98FEC576045540E",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/Particle_Slime.svg",
+        "dark": "design/nuclei-icons/reference/dark/Particle_Slime.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2ExtractParticleNeighbourCount",
+      "name": "Extract Particle Neighbour Count",
+      "artwork": "ParticleNeighborCount",
+      "section": "Particles",
+      "components": [
+        "Gh2ExtractParticleNeighbourCount"
+      ],
+      "source": "design/nuclei-icons/sources/ParticleNeighborCount.svg",
+      "sourceSha256": "4686A6812440C9A81ACA10DA6A5E08F002CD3D5578EC98C1A39C2640E4DCC21A",
+      "nativeSha256": "CD4678264A162B113AABBD709013D4296166CCE0F7860A84FA47546690FFC308",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/ParticleNeighborCount.svg",
+        "dark": "design/nuclei-icons/reference/dark/ParticleNeighborCount.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 4,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2ExtractParticlePositions",
+      "name": "Extract Particle Positions",
+      "artwork": "ParticlePositions",
+      "section": "Particles",
+      "components": [
+        "Gh2ExtractParticlePositions",
+        "ParticlePositions"
+      ],
+      "source": "design/nuclei-icons/sources/ParticlePositions.svg",
+      "sourceSha256": "AFD38FB177D447340FB22AAE1C6A69847D9AA153874905BD4BA3DAE52DC895A8",
+      "nativeSha256": "DA62E971D911E67B880E776E10A91FCE764546C26C311D0B94440D039E5A2E15",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/ParticlePositions.svg",
+        "dark": "design/nuclei-icons/reference/dark/ParticlePositions.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 4,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2ExtractParticleTrails",
+      "name": "Extract Particle Trails",
+      "artwork": "ParticleTrails",
+      "section": "Particles",
+      "components": [
+        "Gh2ExtractParticleTrails"
+      ],
+      "source": "design/nuclei-icons/sources/ParticleTrails.svg",
+      "sourceSha256": "3785B32F1075466EFE0FCAC06F90957EE4ED404691E7C43FEADB3CBDDA869077",
+      "nativeSha256": "42D38F60F934BDC601D6A1E25158947C0A288A698F0B9E423B3EE7393CD8EB39",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/ParticleTrails.svg",
+        "dark": "design/nuclei-icons/reference/dark/ParticleTrails.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 4,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2ExtractParticleVectors",
+      "name": "Extract Particle Vectors",
+      "artwork": "ParticleVectors",
+      "section": "Particles",
+      "components": [
+        "Gh2ExtractParticleVectors"
+      ],
+      "source": "design/nuclei-icons/sources/ParticleVectors.svg",
+      "sourceSha256": "B47A21B65E8B8161AA59183041C3ACB2DDAB38E0C90D5CFDA8BB5E87EBCBA404",
+      "nativeSha256": "56F8734C48212B881676D511559235C0C95A46617694DB3114C21AB683C98D60",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/ParticleVectors.svg",
+        "dark": "design/nuclei-icons/reference/dark/ParticleVectors.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 4,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2ParticleDeathSettings",
+      "name": "Particle Death Settings",
+      "artwork": "ParticleDeath",
+      "section": "Particles",
+      "components": [
+        "Gh2ParticleDeathSettings"
+      ],
+      "source": "design/nuclei-icons/sources/ParticleDeath.svg",
+      "sourceSha256": "127F7639DE94A17B39B95B571D78B88C8BA584D58D300D58F4BF64455A649F3E",
+      "nativeSha256": "A38FBB500FD1EE1625BA457A25737346244F80E61BC42171E9172450B08C78BA",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/ParticleDeath.svg",
+        "dark": "design/nuclei-icons/reference/dark/ParticleDeath.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "symbol",
+          "width": 2
+        },
+        {
+          "index": 1,
+          "role": "emphasis",
+          "width": 1
+        },
+        {
+          "index": 2,
+          "role": "symbol",
+          "width": 2
+        },
+        {
+          "index": 3,
+          "role": "emphasis",
+          "width": 1
+        },
+        {
+          "index": 4,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 5,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 6,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 7,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 8,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 9,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 10,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 11,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 12,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 17,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2ParticleDivisionSettings",
+      "name": "Particle Division Settings",
+      "artwork": "ParticleDivision",
+      "section": "Particles",
+      "components": [
+        "Gh2ParticleDivisionSettings"
+      ],
+      "source": "design/nuclei-icons/sources/ParticleDivision.svg",
+      "sourceSha256": "D2E263EE40493034B5FF14C47257D8E49C64D5475663D5A1ABC23AB01A4C8790",
+      "nativeSha256": "4C253E77CDBEF5939A1B5C10F684DBD6315E03432CC3217619B152E9AA5F6463",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/ParticleDivision.svg",
+        "dark": "design/nuclei-icons/reference/dark/ParticleDivision.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2ParticlePopulationSettings",
+      "name": "Particle Population Settings",
+      "artwork": "ParticlePopulationSettings",
+      "section": "Particles",
+      "components": [
+        "Gh2ParticlePopulationSettings"
+      ],
+      "source": "design/nuclei-icons/sources/ParticlePopulationSettings.svg",
+      "sourceSha256": "E987995433DFD3D9C1179392C7EB33024933C5D33B4777875B1BF3AB030FB0ED",
+      "nativeSha256": "26D9BA261ADC323EDE9E83BD1062828B053A5CA17B7DF5E3E5C57DBC39FA791F",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/ParticlePopulationSettings.svg",
+        "dark": "design/nuclei-icons/reference/dark/ParticlePopulationSettings.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 2,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 4,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 6,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 8,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 10,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 12,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 14,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 15,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 16,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 17,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 18,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 19,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 20,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2ParticleSettingsAntSlime",
+      "name": "Particle Settings Slime Ant Interaction",
+      "artwork": "ParticleSettings_Interaction",
+      "section": "Particles",
+      "components": [
+        "Gh2ParticleSettingsAntSlime"
+      ],
+      "source": "design/nuclei-icons/sources/ParticleSettings_Interaction.svg",
+      "sourceSha256": "D454EAF8B5F9EBFCE489DEBCEC2F93F3089BC2146DD0B0210AA7147C63EFB7BD",
+      "nativeSha256": "16F020124E9B8A18D1F435349A57555473A990CD4F0374FE16232CD657969834",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/ParticleSettings_Interaction.svg",
+        "dark": "design/nuclei-icons/reference/dark/ParticleSettings_Interaction.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 2,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 3,
+          "role": "emphasis",
+          "width": 1
+        },
+        {
+          "index": 4,
+          "role": "emphasis",
+          "width": 1
+        },
+        {
+          "index": 5,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 6,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "ParticleTrailSettings",
+      "name": "Particle Trail Settings",
+      "artwork": "ParticleTrailSettings",
+      "section": "Particles",
+      "components": [
+        "ParticleTrailSettings"
+      ],
+      "source": "design/nuclei-icons/sources/ParticleTrailSettings.svg",
+      "sourceSha256": "FDD2E9FCBAB60042AF0DAC3CBB45A62B739386946BB8A7B0CA569011F0DEB4A4",
+      "nativeSha256": "56F770156DD4CD68D7F07BAE1A5D63B753D44F9185E6E4211587E8A09B3FDC8A",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/ParticleTrailSettings.svg",
+        "dark": "design/nuclei-icons/reference/dark/ParticleTrailSettings.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2ParticlePreviewComponent",
+      "name": "Particle Preview",
+      "artwork": "PreviewParticles",
+      "section": "Preview",
+      "components": [
+        "Gh2ParticlePreviewComponent"
+      ],
+      "source": "design/nuclei-icons/sources/PreviewParticles.svg",
+      "sourceSha256": "90D8F3D92D5DFFD960D8E14357B12FEE0A920EA1F1B7000A607AB75B3DF96AB4",
+      "nativeSha256": "853EE16039B2950B403DCAAC68740D74E97A9D624B75D64A8266536D8321A70C",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/PreviewParticles.svg",
+        "dark": "design/nuclei-icons/reference/dark/PreviewParticles.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "ParticleTrailPreview",
+      "name": "Particle Trail Preview",
+      "artwork": "PreviewParticleTrails",
+      "section": "Preview",
+      "components": [
+        "ParticleTrailPreview"
+      ],
+      "source": "design/nuclei-icons/sources/PreviewParticleTrails.svg",
+      "sourceSha256": "63442A590DEDE38C2DF3F268D761AAAB30FBA58F0BBA0CE1DE742BBCFB7F8391",
+      "nativeSha256": "00F9E85188952FD2CFDBE561D820A178569A10A33F195F9635441C4DDAB98544",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/PreviewParticleTrails.svg",
+        "dark": "design/nuclei-icons/reference/dark/PreviewParticleTrails.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2VoxelPreviewComponent",
+      "name": "Voxel Preview",
+      "artwork": "PreviewVoxelDensities",
+      "section": "Preview",
+      "components": [
+        "Gh2VoxelPreviewComponent"
+      ],
+      "source": "design/nuclei-icons/sources/PreviewVoxelDensities.svg",
+      "sourceSha256": "36A5A067FC852C4ECD5EDC29544707E2CCEA1A833AB1EAA3EA5500D425A1C4B2",
+      "nativeSha256": "D90F9C71F35B5BF346333A4F6184D3F40E1212AE73B97668EF9FC73190B8C229",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/PreviewVoxelDensities.svg",
+        "dark": "design/nuclei-icons/reference/dark/PreviewVoxelDensities.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "SolverGpu",
+      "name": "Solver GPU",
+      "artwork": "Solver",
+      "section": "Solver",
+      "components": [
+        "SolverGpu"
+      ],
+      "source": "design/nuclei-icons/sources/Solver.svg",
+      "sourceSha256": "A3B67F5199611ED1A154689A3D51B13076C9D94DAF6C7BD62102EFC51F967914",
+      "nativeSha256": "1CE217E85DEAF641D2E98BF4C3E9E4A83474034127FA73CEC77FD37188344365",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/Solver.svg",
+        "dark": "design/nuclei-icons/reference/dark/Solver.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        }
+      ]
+    },
+    {
+      "id": "Gh2Iterations",
+      "name": "Solver Iterations",
+      "artwork": "Counter",
+      "section": "Solver",
+      "components": [
+        "Gh2Iterations"
+      ],
+      "source": "design/nuclei-icons/sources/Counter.svg",
+      "sourceSha256": "75CDCDE176FAA395E88BDAF4E4A32B79FD0B98643A9C89B4EE65C7E114C3B3D4",
+      "nativeSha256": "7037D183C517CAD89D7CC9916345FC13DA68F7A6935C7E6154F1A02B990EC47D",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/Counter.svg",
+        "dark": "design/nuclei-icons/reference/dark/Counter.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [
+        "gh:AnalysisEdge"
+      ],
+      "strokeRoles": [
+        {
+          "index": 1,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 2,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 3,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 4,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 5,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2ExtractParentVoxel",
+      "name": "Extract Parent Voxel",
+      "artwork": "Point_ParentVoxel",
+      "section": "Utility",
+      "components": [
+        "Gh2ExtractParentVoxel"
+      ],
+      "source": "design/nuclei-icons/sources/Point_ParentVoxel.svg",
+      "sourceSha256": "B554A67ECC7DF764D4141FFF0828325530D4445ACC570BA46A599B45A6679BB4",
+      "nativeSha256": "424F26631F7599EE85A99B334D6795B50B8BFFB9B021C63FABB08AA0A4AB5A74",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/Point_ParentVoxel.svg",
+        "dark": "design/nuclei-icons/reference/dark/Point_ParentVoxel.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 2,
+          "role": "detail",
+          "width": 0.5
+        },
+        {
+          "index": 3,
+          "role": "emphasis",
+          "width": 1
+        },
+        {
+          "index": 5,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Gh2VolumeToMesh",
+      "name": "To Dendro Volume",
+      "artwork": "NucleiToDendroVolume",
+      "section": "Voxels",
+      "components": [
+        "Gh2VolumeToMesh"
+      ],
+      "source": "design/nuclei-icons/sources/NucleiToDendroVolume.svg",
+      "sourceSha256": "A3FAD2770C899E79D1877310B65C5BFC63BFD77B0213E57C702F352CBAAEB3FE",
+      "nativeSha256": "5765D18D105DBA7EC00E9FD866142D25E5F76865B334E9CE04F6463789F57B01",
+      "previews": {
+        "light": "design/nuclei-icons/reference/light/NucleiToDendroVolume.svg",
+        "dark": "design/nuclei-icons/reference/dark/NucleiToDendroVolume.svg"
+      },
+      "approved": true,
+      "legacyFillPaints": [],
+      "strokeRoles": [
+        {
+          "index": 0,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 1,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 2,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 3,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 4,
+          "role": "outline",
+          "width": 0.75
+        },
+        {
+          "index": 7,
+          "role": "detail",
+          "width": 0.5
+        }
+      ]
+    }
+  ],
+  "frozenInputs": [
+    {
+      "path": "design/nuclei-icons/tokens.json",
+      "sha256": "C1739F866ACF6376EE33BD62C848FA564D0F6B9450D0D75D2E0915A05458E6CF"
+    },
+    {
+      "path": "design/nuclei-icons/font-glyphs.json",
+      "sha256": "1305581C8166FBEF1FF9730AC3A86036A57758507D4A8F4076AAEE3957D0B67D"
+    },
+    {
+      "path": "design/nuclei-icons/primitives/parts.json",
+      "sha256": "E59FF23D3B0EEE8F312FFFC6526901E03D8C446288D1864C940868373963E75D"
+    },
+    {
+      "path": "design/nuclei-icons/primitives/rounded-x.cjs",
+      "sha256": "88F578218B09CB091CD5BB9828AF91DEC305E055648952EE987319D850FDE2C2"
+    }
+  ]
+}

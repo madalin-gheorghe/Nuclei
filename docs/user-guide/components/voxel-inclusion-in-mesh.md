@@ -4,7 +4,7 @@ Select voxels inside meshes.
 
 **Location:** Nuclei4 → Environment
 
-![Voxel Inclusion in Mesh with its connected controls and wires.](../.gitbook/assets/voxel-inclusion-in-mesh-wired.png)
+![Voxel Inclusion in Mesh with its connected controls and wires.](../assets/components/voxel-inclusion-in-mesh-wired.png)
 
 ## Use it
 

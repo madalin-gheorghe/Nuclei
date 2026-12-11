@@ -14,7 +14,7 @@ These files contain baseline measurements of the existing Nuclei D3D11 backend, 
 | Power plan | Balanced |
 | Execution | Hardware D3D11, WARP rejected; Rhino not running |
 | Backend SHA-256 | 1AFE1EA96D2BA699DB3AFA79137ED8E52DC15DA1E2A755765A4848968A6A0D8F |
-| Backend path | C:/Nuclei/Nuclei-v4/Nuclei4/bin/Release/net7.0-windows/Nuclei4.Gpu.D3D11.dll |
+| Backend path | C:/Nuclei/src/v4/Nuclei4/bin/Release/net7.0-windows/Nuclei4.Gpu.D3D11.dll |
 | Installed comparison | Same hash at C:/Users/madal/AppData/Roaming/Grasshopper/Libraries/Nuclei4/Nuclei4.Gpu.D3D11.dll |
 | Local Git HEAD | 2c752c593259981001f4d7913e218aeb3c5bbd13, with substantial pre-existing uncommitted changes |
 
@@ -84,4 +84,14 @@ Recompute aggregate means, stage shares and residuals with Python:
 python docs/research/gpu-performance/summarize.py
 ```
 
-The production backend writes diagnostic preview logs under `C:/Nuclei/Nuclei-v4/BenchmarkSuite1` during publication. Its synchronous log writes were left enabled and may contribute to CPU submission cost. They are part of the measured current behaviour, not instrumentation added to a production shader for these experiments.
+The production backend writes diagnostic preview logs under `C:/Nuclei/src/v4/BenchmarkSuite1` during publication. Its synchronous log writes were left enabled and may contribute to CPU submission cost. They are part of the measured current behaviour, not instrumentation added to a production shader for these experiments.
+
+
+## Volume preview follow-up — 10 December 2026
+
+[Ant pheromone/slime display comparisons, shared-map cache timings and scalar-map functional checks](2026-12-10-volume-preview/README.md) are retained separately with their viewport-specific units and methods.
+
+
+## Solver-free volume repair — 10 December 2026
+
+[Directly assigned voxel maps now use shared volume textures without a solver](2026-12-10-standalone-volume/README.md). Includes eight-map functional checks; no new performance measurements.

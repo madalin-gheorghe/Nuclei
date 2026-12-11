@@ -6,8 +6,8 @@ param(
     [ValidatePattern('^[0-9A-Fa-f]{64}$')]
     [string]$ExpectedV4Sha256,
     [string]$Map,
-    [string]$RhinoExe = 'C:\Program Files\Rhino 9 WIP\System\Rhino.exe',
-    [string]$GrasshopperDll = 'C:\Program Files\Rhino 9 WIP\Plug-ins\Grasshopper\Grasshopper.dll',
+    [string]$RhinoExe,
+    [string]$GrasshopperDll,
     [switch]$UseNormalGrasshopperProfile,
     [switch]$AutoloadIsolatedProfile,
     [string]$OnlyFile,
@@ -21,7 +21,7 @@ Set-StrictMode -Version Latest
 
 $repositoryRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if ([string]::IsNullOrWhiteSpace($Definitions)) {
-    $Definitions = Join-Path $repositoryRoot 'Nuclei Definitions\v4_updated'
+    $Definitions = Join-Path $repositoryRoot 'examples\v4_updated'
 }
 if ([string]::IsNullOrWhiteSpace($Map)) {
     $Map = Join-Path $repositoryRoot 'tools\Nuclei.DefinitionConverter\v3.3-to-v4.json'
@@ -30,8 +30,10 @@ if ([string]::IsNullOrWhiteSpace($Map)) {
 $Definitions = [IO.Path]::GetFullPath($Definitions)
 $V4Gha = [IO.Path]::GetFullPath($V4Gha)
 $Map = [IO.Path]::GetFullPath($Map)
-$RhinoExe = [IO.Path]::GetFullPath($RhinoExe)
-$GrasshopperDll = [IO.Path]::GetFullPath($GrasshopperDll)
+. (Join-Path $PSScriptRoot '../Resolve-RhinoRoot.ps1')
+$hostPaths = Resolve-RhinoValidationPaths -RhinoExe $RhinoExe -GrasshopperDll $GrasshopperDll
+$RhinoExe = $hostPaths.RhinoExe
+$GrasshopperDll = $hostPaths.GrasshopperDll
 $validator = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'ValidateInRhino.py'))
 $manifestPath = Join-Path $Definitions '_conversion_manifest.json'
 $reportPath = Join-Path $Definitions '_rhino9_validation.json'

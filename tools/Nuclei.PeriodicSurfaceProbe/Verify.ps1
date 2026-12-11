@@ -1,7 +1,9 @@
 $ErrorActionPreference = 'Stop'
-$bin = Join-Path $PSScriptRoot '../../Nuclei-v4/Nuclei4/bin/Release/net7.0-windows'
-[Reflection.Assembly]::LoadFrom('C:\Program Files\Rhino 8\Plug-ins\Grasshopper\Grasshopper.dll') | Out-Null
-[Reflection.Assembly]::LoadFrom('C:\Program Files\Rhino 8\System\RhinoCommon.dll') | Out-Null
+$bin = Join-Path $PSScriptRoot '../../src/v4/Nuclei4/bin/Release/net7.0-windows'
+. (Join-Path $PSScriptRoot '../Resolve-RhinoRoot.ps1')
+$rhino8Root = Resolve-RhinoRoot -Major 8
+[Reflection.Assembly]::LoadFrom((Join-Path $rhino8Root 'Plug-ins/Grasshopper/Grasshopper.dll')) | Out-Null
+[Reflection.Assembly]::LoadFrom((Join-Path $rhino8Root 'System/RhinoCommon.dll')) | Out-Null
 Get-ChildItem $bin -Filter '*.dll' | ForEach-Object { try { [Reflection.Assembly]::LoadFrom($_.FullName) | Out-Null } catch {} }
 $a = [Reflection.Assembly]::LoadFrom((Join-Path $bin 'Nuclei4.gha'))
 $grid = $a.GetType('Nuclei4.VoxelGridData')

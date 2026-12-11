@@ -4,7 +4,7 @@ Smooth directions across nearby voxels.
 
 **Location:** Nuclei4 → Environment
 
-![Voxel Vectors Blend with its connected controls and wires.](../.gitbook/assets/voxel-vectors-blend-wired.png)
+![Voxel Vectors Blend with its connected controls and wires.](../assets/components/voxel-vectors-blend-wired.png)
 
 ## Use it
 

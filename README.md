@@ -4,9 +4,9 @@ Nuclei is a generative-design plugin for Grasshopper that combines behavior-base
 
 **Development:** Madalin Gheorghe · [LinkedIn](https://www.linkedin.com/in/madalin-gheorghe-5026884a/) · [Instagram](https://www.instagram.com/madalin_gheorghe/)
 
-**Recommended Install:** Rhino Package Manager
+Install Nuclei through Rhino’s Package Manager. See [installation and compatibility](docs/user-guide/installation.md) for the exact package names and the Food4Rhino listing.
 
-**Download Link:** [Food4Rhino](https://www.food4rhino.com/en/app/nuclei) 
+For Rhino 9 on Windows in modern .NET mode, install **Nuclei4 4.2.2** for Grasshopper 1 and **Nuclei4-GH2 4.2.2** for Grasshopper 2. Update GH1 first and restart Rhino before opening both editors.
 
 **Tutorial:** [Biomorphic Networks V3.0](https://www.youtube.com/watch?v=Hl2Dd9yihHw\&t=7424s) — an older version, but the same principles apply.
 
@@ -15,27 +15,23 @@ Nuclei is a generative-design plugin for Grasshopper that combines behavior-base
 
 The [Nuclei V4 GitBook Guide](https://nuclei.gitbook.io/docs/) includes installation instructions, reviewed slime and ant walkthroughs, core concepts, a 40-component reference, and a visual gallery of 18 downloadable examples. Component pages document inputs, outputs, Value List choices, and troubleshooting, with a collapsed machine-readable JSON reference. Optimized screenshots show connected wires and aligned controls; full definition diagrams preserve the original Grasshopper layouts.
 
-The [V3](https://github.com/madalin-gheorghe/Nuclei/tree/main/Nuclei%20Definitions/v3) and [V4](https://github.com/madalin-gheorghe/Nuclei/tree/main/Nuclei%20Definitions/v4) example folders follow the revised example order and include refreshed definitions and result images. Every V4 example also provides its saved components, controls, and connections as downloadable JSON, with shared JSON Schemas and a reading guide.
+The [V3](examples/v3) and [V4](examples/v4) example folders follow the revised example order and include refreshed definitions and result images. Every V4 example also provides its saved components, controls, and connections as downloadable JSON, with shared JSON Schemas and a reading guide.
 
 
 ## Versions
 
 | Version         | Compatibility      | Description                                                                                                                       | Examples                                                                                    |
 | --------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| **V2 — Legacy** | Rhino 6–9, Windows | Original slime-mold simulation tool. Displays an “old v2” banner in Rhino 8/9.                                                    | [V2 examples](https://github.com/madalin-gheorghe/Nuclei/tree/main/Nuclei%20Definitions/v2) |
-| **V3.4 — CPU**  | Rhino 8/9          | Major CPU-speed milestone with SIMD field updates, refined ant behavior, voxel controls, trails, and Dendro integration. Displays an “old v3” banner in Rhino 9. | [V3 examples](https://github.com/madalin-gheorghe/Nuclei/tree/main/Nuclei%20Definitions/v3) |
-| **V4.2 — GPU**  | Rhino 9, Windows   | Major GPU-speed and feature milestone with scalable previews, image mapping, periodic surfaces, expanded voxel tools, and volume-to-mesh conversion. | [V4 examples](https://github.com/madalin-gheorghe/Nuclei/tree/main/Nuclei%20Definitions/v4) |
-
-V2 and V3 are available separately in Rhino's Package Manager as **Nuclei2** and **Nuclei3**. 
-
-
+| **V2 — Legacy** | Rhino 6–9, Windows | Original slime-mold simulation tool. Displays an “old v2” banner in Rhino 8/9.                                                    | [V2 examples](examples/v2) |
+| **V3.4 — CPU**  | Rhino 8/9          | Major CPU-speed milestone with SIMD field updates, refined ant behavior, voxel controls, trails, and Dendro integration. Displays an “old v3” banner in Rhino 9. | [V3 examples](examples/v3) |
+| **V4.2 — GPU**  | Rhino 9, Windows   | Major GPU-speed and feature milestone with scalable previews, image mapping, periodic surfaces, expanded voxel tools, and volume-to-mesh conversion. | [V4 examples](examples/v4) |
 
 ## Source Layout
 
-- `Nuclei-v2-old` — V2 release files; now maintained as the legacy version.
-- `Nuclei-v3` — further development of V2 \~2x speed improvements. Introduced Ant Simulations
-- `Nuclei-v4` — GPU implementation. Improved functionality and speed
-- `Nuclei Definitions` — examples organized by version.
+- `src/v2-legacy` — archived V2 compatibility source, plugin binary, and icon.
+- `src/v3` — archived V3 source, Visual Studio project, and assets.
+- `src/v4` — GPU implementation. Improved functionality and speed
+- `examples` — examples organized by version.
 - `docs` and `tools` — technical documentation, build tools, and verification utilities.
 
 
@@ -70,6 +66,7 @@ See the [Performance Summary](https://github.com/madalin-gheorghe/Nuclei/blob/ma
 - **V4.0** — introduction of GPU simulation and previews.
 - **V4.1** — GPU performance improvements and expanded functionality.
 - **V4.2** — faster GPU simulation and previews, image mapping, periodic surfaces, expanded voxel tools, and a new volume renderer.
+- **V4.2.2 · December 2026** — Aligned the Grasshopper 1 and Grasshopper 2 releases for Rhino 9 on Windows. The repository now includes paired GH1 and GH2 example definitions and a reusable workflow for converting and reviewing new or updated GH1 examples.
 
 After V3.0, ChatGPT/Codex assisted with testing, optimization, and GPU development.
 

@@ -4,7 +4,7 @@ Find the voxel containing each supplied point.
 
 **Location:** Nuclei4 → Utility
 
-![Extract Parent Voxel with its connected controls and wires.](../.gitbook/assets/extract-parent-voxel-wired.png)
+![Extract Parent Voxel with its connected controls and wires.](../assets/components/extract-parent-voxel-wired.png)
 
 ## Use it
 

@@ -14,9 +14,20 @@ body:
     attributes:
       label: Nuclei version
       options:
+        - V2
         - V3
         - V4
         - Other / development build
+    validations:
+      required: true
+
+  - type: dropdown
+    id: grasshopper-generation
+    attributes:
+      label: Grasshopper generation
+      options:
+        - Grasshopper 1 (GH1)
+        - Grasshopper 2 (GH2)
     validations:
       required: true
 

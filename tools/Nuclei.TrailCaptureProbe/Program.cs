@@ -26,8 +26,10 @@ internal static class Program
         try
         {
             string assembly = Path.GetFullPath(Option(args, "--renderer",
-                "Nuclei-v4/Nuclei4.Display.D3D11/bin/Release/net7.0-windows/Nuclei4.Display.D3D11.dll"));
-            string system = @"C:\Program Files\Rhino 9 WIP\System";
+                "src/v4/Nuclei4.Display.D3D11/bin/Release/net7.0-windows/Nuclei4.Display.D3D11.dll"));
+            string defaultSystem = Directory.Exists(@"C:\Program Files\Rhino 9\System\netcore")
+                ? @"C:\Program Files\Rhino 9\System" : @"C:\Program Files\Rhino 9 WIP\System";
+            string system = Path.GetFullPath(Option(args, "--rhino-system", defaultSystem));
             string[] roots = { Path.Combine(system, "netcore"), Path.GetDirectoryName(assembly), system };
             SetDllDirectory(system);
             Environment.SetEnvironmentVariable("PATH", string.Join(Path.PathSeparator, roots)

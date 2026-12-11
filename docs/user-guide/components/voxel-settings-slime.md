@@ -4,7 +4,7 @@ Control how the slime signal spreads and fades.
 
 **Location:** Nuclei4 → Environment
 
-![Voxel Settings Slime with its connected controls and wires.](../.gitbook/assets/voxel-settings-slime-wired.png)
+![Voxel Settings Slime with its connected controls and wires.](../assets/components/voxel-settings-slime-wired.png)
 
 ## Use it
 

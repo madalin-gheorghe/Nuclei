@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Compact</title><desc>Smaller skull and crossbones, centred with extra breathing room.</desc>
+<path d="M 5.16 5.16 L 18.84 18.84" fill="none" stroke="gh:AnalysisDark" stroke-width="2"/>
+<path d="M 5.16 5.16 L 18.84 18.84" fill="none" stroke="gh:AnalysisLight" stroke-width="1"/>
+<path d="M 5.16 18.84 L 18.84 5.16" fill="none" stroke="gh:AnalysisDark" stroke-width="2"/>
+<path d="M 5.16 18.84 L 18.84 5.16" fill="none" stroke="gh:AnalysisLight" stroke-width="1"/>
+<circle cx="4.704" cy="5.616" r="0.722" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<circle cx="5.616" cy="4.704" r="0.722" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<circle cx="18.384" cy="19.296" r="0.722" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<circle cx="19.296" cy="18.384" r="0.722" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<circle cx="4.704" cy="18.384" r="0.722" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<circle cx="5.616" cy="19.296" r="0.722" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<circle cx="18.384" cy="4.704" r="0.722" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<circle cx="19.296" cy="5.616" r="0.722" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<path d="M 8.276 5.312 C 10.252 3.716 13.748 3.716 15.724 5.312 C 17.776 6.908 18.232 9.416 17.32 11.696 C 17.016 12.532 16.104 13.064 15.572 13.672 L 15.572 17.396 C 15.572 18.764 14.356 19.296 12 19.296 C 9.644 19.296 8.428 18.764 8.428 17.396 L 8.428 13.672 C 7.896 13.064 6.984 12.532 6.68 11.696 C 5.768 9.416 6.224 6.908 8.276 5.312 Z" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 8.2 7.668 C 9.416 5.692 12.684 5.16 14.356 6.3 C 11.316 5.768 9.644 6.832 9.188 8.2 C 8.732 8.428 7.82 8.656 8.2 7.668 Z" fill="gh:Shine"/>
+<circle cx="9.492" cy="10.1" r="1.558" fill="gh:AnalysisDark"/>
+<circle cx="14.508" cy="10.1" r="1.558" fill="gh:AnalysisDark"/>
+<path d="M 12 12.152 L 12.836 13.672 C 12.38 14.128 11.62 14.128 11.164 13.672 Z" fill="gh:AnalysisDark"/>
+<path d="M 9.492 15.876 L 14.508 15.876 M 10.48 15.724 L 10.48 17.852 M 12 15.724 L 12 18.08 M 13.52 15.724 L 13.52 17.852" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+</svg>

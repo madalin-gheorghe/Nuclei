@@ -36,7 +36,7 @@ namespace Nuclei.DefinitionValidationHost.NetFx
                 string suppliedGhaDirectory = string.IsNullOrWhiteSpace(suppliedGha)
                     ? Path.Combine(
                         FindRepositoryRoot(),
-                        "Nuclei-v4",
+                        "src/v4",
                         "Nuclei4",
                         "bin",
                         "Release",
@@ -121,7 +121,7 @@ namespace Nuclei.DefinitionValidationHost.NetFx
                         "tools",
                         "Nuclei.DefinitionValidationHost",
                         "Nuclei.DefinitionValidationHost.NetFx.csproj");
-                    if (File.Exists(project) && Directory.Exists(Path.Combine(directory.FullName, "Nuclei-v4")))
+                    if (File.Exists(project) && Directory.Exists(Path.Combine(directory.FullName, "src/v4")))
                         return directory.FullName;
 
                     directory = directory.Parent;

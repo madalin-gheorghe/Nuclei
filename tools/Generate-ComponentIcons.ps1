@@ -182,7 +182,7 @@ public static class NucleiComponentIcons
 
     public static void Generate(string workspace, string preview)
     {
-        string originalFolder = Path.Combine(workspace, "Nuclei-v4", "Nuclei4", "Resources");
+        string originalFolder = Path.Combine(workspace, "src/v4", "Nuclei4", "Resources");
         using (var trail = TrailPreview(originalFolder))
         using (var count = NeighborCount(originalFolder))
         using (var volume = DendroVolume(originalFolder))

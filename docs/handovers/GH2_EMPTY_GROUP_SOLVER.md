@@ -1,0 +1,37 @@
+# GH2 Empty-Group Solver Parity Handover
+
+Updated 2026-11-29 16:57 Europe/Bucharest
+
+- Task ID: GH2-34; status: hostless runtime verified; Rhino comparison remains open.
+- Objective: preserve current V4 Solver GPU behavior when a voxel field is connected with zero Particle Groups; port source-supported behavior to GH2.
+- Authorization: full local V4 to GH2 port. No Rhino UI/computer control, GitHub operation, commit, install, or publication.
+- Contracts: root and `src/v4/AGENTS.md`, `docs/V4_ARCHITECTURE.md`, `docs/V4_PRESERVATION_CONTRACT.md`; compare current `src/v4/Nuclei4/Solver_GPU.cs`, `SolverGpuBuffers.cs`, `Nuclei4.Gpu.D3D11/GpuFullSlimeSolverEngine.cs`.
+- Ownership: candidate edit is one condition in `src/v4/Nuclei4.GH2/SlimeWorkflowComponents.cs`; do not edit until GH2-33 port-label work has finished because it currently owns edits in the same file. Coordinator owns `docs/ACTIVE_WORK.md` and integrated build.
+- Evidence: GH1 `Solver_GPU.SolveInstance` initializes `inputParticleGroups` to an empty `List<ParticleGroup>`, calls `DA.GetDataList`, and only treats `particles == null` as a reset condition (lines 59-65, 109-115). `SolverGpuInputSnapshot.CaptureParticles` creates a `ParticleList` and iterates groups only when present, so an empty list yields a valid empty aggregate (lines 415-426). GH2 normalizes a missing group twig to `Array.Empty<ParticleGroup>()`, but only enters reset when `particles.Length > 0` and disposes its session when the length is 0 (in `SlimeWorkflowComponents.cs`, around the solver `Process` reset branch). This prevents voxel-only solver updates from running.
+- Candidate fix: once the label edit has completed, remove `particles.Length > 0` from GH2's reset guard and remove the `particles.Length == 0` dispose condition; keep `voxels == null` as the missing-input disposal gate. Confirm engine and sink support zero groups with a minimal data/constructor probe before claiming compile-level support; GH1 source supports the empty-list snapshot path.
+- Acceptance: source assertions show empty group arrays reach ResetSession and do not immediately dispose; GH2 Release adapter/package build succeeds; existing Slime Intro 10-wire roundtrip remains unaffected. Rhino simulation behavior remains a runtime gate.
+- Other audited open areas (not assigned here): GH2-29 Update=false volume export expiration semantics require host evidence; GH2-31 full GH1 archive wire reconstruction requires DocumentIO/host behavior; custom GH1 Particle/ParticleGroup parameter GUID migration remains unsupported. No safe distinct source-only fix was established in this inventory pass.
+- Immediate next action: use a matched Rhino 9 session for GH1/GH2 zero-group frame/value comparison if that exact parity gate is required. Do not act on a mismatched desktop capture.
+
+## Expected V4 output/state for zero groups
+
+- `Solver_GPU.SolveInstance` begins with a non-null empty `List<ParticleGroup>` and accepts the case so long as the voxel input is valid (`Solver_GPU.cs`, lines 59-66 and 109-115).
+- `ResetState` captures that list, replaces the prior solver state, assigns `snapshot.Particles` to the output state, sets `particleCount` and `particleGroupCount` from the snapshot, and constructs the GPU engine when device status and voxel dimensions are valid (`Solver_GPU.cs`, lines 376-432). Thus expected GH1 output is an empty non-null ParticleList with zero ordered groups plus a reset-state voxel field; the solver session remains alive.
+- The engine sets `particleCapacity = max(snapshot.ParticleCount, requestedCapacity)` and `groupCount = max(0, snapshot.GroupCount)` (`GpuFullSlimeSolverEngine.cs`, around lines 404-409). Its dispatch paths guard particle-only buffers by `particleCapacity <= 0`, while voxel channels remain allocated from voxel count. The existing step path still increments GH1 `iteration` after a successful step (`Solver_GPU.cs`, line 227); when the solver settings enable voxel density processing, zero-group sessions can still process voxel fields.
+- Do not hardcode a claim that every voxel channel changes: with no slime/ant groups, species-gated deposits/diffusion may be inactive. Compare exact settings and input field behavior when runtime GPU evidence becomes available.
+
+The candidate is narrowed to allowing the valid zero-group state to be created and retained; this does not establish the resulting D3D11 engine constructor/runtime on a zero-particle machine. Compile and hostless source checks can establish adapter routing only; Rhino 9 remains needed for simulation confirmation.
+
+## Combined implementation checkpoint (2026-11-26 19:10 Europe/Bucharest)
+
+- After the GH2-33 label owner reported its solver label edits complete, changed only the GH2 solver reset/dispose guards at `SlimeWorkflowComponents.cs:173` and `:183`: a non-null voxel input now reaches reset even when the particle group array is empty, and an empty group array no longer immediately disposes the session.
+- Focused source assertions passed: `RESET_EMPTY_GROUP_ALLOWED=True`, `ONLY_NULL_VOXEL_DISPOSES=True`.
+- Integrated adapter Release build passed with 0 warnings and 0 errors using the offline-assets workaround: `dotnet build src/v4/Nuclei4.GH2/Nuclei4.GH2.csproj -c Release -m:1 --no-restore -p:ProjectAssetsFile=<.codex-temp-gh2-reference/obj/project.assets.json> -p:BuildProjectReferences=false -p:BuildYakPackage=false`. Log: `.codex-temp-gh2-reference/gh2-empty-group-build.log`. Built RHP SHA-256: `CD0CAD0DCCC1E081470E81A3A7D9DB298C7EF432848EC9EE71590BF68C77F58E`.
+- No GH2 runtime, engine-constructor, zero-particle D3D11 execution, archive roundtrip, or Rhino check was performed. The compile verifies adapter integration only. Existing GH1 source and snapshot code support the expected empty non-null `ParticleList`, zero ordered groups and retained session state; actual GPU behavior remains open.
+- GH2-33 agent was notified the serial build completed and may now run the final combined reflection snapshot. Do not edit `SlimeWorkflowComponents.cs` until that audit completes.
+
+## Runtime verification checkpoint (2026-11-29 16:57 Europe/Bucharest)
+
+- GH2 now accepts a truly missing Particle Groups tree with a valid voxel field, constructs and retains the D3D11 solver engine, completes one step at max iteration 1, and outputs a non-null CPU particle aggregate with `Count=0`, zero captured particle groups, and zero `OrderedParticleGroups`. This is a live installed-GH2 headless solution, not only a source assertion. Harness `.codex-temp-gh2-reference/test_gh2_empty_group_gpu_solver.ps1`; log `.codex-temp-gh2-reference/gh2-empty-group-runtime-current.log` ends `EMPTY_GROUP_GPU_SOLVER=PASS`.
+- Follow-up verification after rebuilding: `dotnet build ... -c Release ... -p:BuildYakPackage=true` succeeds with 6 existing dependency-compatibility warnings and 0 errors (`gh2-empty-group-release-yak-build.log`); all 41 exported component constructors pass (`gh2-empty-group-constructors.log`); the 24-entry Yak package has no host assemblies and embeds exact fresh GH1/RHP hashes (`gh2-empty-group-yak-integrity.log`); existing Slime Intro loads with its expected 10 GH2 components/10 wires/Count=1000 through the Reset parity fixture (`gh2-empty-group-slime-archive-smoke.log`).
+- GH2-34 hostless acceptance is closed. Rhino 9 comparison against an equivalent GH1 empty-group step, voxel-density values, and viewport state remains open. The earlier 2026-11-26 checkpoint above predates this runtime verification.

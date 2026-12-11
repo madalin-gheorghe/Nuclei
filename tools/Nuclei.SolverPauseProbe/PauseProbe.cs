@@ -192,7 +192,7 @@ internal static class PauseProbe
     static string FindRepository()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        while (directory != null && !Directory.Exists(Path.Combine(directory.FullName, "Nuclei-v4")))
+        while (directory != null && !Directory.Exists(Path.Combine(directory.FullName, "src/v4")))
             directory = directory.Parent;
         return directory?.FullName ?? throw new DirectoryNotFoundException("Cannot locate the Nuclei repository.");
     }

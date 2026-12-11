@@ -4,7 +4,7 @@ Create the voxel field that defines the simulation's size and resolution.
 
 **Location:** Nuclei4 → Environment
 
-![Construct Voxels with dimension controls, an incoming size input, and a voxel-field output wire.](../.gitbook/assets/construct-voxels-wired.png)
+![Construct Voxels with dimension controls, an incoming size input, and a voxel-field output wire.](../assets/components/construct-voxels-wired.png)
 
 ## Use it
 

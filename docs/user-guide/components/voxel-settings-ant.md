@@ -4,7 +4,7 @@ Control the spread and decay of ant food and home pheromones.
 
 **Location:** Nuclei4 → Environment
 
-![Voxel Settings Ant with its connected controls and wires.](../.gitbook/assets/voxel-settings-ant-wired.png)
+![Voxel Settings Ant with its connected controls and wires.](../assets/components/voxel-settings-ant-wired.png)
 
 ## Use it
 

@@ -4,7 +4,7 @@ Extract each particle’s current direction.
 
 **Location:** Nuclei4 → Particles
 
-![Extract Particle Vectors with its connected controls and wires.](../.gitbook/assets/extract-particle-vectors-wired.png)
+![Extract Particle Vectors with its connected controls and wires.](../assets/components/extract-particle-vectors-wired.png)
 
 ## Use it
 

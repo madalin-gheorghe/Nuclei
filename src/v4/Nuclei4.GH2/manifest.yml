@@ -1,0 +1,52 @@
+---
+name: Nuclei4.GH2
+version: 4.2.2.0
+authors:
+- Nuclei
+description: Nuclei V4 Grasshopper 2 adapter for Rhino 9 on Windows
+url: <url>
+keywords:
+- guid:3657fd46-76a2-4bc3-80c1-21049a8e41ba
+- ioid:82ed55bc-4631-483b-a60d-e6286f3c0873
+- ioid:fcd9841f-29d5-4ad6-a761-e4ba23cbd358
+- ioid:6635fd68-8228-4c3d-9a23-55c33a79a02b
+- ioid:117cfcd7-ca25-4b01-8d76-688e2661ebb6
+- ioid:f11f6319-1d69-4c97-8734-17c3f6a13b4a
+- ioid:59e6dba6-2cec-4873-8b54-9f099d3599c2
+- ioid:d077c7a9-1db6-410c-87f9-917a0c3a353d
+- ioid:0a97c625-4da3-4143-89c6-d88249de8741
+- ioid:f4f3534c-1921-448d-b785-dd0854bc8bed
+- ioid:47c50ef6-4d72-4b38-ad43-b961150cca79
+- ioid:b8f690ec-1e23-46c8-8fa4-4d3369cacfdf
+- ioid:7e505abb-dc4f-4226-a922-f92e25ab70da
+- ioid:0224814f-9543-481b-9ec0-5f206c39b408
+- ioid:2cc99696-1f20-4add-82d5-a317c252edb8
+- ioid:a0ac8ea3-c26e-4852-8e48-e507d0cc6132
+- ioid:59741edd-30fb-42a7-93cb-26f7dee3e03b
+- ioid:6bb5c231-45a2-4fd8-8698-93da2b8631aa
+- ioid:deb55383-1cb3-4b17-8d01-cc05d1b9c635
+- ioid:f02270d9-89f0-4465-93ac-750061478aed
+- ioid:0a968da4-646c-41fb-b48c-7e1d6c258d94
+- ioid:99408ead-53f2-4ecb-8d3d-afd2f4dca58c
+- ioid:d33e509c-f8ae-41b3-83e3-40e33685396f
+- ioid:74684ab4-cbf5-4cc1-a75a-4253eb83599b
+- ioid:d49a5341-d18d-4ac8-a890-279fc65f38d0
+- ioid:e1c26fa2-35ea-4c83-8f1b-df7d90280196
+- ioid:0e3c0d1c-1057-4f08-9368-a0078a3d9d35
+- ioid:9fb92daa-e99b-4ac3-985a-b985ad7bcf62
+- ioid:72a80f2e-0bcf-4a87-ac17-c1decb2d20b6
+- ioid:2f58a84b-dcff-4baa-9dd5-9d3e0b68dcec
+- ioid:6a35ef3b-11f7-4d48-8103-683e82b2dd5d
+- ioid:9668d334-4d67-464e-9e19-c581c49c26a7
+- ioid:fd6a6fc7-5500-464d-9c1f-94de266ab994
+- ioid:8f334745-181f-4bf2-a60f-4b11bbdfcc8b
+- ioid:ee2dadbd-e610-457d-8a08-e603062c4a45
+- ioid:c4f37772-d03a-44a5-bd50-755442b1c5f3
+- ioid:c1b9afbb-51b0-4856-8a06-e08f43e2aa11
+- ioid:e0d3ee8d-d46c-4cda-87c3-b6ced5f6ca4a
+- ioid:9f63ca61-2b39-45d0-a00e-70d4dd7f391a
+- ioid:d25a5652-df41-47e4-b330-59c5525376f7
+- ioid:2144bc9a-024c-49d7-a47e-4d1ac6db38ee
+- ioid:4d0e0a86-c904-4736-b303-a008c8e86719
+- guid:a4810f34-10b6-480c-a6d0-607aac4e8d2a
+platform: win

@@ -3,9 +3,9 @@
 Builds a five-component metadata catalog and verifies the original Slime Intro in an isolated Rhino 9 / Grasshopper host. No installed GHA, original definition, or open user document is edited.
 
 ```powershell
-dotnet build Nuclei-v4/Nuclei4/Nuclei4.csproj -c Release -f net7.0-windows --no-restore -m:1 -nr:false -p:SkipGrasshopperInstall=true -p:BuildInParallel=false
+dotnet build src/v4/Nuclei4/Nuclei4.csproj -c Release -f net7.0-windows --no-restore -m:1 -nr:false -p:SkipGrasshopperInstall=true -p:BuildInParallel=false
 dotnet build tools/Nuclei.DocsPilot/Nuclei.DocsPilot.csproj -c Release -m:1 -nr:false
-dotnet tools/Nuclei.DocsPilot/bin/Release/net8.0-windows/Nuclei.DocsPilot.dll Nuclei-v4/Nuclei4/bin/Release/net7.0-windows/Nuclei4.gha .codex-temp/docs-pilot-original-new --run --original-intro
+dotnet tools/Nuclei.DocsPilot/bin/Release/net8.0-windows/Nuclei.DocsPilot.dll src/v4/Nuclei4/bin/Release/net7.0-windows/Nuclei4.gha .codex-temp/docs-pilot-original-new --run --original-intro
 ```
 
 Wait for each command to complete before running the next. The output directory must be new and below `C:/Nuclei/.codex-temp`. The shared bootstrap uses the repository's existing isolated RhinoCore initialization and 180-second watchdog; its usage text refers to the original renderer probe.

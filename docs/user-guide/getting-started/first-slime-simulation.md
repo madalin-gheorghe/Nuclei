@@ -2,19 +2,19 @@
 
 Explore how slime particles organize into connected paths using **01\_Slime Intro.gh**, the original Nuclei V4 example. This walkthrough follows its saved layout, groups, and slider values.
 
-![Yellow slime trails forming interconnected paths across the square simulation field.](../.gitbook/assets/slime-intro.jpg)
+![Yellow slime trails forming interconnected paths across the square simulation field.](../assets/slime-intro.jpg)
 
 **Before you begin:** use [Nuclei V4 in Rhino 9 on Windows](../installation.md).
 
-[Download the Slime Intro definition](../examples/first-slime-simulation.gh) and open it in Grasshopper. The download is a copy of the original example, not a rebuilt starter.
+[Download the Slime Intro definition](../examples/files/01-slime-intro.gh) and open it in Grasshopper. This is the original example from the V4 gallery.
 
-![The original Slime Intro canvas, with the voxel field feeding particle generation and the solver, two settings components feeding the solver, and its particle output feeding Trail Preview.](../.gitbook/assets/01-slime-intro-original-definition-clean.png)
+![The original Slime Intro canvas, with the voxel field feeding particle generation and the solver, two settings components feeding the solver, and its particle output feeding Trail Preview.](../assets/01-slime-intro-original-definition-clean.png)
 
 ## 1. Define the design space
 
 The purple **Define Design Space** group contains **Construct Voxels** and the sliders that set the field dimensions. A voxel is one cell of the simulation environment.
 
-![Construct Voxels with one slider set to 1000 feeding both X and Y, Z set to 1, and connected voxel output wires continuing beyond the crop.](../.gitbook/assets/construct-voxels-clean.png)
+![Construct Voxels with one slider set to 1000 feeding both X and Y, Z set to 1, and connected voxel output wires continuing beyond the crop.](../assets/construct-voxels-clean.png)
 
 | Input      | Example setting                    | Meaning                                                 |
 | ---------- | ---------------------------------- | ------------------------------------------------------- |
@@ -29,7 +29,7 @@ The field contains **1,000,000 voxels**. Its output feeds both the particle cons
 
 The large yellow-green group contains **Construct Slime Particles** and its behavior sliders.
 
-![Construct Slime Particles with Particle Count 50000, its saved behavior controls, and the particles output wire continuing toward the solver beyond the crop.](../.gitbook/assets/construct-slime-clean.png)
+![Construct Slime Particles with Particle Count 50000, its saved behavior controls, and the particles output wire continuing toward the solver beyond the crop.](../assets/construct-slime-clean.png)
 
 | Slider          | Saved value | What it controls                                    |
 | --------------- | ----------- | --------------------------------------------------- |
@@ -51,7 +51,7 @@ Leave the values as saved for your first run. Each particle senses nearby signal
 
 The smaller yellow-green group contains **Particle Trail Settings**.
 
-![Particle Trail Settings with Trail Size 10 connected to the solver settings.](../.gitbook/assets/particle-trail-settings-clean.png)
+![Particle Trail Settings with Trail Size 10 connected to the solver settings.](../assets/particle-trail-settings-clean.png)
 
 **Trail Size = 10** controls the recent particle history retained for trail display. Its **trailSettings** output is connected to the solver's **settings** input.
 
@@ -61,7 +61,7 @@ The visible particle trail and the deposited slime signal are different: this gr
 
 The lower purple group contains **Voxel Settings Slime**.
 
-![Voxel Settings Slime with Diffuse Rate 0.15, Decay Rate 0.03, Falloff 0, and Diffuse Range 5.](../.gitbook/assets/voxel-settings-slime-clean.png)
+![Voxel Settings Slime with Diffuse Rate 0.15, Decay Rate 0.03, Falloff 0, and Diffuse Range 5.](../assets/voxel-settings-slime-clean.png)
 
 | Slider        | Saved value | What it controls                           |
 | ------------- | ----------- | ------------------------------------------ |
@@ -78,7 +78,7 @@ Busy routes receive repeated deposits. Diffusion spreads those deposits to nearb
 
 The Boolean Toggle connects to **reset** on the solver to initialize the simulation. The Trigger requests repeated simulation steps, and **Particle Trail Preview** displays the trails.
 
-![Reset toggle, the solver and its 10 ms Trigger, and Particle Trail Preview receiving the solver particles.](../.gitbook/assets/solver-preview-clean.png)
+![Reset toggle, the solver and its 10 ms Trigger, and Particle Trail Preview receiving the solver particles.](../assets/solver-preview-clean.png)
 
 1. Keep the Trigger paused while checking the definition.
 2. Set **reset** to **True** to initialize the simulation.
@@ -103,7 +103,7 @@ The solver's **particles** output feeds **Particle Trail Preview**. The **voxels
 
 Initially, particles are scattered and have little movement history. As they move, look for local alignments and paths. Trail preview makes their recent movement visible.
 
-![Yellow slime trails forming interconnected paths across the square simulation field.](../.gitbook/assets/slime-intro.jpg)
+![Yellow slime trails forming interconnected paths across the square simulation field.](../assets/slime-intro.jpg)
 
 ## 7. Explore one change at a time
 
@@ -126,4 +126,4 @@ These are experiments, not guaranteed presets. Return to the saved values whenev
 | Red solver or component          | Read its runtime error message and confirm you have the matching V4 installation.        |
 | Slow updates                     | Pause first. In a working copy, try a smaller field and particle population, then reset. |
 
-For more examples, explore the [V4 example collection](../../../Nuclei%20Definitions/v4/).
+For more examples, explore the [V4 example collection](../../../examples/v4/).

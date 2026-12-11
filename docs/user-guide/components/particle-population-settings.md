@@ -4,13 +4,15 @@ Set population limits and random division or death.
 
 **Location:** Nuclei4 → Particles
 
-![Particle Population Settings with its connected controls and wires.](../.gitbook/assets/particle-population-settings-wired.png)
+![Particle Population Settings with its connected controls and wires.](../assets/components/particle-population-settings-wired.png)
 
 ## Use it
 
 Connect **populationSettings** to the solver’s **settings** input. Minimum and Maximum Population bound population changes. Random Division and Random Death are independent probabilities applied at each population update.
 
 These random changes are separate from the neighborhood rules in Particle Division Settings and Particle Death Settings.
+
+You can change the minimum during a run. You can also change the maximum up to the GPU capacity allocated when the solver started. If the requested maximum exceeds that capacity, the GH1 or GH2 solver pauses without clearing its state and shows both numbers. Set the maximum to the allocated capacity or less to continue from the same iteration, or set **Reset** to True to allocate the higher maximum and start again.
 
 ## Inputs
 

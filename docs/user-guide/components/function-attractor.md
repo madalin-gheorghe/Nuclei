@@ -4,7 +4,7 @@ Select voxels around a mathematical surface.
 
 **Location:** Nuclei4 → Environment
 
-![Function Attractor with its connected controls and wires.](../.gitbook/assets/function-attractor-wired.png)
+![Function Attractor with its connected controls and wires.](../assets/components/function-attractor-wired.png)
 
 ## Use it
 

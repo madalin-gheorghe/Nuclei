@@ -20,9 +20,9 @@ internal static class Program
                 ? FindRepositoryRoot()
                 : null;
             string sourceDirectory = FullPath(sourceOption
-                ?? Path.Combine(repositoryRoot!, "Nuclei Definitions", "v3"));
+                ?? Path.Combine(repositoryRoot!, "examples", "v3"));
             string targetDirectory = FullPath(targetOption
-                ?? Path.Combine(repositoryRoot!, "Nuclei Definitions", "v4_updated"));
+                ?? Path.Combine(repositoryRoot!, "examples", "v4_updated"));
             string mapPath = FullPath(Option(args, "--map") ?? Path.Combine(AppContext.BaseDirectory, "v3.3-to-v4.json"));
             string? targetAssemblyPath = Option(args, "--v4-gha") is string suppliedTargetAssembly
                 ? FullPath(suppliedTargetAssembly)
@@ -1060,7 +1060,7 @@ internal static class Program
                     "tools",
                     "Nuclei.DefinitionConverter",
                     "v3.3-to-v4.json");
-                string definitions = Path.Combine(directory.FullName, "Nuclei Definitions", "v3");
+                string definitions = Path.Combine(directory.FullName, "examples", "v3");
                 if (File.Exists(map) && Directory.Exists(definitions))
                     return directory.FullName;
 

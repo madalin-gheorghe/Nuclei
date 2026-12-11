@@ -4,7 +4,7 @@ Remove one voxel selection from another.
 
 **Location:** Nuclei4 → Environment
 
-![Voxel Selection Difference with its connected controls and wires.](../.gitbook/assets/voxel-selection-difference-wired.png)
+![Voxel Selection Difference with its connected controls and wires.](../assets/components/voxel-selection-difference-wired.png)
 
 ## Use it
 

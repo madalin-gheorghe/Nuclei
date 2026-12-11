@@ -35,7 +35,7 @@ internal static class Program
             string v4 = RepositoryFullPathOption(
                 args,
                 "--v4-gha",
-                "Nuclei-v4",
+                "src/v4",
                 "Nuclei4",
                 "bin",
                 "Release",
@@ -149,7 +149,7 @@ internal static class Program
                     "tools",
                     "Nuclei.DefinitionValidationHost",
                     "Nuclei.DefinitionValidationHost.csproj");
-                if (File.Exists(project) && Directory.Exists(Path.Combine(directory.FullName, "Nuclei-v4")))
+                if (File.Exists(project) && Directory.Exists(Path.Combine(directory.FullName, "src/v4")))
                     return directory.FullName;
 
                 directory = directory.Parent;

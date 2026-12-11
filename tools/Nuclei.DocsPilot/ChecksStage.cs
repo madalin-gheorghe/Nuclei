@@ -103,7 +103,7 @@ internal static partial class ChecksStage
             rhinoVersion = Rhino.RhinoApp.Version.ToString(), components = selected.Select(t => Contract(Create(t))).ToArray()
         });
         MappingChecks();
-        string source = @"C:\Nuclei\Nuclei Definitions\v4\01_Slime Intro.gh";
+        string source = @"C:\Nuclei\examples\v4\01_Slime Intro.gh";
         bool originalIntro = Environment.GetCommandLineArgs().Contains("--original-intro");
         int dimension = originalIntro ? 1000 : 100;
         int requested = originalIntro ? 50000 : 1000;

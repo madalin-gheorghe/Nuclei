@@ -4,7 +4,7 @@ Select voxels around one or more points.
 
 **Location:** Nuclei4 → Environment
 
-![Point Attractor for Voxels with its connected controls and wires.](../.gitbook/assets/point-attractor-for-voxels-wired.png)
+![Point Attractor for Voxels with its connected controls and wires.](../assets/components/point-attractor-for-voxels-wired.png)
 
 ## Use it
 

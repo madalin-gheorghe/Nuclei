@@ -4,7 +4,7 @@ Create ants that search for food and return to their starting colony.
 
 **Location:** Nuclei4 → Particles
 
-![Construct Ant Particles with its connected controls and wires.](../.gitbook/assets/construct-ant-particles-wired.png)
+![Construct Ant Particles with its connected controls and wires.](../assets/components/construct-ant-particles-wired.png)
 
 ## Use it
 

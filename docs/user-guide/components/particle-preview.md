@@ -4,7 +4,7 @@ Display particles as points in the Rhino viewport.
 
 **Location:** Nuclei4 → Preview
 
-![Particle Preview with its connected controls and wires.](../.gitbook/assets/particle-preview-wired.png)
+![Particle Preview with its connected controls and wires.](../assets/components/particle-preview-wired.png)
 
 ## Use it
 

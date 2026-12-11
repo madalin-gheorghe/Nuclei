@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Rhino 9": {
+      "commandName": "Executable",
+      "executablePath": "$(Rhino9Root)\\System\\Rhino.exe",
+      "commandLineArgs": "/netcore /runscript=\"_GH2\"",
+      "environmentVariables": {
+        "RHINO_PACKAGE_DIRS": "$(ProjectDir)$(OutputPath)\\"
+      }
+    }
+  }
+}

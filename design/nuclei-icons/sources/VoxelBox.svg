@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Extract Voxel Bounding Box — refined</title><desc>Heavier geometric point, right-facing magnet and installed GH2 geometry references. Semantic colours.</desc>
+<path d="M 2.4 5.2 L 5 2.6 L 18 2.6 L 18 15.6 L 15.4 18.2 L 2.4 18.2 Z" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 2.4 5.2 L 15.4 5.2 L 18 2.6 M 15.4 5.2 L 15.4 18.2" fill="none" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 5 4.2 L 5 5.8 M 5 7.2 L 5 8.8 M 5 10.2 L 5 11.8 M 5 13.2 L 5 15.6 M 5 15.6 L 7 15.6 M 8.4 15.6 L 10.4 15.6 M 11.8 15.6 L 13.8 15.6 M 15.2 15.6 L 18 15.6 M 5 15.6 L 4.1 16.5 M 3.3 17.3 L 2.4 18.2" fill="none" stroke="gh:AnalysisDark" stroke-width="0.5"/>
+<path d="M 14.6 18.1 C 15.6 19.1 17.1 19.5 18.8 19.5 L 18.8 17.4 C 20.1 17.9 21.8 19.4 23 20.6 C 21.8 21.8 20.1 22.9 18.8 23.2 L 18.8 21.5 C 16.1 21.6 14.2 20.8 12.9 19.8 Z" fill="gh:Analysis" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<path d="M 3.9 5.9 L 12.8 5.9 L 11.6 6.5 L 4.5 6.5 L 4.5 9.4 L 3.9 10.5 Z" fill="gh:Shine"/>
+</svg>

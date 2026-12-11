@@ -309,7 +309,7 @@ internal sealed record HostOptions(
             Path.GetFullPath(Option("--grasshopper", DefaultGrasshopper)),
             Path.GetFullPath(RepositoryOption(
                 "--v4-gha",
-                "Nuclei-v4",
+                "src/v4",
                 "Nuclei4",
                 "bin",
                 "Release",
@@ -322,7 +322,7 @@ internal sealed record HostOptions(
             Path.GetFullPath(Option("--mesh-edit-gha", DefaultMeshEdit)),
             Path.GetFullPath(RepositoryOption(
                 "--definition",
-                "Nuclei Definitions",
+                "examples",
                 "v4_updated",
                 "15_3D Intro_v3.gh")),
             timeout,
@@ -332,7 +332,7 @@ internal sealed record HostOptions(
                 "tools",
                 "Nuclei.DefinitionValidator",
                 "ValidateInRhino.py")),
-            Path.GetFullPath(RepositoryOption("--definitions", "Nuclei Definitions", "v4_updated")),
+            Path.GetFullPath(RepositoryOption("--definitions", "examples", "v4_updated")),
             Path.GetFullPath(RepositoryOption(
                 "--map",
                 "tools",

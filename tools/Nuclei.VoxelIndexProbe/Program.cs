@@ -21,7 +21,7 @@ internal static class Program
         try
         {
             string directory = Path.GetFullPath(Option(args, "--nuclei-output")
-                ?? "Nuclei-v4/Nuclei4/bin/Release/net7.0-windows");
+                ?? "src/v4/Nuclei4/bin/Release/net7.0-windows");
             Load(directory);
             EncodedParents = Assemblies.Any(assembly => assembly.GetType("Nuclei4.GpuVoxelIndexEncoding") != null);
             bool expectFreeze = args.Contains("--expect-freeze");

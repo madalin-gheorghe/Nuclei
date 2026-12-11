@@ -4,17 +4,15 @@ Display a property of the voxel field in the Rhino viewport.
 
 **Location:** Nuclei4 → Preview
 
-![Voxel Preview with its connected controls and wires.](../.gitbook/assets/voxel-preview-wired.png)
+![Voxel Preview with its connected controls and wires.](../assets/components/voxel-preview-wired.png)
 
 ## Use it
 
-Connect a field to **voxels** and select the property with **Type**. For evolving slime or ant signals, use the solver’s **voxels** output. For a static map, use the mapping component’s output.
+Connect a field to **voxels** and select one or more maps with **Type**. The connected value list uses checkboxes, so each map can be shown or hidden independently. For evolving slime or ant signals, use the solver’s **voxels** output. For a static map, use the mapping component’s output.
 
 Minimum and Maximum Value set the displayed value range. For more detailed 3D previews, right-click and enable **High Resolution (3D)**.
 
-Slime Chemoattractants, the ant pheromone views, and Ants and Slime also show blocked voxels (`maxDensity = 0`) in dark purple. This obstacle layer stays visible independently of the displayed signal range.
-
-These views draw food last, above signals and obstacles. Slime food sources and remaining ant food stay visible independently of the signal thresholds; consumed ant food disappears as the simulation advances.
+**Maximum Density** displays its black-to-white scalar map and blocked voxels (`maxDensity = 0`) in dark purple. In 3D, blocked voxels have volume rather than point markers. **Food** displays the shared remaining food quantity. A selected Food layer draws above selected signals and Maximum Density; no map appears unless selected.
 
 ## Inputs
 
@@ -23,7 +21,7 @@ Defaults describe a newly placed component.
 | Input                        | Type / access       | Default             | Meaning                                      |
 | ---------------------------- | ------------------- | ------------------- | -------------------------------------------- |
 | **Voxels** (`voxels`)        | Generic Data / item | Required            | Voxel field or selection to use.             |
-| **Type** (`type`)            | Integer / item      | 0                   | Property to use; see **Type choices** below. |
+| **Type** (`type`)            | Integer / list     | 0                   | Maps to display; see **Type choices** below. |
 | **Minimum Treshold** (`min`) | Number / item       | Optional; 0         | Lower displayed value.                       |
 | **Maximum Treshold** (`max`) | Number / item       | Optional; 1         | Upper displayed value.                       |
 | **Colour** (`colour`)        | Colour / item       | Optional; 0,0,0 (0) | Display color.                               |
@@ -38,13 +36,10 @@ Defaults describe a newly placed component.
 | 3     | Sensor Distance        |
 | 4     | Sensor Angle           |
 | 5     | Rotation Angle         |
-| 6     | Slime Food             |
-| 13    | Ant Food               |
+| 6     | Food                   |
 | 7     | Slime Chemoattractants |
 | 8     | Ant Food Pheromones    |
 | 9     | Ant Base Pheromones    |
-| 10    | Ant Pheromones         |
-| 11    | Ants and Slime         |
 
 ## Output
 
@@ -68,6 +63,8 @@ Displays directly in the Rhino viewport.
 [Download JSON](../reference/components/voxel-preview.json) · [JSON Schema](../reference/component.schema.json) · [How to read this JSON](../reference/reading-json.md)
 
 Component metadata for scripts and AI tools. Indices are zero-based; defaults are display strings. [Full catalog](../reference/component-contracts.json).
+
+The JSON below records the earlier published 4.1.0 component contract. The current GH1/GH2 Type input accepts multiple items, as described above; regenerate the machine-readable contract with the next release.
 
 ```json
 {

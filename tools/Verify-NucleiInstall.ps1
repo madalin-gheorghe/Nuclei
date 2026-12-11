@@ -1,6 +1,6 @@
 param(
     [string]$LibrariesPath = "$env:APPDATA\Grasshopper\Libraries",
-    [string]$IlspyPath = "C:\Nuclei\.diag-work\tools\ilspycmd.exe"
+    [string]$IlspyPath
 )
 
 $ErrorActionPreference = "Stop"
@@ -9,9 +9,14 @@ if (-not (Test-Path -LiteralPath $LibrariesPath)) {
     throw "Grasshopper Libraries folder was not found: $LibrariesPath"
 }
 
-if (-not (Test-Path -LiteralPath $IlspyPath)) {
-    throw "ILSpy command line tool was not found: $IlspyPath"
+if (-not $IlspyPath) {
+    $command = Get-Command ilspycmd -CommandType Application -ErrorAction SilentlyContinue
+    if ($command) { $IlspyPath = $command.Source }
 }
+if (-not $IlspyPath -or -not (Test-Path -LiteralPath $IlspyPath -PathType Leaf)) {
+    throw "ILSpy CLI was not found. Put ilspycmd on PATH or specify -IlspyPath."
+}
+$IlspyPath = (Resolve-Path -LiteralPath $IlspyPath).Path
 
 $expected = @{
     "Nuclei30Legacy.gha" = @{

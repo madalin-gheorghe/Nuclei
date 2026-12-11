@@ -4,7 +4,7 @@ Map the light and dark areas of an image to values in a 2D voxel field.
 
 **Location:** Nuclei4 → Environment
 
-![Image Mapper for Voxels with its connected controls and wires.](../.gitbook/assets/image-mapper-for-voxels-wired.png)
+![Image Mapper for Voxels with its connected controls and wires.](../assets/components/image-mapper-for-voxels-wired.png)
 
 ## Use it
 

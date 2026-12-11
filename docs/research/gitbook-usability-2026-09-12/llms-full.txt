@@ -190,7 +190,7 @@ These are experiments, not guaranteed presets. Return to the saved values whenev
 | Red solver or component          | Read its runtime error message and confirm you have the matching V4 installation.        |
 | Slow updates                     | Pause first. In a working copy, try a smaller field and particle population, then reset. |
 
-For more examples, explore the [V4 example collection](https://github.com/madalin-gheorghe/Nuclei/tree/main/Nuclei%20Definitions/v4/README.md).
+For more examples, explore the [V4 example collection](https://github.com/madalin-gheorghe/Nuclei/tree/main/examples/v4/README.md).
 
 
 # Your first ant simulation

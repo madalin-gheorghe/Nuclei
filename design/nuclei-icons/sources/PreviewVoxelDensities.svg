@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Voxel Preview — normal</title><desc>Approved preview eye with square voxel pupil. Semantic GH2 colours; actual Consolas Bold f where present.</desc>
+<path d="M 1.5 12 C 6 3.5 18 3.5 22.5 12 C 18 20.5 6 20.5 1.5 12 Z" fill="gh:AnalysisLight" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<rect x="8.85" y="8.85" width="6.3" height="6.3" fill="gh:AnalysisShine" stroke="gh:AnalysisDark" stroke-width="0.75"/>
+<rect x="9.97" y="9.97" width="4.06" height="4.06" fill="gh:AnalysisDark"/>
+<path d="M 3.2 11.6 C 6 7.6 8.8 6.4 11.8 6.4 C 7.7 8.1 6.9 9.4 5 10.7 C 4.2 11.4 3.7 11.7 3.2 11.6 Z" fill="gh:AnalysisShine"/>
+</svg>

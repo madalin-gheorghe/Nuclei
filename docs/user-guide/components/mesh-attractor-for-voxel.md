@@ -4,7 +4,7 @@ Select voxels near mesh surfaces.
 
 **Location:** Nuclei4 → Environment
 
-![Mesh Attractor for Voxel with its connected controls and wires.](../.gitbook/assets/mesh-attractor-for-voxel-wired.png)
+![Mesh Attractor for Voxel with its connected controls and wires.](../assets/components/mesh-attractor-for-voxel-wired.png)
 
 ## Use it
 

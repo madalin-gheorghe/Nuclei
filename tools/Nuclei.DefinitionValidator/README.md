@@ -7,7 +7,7 @@ GHAs, then opens and reopens all converted definitions without saving them.
 Run from the repository root after the final V4 build:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\Nuclei.DefinitionValidator\RunValidation.ps1 -V4Gha ".\Nuclei-v4\Nuclei4\bin\Release\net7.0-windows\Nuclei4.gha" -ExpectedV4Sha256 FINAL_64_HEX_HASH
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\Nuclei.DefinitionValidator\RunValidation.ps1 -V4Gha ".\src\v4\Nuclei4\bin\Release\net7.0-windows\Nuclei4.gha" -ExpectedV4Sha256 FINAL_64_HEX_HASH
 ```
 
 The isolated profile is the default. `-UseNormalGrasshopperProfile` is an

@@ -1,0 +1,151 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../build/RhinoPaths.props" />
+	<PropertyGroup>
+		<TargetFrameworks>net48;net7.0-windows</TargetFrameworks>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<OutputType>Library</OutputType>
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+		<BuildInParallel>false</BuildInParallel>
+
+		<UseWindowsForms>true</UseWindowsForms>
+		<GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+		
+		<AssemblyName>Nuclei4</AssemblyName>
+		<RootNamespace>Nuclei4</RootNamespace>
+
+		<TargetExt>.gha</TargetExt>
+		<DefineConstants Condition="'$(NucleiStandalone)' == 'true'">$(DefineConstants);NUCLEI_STANDALONE</DefineConstants>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<AssemblyIcon>Nuclei.ico</AssemblyIcon>
+	</PropertyGroup>
+
+	<Target Name="ValidateStandaloneFramework" BeforeTargets="Build" Condition="'$(NucleiStandalone)' == 'true'">
+		<Error Condition="'$(TargetFramework)' != 'net7.0-windows'" Text="Standalone GH1 requires net7.0-windows for Rhino 9 modern .NET." />
+	</Target>
+	<Target Name="EmbedStandaloneDependencies" BeforeTargets="AssignTargetPaths" DependsOnTargets="ResolveReferences" Condition="'$(NucleiStandalone)' == 'true'">
+		<ItemGroup>
+			<StandalonePayload Include="@(ReferenceCopyLocalPaths)" Condition="'%(Extension)' == '.dll' and ('%(Filename)' == 'Nuclei4.Core' or '%(Filename)' == 'Nuclei4.Gpu.Abstractions' or '%(Filename)' == 'Nuclei4.Gpu.D3D11' or '%(Filename)' == 'Nuclei4.Display.Abstractions' or '%(Filename)' == 'Nuclei4.Display.D3D11' or '%(Filename)' == 'SharpGen.Runtime' or '%(Filename)' == 'SharpGen.Runtime.COM' or '%(Filename)' == 'Vortice.Mathematics' or '%(Filename)' == 'Vortice.DirectX' or '%(Filename)' == 'Vortice.DXGI' or '%(Filename)' == 'Vortice.D3DCompiler' or '%(Filename)' == 'Vortice.Direct3D11')" />
+			<StandalonePayload Update="@(StandalonePayload)" RequiredVersion="4.2.2.0" Condition="$([System.String]::Copy('%(Filename)').StartsWith('Nuclei4.'))" />
+			<StandalonePayload Update="@(StandalonePayload)" RequiredVersion="2.0.0.0" Condition="$([System.String]::Copy('%(Filename)').StartsWith('SharpGen.'))" />
+			<StandalonePayload Update="@(StandalonePayload)" RequiredVersion="1.4.0.0" Condition="'%(Filename)' == 'Vortice.Mathematics'" />
+			<StandalonePayload Update="@(StandalonePayload)" RequiredVersion="2.4.1.0" Condition="$([System.String]::Copy('%(Filename)').StartsWith('Vortice.')) and '%(Filename)' != 'Vortice.Mathematics'" />
+			<EmbeddedResource Include="@(StandalonePayload)" LogicalName="Nuclei4.Standalone.%(Filename).dll" WithCulture="false" Type="Non-Resx" />
+		</ItemGroup>
+		<Error Condition="'@(StandalonePayload->Count())' != '12'" Text="Standalone GH1 requires exactly 12 resolved private assembly files; found @(StandalonePayload->Count())." />
+		<GetAssemblyIdentity AssemblyFiles="@(StandalonePayload)"><Output TaskParameter="Assemblies" ItemName="StandaloneIdentities" /></GetAssemblyIdentity>
+		<Error Condition="'%(StandaloneIdentities.Version)' != '%(StandaloneIdentities.RequiredVersion)'" Text="Standalone GH1 has an incompatible dependency: %(StandaloneIdentities.Identity) is %(StandaloneIdentities.Version), expected %(StandaloneIdentities.RequiredVersion)." />
+	</Target>
+
+	<ItemGroup>
+		<PackageReference Include="Grasshopper" Version="8.0.*" />
+		<PackageReference Include="RhinoCommon" Version="8.0.*" />
+		<PackageReference Include="System.Resources.Extensions" Version="4.7.1" />
+		<PackageReference Include="Vortice.D3DCompiler" Version="2.4.1-beta" />
+		<PackageReference Include="Vortice.Direct3D11" Version="2.4.1-beta" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Nuclei4.Core\Nuclei4.Core.csproj" />
+		<ProjectReference Include="..\Nuclei4.Gpu.Abstractions\Nuclei4.Gpu.Abstractions.csproj" />
+		<ProjectReference Include="..\Nuclei4.Gpu.D3D11\Nuclei4.Gpu.D3D11.csproj" />
+		<ProjectReference Include="..\Nuclei4.Display.Abstractions\Nuclei4.Display.Abstractions.csproj" />
+		<ProjectReference Include="..\Nuclei4.Display.D3D11\Nuclei4.Display.D3D11.csproj" />
+		<!-- Restore the shader compiler as a build tool, without referencing its .NET 8 assembly. -->
+		<ProjectReference Include="..\tools\Nuclei.ShaderCompiler\Nuclei.ShaderCompiler.csproj"
+			ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true"
+			SetTargetFramework="TargetFramework=net8.0-windows" SetConfiguration="Configuration=Release" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Update="Properties\Resources.resx" Generator="ResXFileCodeGenerator" LastGenOutput="Resources.Designer.cs" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\ApplyBoundaryModeTransition.cso" LogicalName="Nuclei4.GpuShaders.ApplyBoundaryModeTransition.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\ClaimParticleOwners.cso" LogicalName="Nuclei4.GpuShaders.ClaimParticleOwners.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\CullParticleOwnerConflicts.cso" LogicalName="Nuclei4.GpuShaders.CullParticleOwnerConflicts.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\MoveParticlesAndDeposit.cso" LogicalName="Nuclei4.GpuShaders.MoveParticlesAndDeposit.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\MoveAntParticlesAndDeposit.cso" LogicalName="Nuclei4.GpuShaders.MoveAntParticlesAndDeposit.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\ApplyDeposits.cso" LogicalName="Nuclei4.GpuShaders.ApplyDeposits.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\ProjectFoodSources.cso" LogicalName="Nuclei4.GpuShaders.ProjectFoodSources.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\ClearParticleCounts.cso" LogicalName="Nuclei4.GpuShaders.ClearParticleCounts.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\CountParticles.cso" LogicalName="Nuclei4.GpuShaders.CountParticles.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\AdvanceParticleAges.cso" LogicalName="Nuclei4.GpuShaders.AdvanceParticleAges.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\SeedNeighbourCounts.cso" LogicalName="Nuclei4.GpuShaders.SeedNeighbourCounts.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\SumNeighbourAxis.cso" LogicalName="Nuclei4.GpuShaders.SumNeighbourAxis.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\ApplyParticleDeath.cso" LogicalName="Nuclei4.GpuShaders.ApplyParticleDeath.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\ApplyParticleDivision.cso" LogicalName="Nuclei4.GpuShaders.ApplyParticleDivision.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DiffuseAxis.cso" LogicalName="Nuclei4.GpuShaders.DiffuseAxis.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DiffuseAxisPlanarTiled.cso" LogicalName="Nuclei4.GpuShaders.DiffuseAxisPlanarTiled.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DiffuseAxisXTiled.cso" LogicalName="Nuclei4.GpuShaders.DiffuseAxisXTiled.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DiffuseAxisYTiled.cso" LogicalName="Nuclei4.GpuShaders.DiffuseAxisYTiled.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DiffuseAxisZTiled.cso" LogicalName="Nuclei4.GpuShaders.DiffuseAxisZTiled.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DiffuseAntPairAxis.cso" LogicalName="Nuclei4.GpuShaders.DiffuseAntPairAxis.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DiffuseAntPairAxisPlanarTiled.cso" LogicalName="Nuclei4.GpuShaders.DiffuseAntPairAxisPlanarTiled.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DiffuseAntPairAxisXTiled.cso" LogicalName="Nuclei4.GpuShaders.DiffuseAntPairAxisXTiled.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DiffuseAntPairAxisYTiled.cso" LogicalName="Nuclei4.GpuShaders.DiffuseAntPairAxisYTiled.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DiffuseAntPairAxisZTiled.cso" LogicalName="Nuclei4.GpuShaders.DiffuseAntPairAxisZTiled.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\ApplyAntPairDecay.cso" LogicalName="Nuclei4.GpuShaders.ApplyAntPairDecay.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\ApplyDecay.cso" LogicalName="Nuclei4.GpuShaders.ApplyDecay.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\BuildDensityPreview.cso" LogicalName="Nuclei4.GpuShaders.BuildDensityPreview.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\BuildCombinedDensityPreview.cso" LogicalName="Nuclei4.GpuShaders.BuildCombinedDensityPreview.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\BuildDensityGradientPreview.cso" LogicalName="Nuclei4.GpuShaders.BuildDensityGradientPreview.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\BuildParticlePreview.cso" LogicalName="Nuclei4.GpuShaders.BuildParticlePreview.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\BuildParticleTrailPreview.cso" LogicalName="Nuclei4.GpuShaders.BuildParticleTrailPreview.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\SmoothVolumeForMesh.cso" LogicalName="Nuclei4.GpuShaders.SmoothVolumeForMesh.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\ClassifyVolumeCells.cso" LogicalName="Nuclei4.GpuShaders.ClassifyVolumeCells.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\EmitVolumeTriangles.cso" LogicalName="Nuclei4.GpuShaders.EmitVolumeTriangles.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewVS.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewVS.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewPS.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewPS.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewHighVolumeV2.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewHighVolumeV2.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewReference.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewReference.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewFlat.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewFlat.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewCellOccupancy.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewCellOccupancy.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewHierarchy.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewHierarchy.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewDistanceInit.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewDistanceInit.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewDistancePass.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewDistancePass.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewAdaptiveRay.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewAdaptiveRay.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewAdaptiveComposite.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewAdaptiveComposite.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewProjectTiles.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewProjectTiles.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewNewRay.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewNewRay.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewFastVolumeV2.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewFastVolumeV2.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewNewComposite.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewNewComposite.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewOccupancy.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewOccupancy.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewShadow.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewShadow.cso" />
+		<EmbeddedResource Include="$(IntermediateOutputPath)GpuShaders\DensityPreviewComposite.cso" LogicalName="Nuclei4.GpuShaders.DensityPreviewComposite.cso" />
+	</ItemGroup>
+
+	<PropertyGroup>
+		<GpuSolverSource>$(MSBuildProjectDirectory)\GpuFullSlimeSolverEngine.cs</GpuSolverSource>
+		<GpuSolverSource Condition="Exists('$(MSBuildProjectDirectory)\..\Nuclei4.Gpu.D3D11\GpuFullSlimeSolverEngine.cs')">$(MSBuildProjectDirectory)\..\Nuclei4.Gpu.D3D11\GpuFullSlimeSolverEngine.cs</GpuSolverSource>
+		<GpuDensityRendererSource>$(MSBuildProjectDirectory)\GpuDensityFieldD3DRenderer.cs</GpuDensityRendererSource>
+		<GpuDensityRendererSource Condition="Exists('$(MSBuildProjectDirectory)\..\Nuclei4.Display.D3D11\GpuDensityFieldD3DRenderer.cs')">$(MSBuildProjectDirectory)\..\Nuclei4.Display.D3D11\GpuDensityFieldD3DRenderer.cs</GpuDensityRendererSource>
+	</PropertyGroup>
+
+	<Target Name="CompileGpuShaders" BeforeTargets="PrepareResources" DependsOnTargets="ResolveProjectReferences">
+		<Exec Command="dotnet &quot;$(MSBuildProjectDirectory)\..\tools\Nuclei.ShaderCompiler\bin\Release\net8.0-windows\Nuclei.ShaderCompiler.dll&quot; &quot;$(GpuSolverSource)&quot; &quot;$(GpuDensityRendererSource)&quot; &quot;$(MSBuildProjectDirectory)\$(IntermediateOutputPath)GpuShaders&quot;" />
+	</Target>
+
+	<PropertyGroup Condition="$(Configuration) == 'Debug'">
+		<StartAction>Program</StartAction>
+		<StartProgram>$(Rhino9Root)\System\Rhino.exe</StartProgram>
+	</PropertyGroup>
+
+	<Target Name="InstallToGrasshopper" AfterTargets="PostBuildEvent"
+		Condition="'$(InstallToGrasshopper)' == 'true' and '$(SkipGrasshopperInstall)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+		<ItemGroup>
+			<GrasshopperLibraryFiles Include="$(TargetPath)" />
+			<GrasshopperLibraryFiles Include="$(TargetDir)Nuclei4.*.dll" />
+			<GrasshopperLibraryFiles Include="$(TargetDir)$(TargetName).deps.json" Condition="Exists('$(TargetDir)$(TargetName).deps.json')" />
+			<GrasshopperLibraryFiles Include="$(TargetDir)Microsoft.Bcl.HashCode.dll" Condition="Exists('$(TargetDir)Microsoft.Bcl.HashCode.dll')" />
+			<GrasshopperLibraryFiles Include="$(TargetDir)Vortice.*.dll" />
+			<GrasshopperLibraryFiles Include="$(TargetDir)SharpGen.Runtime.COM.dll" Condition="Exists('$(TargetDir)SharpGen.Runtime.COM.dll')" />
+			<GrasshopperLibraryFiles Include="$(TargetDir)SharpGen.Runtime.dll" Condition="Exists('$(TargetDir)SharpGen.Runtime.dll')" />
+			<GrasshopperLibraryFiles Include="$(TargetDir)System.Buffers.dll" Condition="Exists('$(TargetDir)System.Buffers.dll')" />
+			<GrasshopperLibraryFiles Include="$(TargetDir)System.Memory.dll" Condition="Exists('$(TargetDir)System.Memory.dll')" />
+			<GrasshopperLibraryFiles Include="$(TargetDir)System.Numerics.Vectors.dll" Condition="Exists('$(TargetDir)System.Numerics.Vectors.dll')" />
+			<GrasshopperLibraryFiles Include="$(TargetDir)System.Resources.Extensions.dll" Condition="Exists('$(TargetDir)System.Resources.Extensions.dll')" />
+			<GrasshopperLibraryFiles Include="$(TargetDir)System.Runtime.CompilerServices.Unsafe.dll" Condition="Exists('$(TargetDir)System.Runtime.CompilerServices.Unsafe.dll')" />
+		</ItemGroup>
+
+		<Copy SourceFiles="@(GrasshopperLibraryFiles)" DestinationFolder="$(AppData)\Grasshopper\Libraries" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
+	</Target>
+</Project>

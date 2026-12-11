@@ -4,7 +4,7 @@ Extract voxel centers as Rhino points.
 
 **Location:** Nuclei4 → Environment
 
-![Extract Voxel Positions with its connected controls and wires.](../.gitbook/assets/extract-voxel-positions-wired.png)
+![Extract Voxel Positions with its connected controls and wires.](../assets/components/extract-voxel-positions-wired.png)
 
 ## Use it
 

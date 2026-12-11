@@ -4,7 +4,7 @@ Convert a voxel property into a Dendro volume or Rhino mesh.
 
 **Location:** Nuclei4 → Voxels
 
-![Nuclei4 to Dendro Volume with its connected controls and wires.](../.gitbook/assets/nuclei4-to-dendro-volume-wired.png)
+![Nuclei4 to Dendro Volume with its connected controls and wires.](../assets/components/nuclei4-to-dendro-volume-wired.png)
 
 ## Use it
 

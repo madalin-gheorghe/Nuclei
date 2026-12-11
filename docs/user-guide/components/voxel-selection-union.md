@@ -4,7 +4,7 @@ Combine voxel selections, keeping cells found in any of them.
 
 **Location:** Nuclei4 → Environment
 
-![Voxel Selection Union with its connected controls and wires.](../.gitbook/assets/voxel-selection-union-wired.png)
+![Voxel Selection Union with its connected controls and wires.](../assets/components/voxel-selection-union-wired.png)
 
 ## Use it
 

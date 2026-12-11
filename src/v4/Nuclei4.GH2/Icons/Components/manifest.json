@@ -1,0 +1,625 @@
+{
+  "approval": "Complete v46 family approved for GH2 integration, 2026-12-03",
+  "review": "docs/gh2-icon-pale-contrast-v46/nuclei-all-icons.html",
+  "artworks": 41,
+  "mappedTypes": 42,
+  "assets": [
+    {
+      "id": "ConstructVoxels",
+      "artwork": "Environment",
+      "components": [
+        "ConstructVoxels"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.Environment.ghicon",
+      "sha256": "5EB85832B712AC0E25B9865780837C6008C2E86097C3F6DA92FC289D65201D8D",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/ConstructVoxels/ConstructVoxels.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/Environment.svg",
+      "sourceSha256": "A87771D0CB7C6295CDF76E5DFC3266CBE00DE5AA1C920CA90E380B3EFFF7BDEB",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelAttractorCurve",
+      "artwork": "VoxelCurveAttractor",
+      "components": [
+        "Gh2VoxelAttractorCurve"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelCurveAttractor.ghicon",
+      "sha256": "44E5C0FFD68D365E39C563A1CE8CACC6E2BA02D2E06EB197BBC513783C160528",
+      "reviewSource": "docs/gh2-icon-reflections-v44/Gh2VoxelAttractorCurve/Gh2VoxelAttractorCurve.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/VoxelCurveAttractor.svg",
+      "sourceSha256": "CD56E2776FD4BEE7669220758075526BDD9EF146EA9A12955BC11F36F21B6DB9",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2DefineDiscreteVectors",
+      "artwork": "discretize",
+      "components": [
+        "Gh2DefineDiscreteVectors"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.discretize.ghicon",
+      "sha256": "166A5B0134E594D4BA65CA0CA4CE5DDD907D1D8027634F4BDBD2244A657252AD",
+      "reviewSource": "docs/gh2-icon-reflections-v44/Gh2DefineDiscreteVectors/Gh2DefineDiscreteVectors.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/discretize.svg",
+      "sourceSha256": "A1F8DF4127534F813DEB0E837489618D19B9BBA02C8B689BAD6AF26AFA635906",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2DefineVoxelValues",
+      "artwork": "EnvironmentWithValues2",
+      "components": [
+        "Gh2DefineVoxelValues"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.EnvironmentWithValues2.ghicon",
+      "sha256": "4051C06C11F8FA57C38AF05BF4504CC036735EF4008170BB4AB93EC5579ACC3B",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2DefineVoxelValues/Gh2DefineVoxelValues.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/EnvironmentWithValues2.svg",
+      "sourceSha256": "C0802C5A52008234BDA4B7FEF99D4E1282F62E72732A066E8E24531F917A2B70",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2DefineVoxelVectors",
+      "artwork": "EnvironmentVectors3",
+      "components": [
+        "Gh2DefineVoxelVectors"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.EnvironmentVectors3.ghicon",
+      "sha256": "F1AA1693C8460296E0C68F91E25045C2A7F60067961ACB45FC785B456642C230",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2DefineVoxelVectors/Gh2DefineVoxelVectors.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/EnvironmentVectors3.svg",
+      "sourceSha256": "DD10040B6900758252F70B0451E3DA5587A7C6C3A5C0B4D081E20317D41D790F",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ExtractVoxelBoundingBox",
+      "artwork": "VoxelBox",
+      "components": [
+        "Gh2ExtractVoxelBoundingBox"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelBox.ghicon",
+      "sha256": "C95AD3CF0330C492B083536C6F67483610854EA43192EE68A0396DA79FC5793F",
+      "reviewSource": "docs/gh2-icon-reflections-v44/Gh2ExtractVoxelBoundingBox/Gh2ExtractVoxelBoundingBox.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/VoxelBox.svg",
+      "sourceSha256": "3725BED038C80E1EA3E4E4C9B81B36AC15D8B19587D1728B407C6C540F9391B8",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ExtractVoxelPositions",
+      "artwork": "VoxelPosition",
+      "components": [
+        "Gh2ExtractVoxelPositions"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelPosition.ghicon",
+      "sha256": "391CECB2AE8C9BED6AF4B1A753AA9522629FC3C3A877E9A371A1C33FC0903BCC",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2ExtractVoxelPositions/Gh2ExtractVoxelPositions.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/VoxelPosition.svg",
+      "sourceSha256": "5206353D8AD03C673C4A8A99C8B00CC19B50536EA3ED8A60C7FDAE5634298BA7",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ExtractVoxelValues",
+      "artwork": "VoxelDensity",
+      "components": [
+        "Gh2ExtractVoxelValues"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelDensity.ghicon",
+      "sha256": "31726D88414A340A1C4EFE2FDD4DCAEC7C6F70423DB375B1A9183C9FCCF7FC32",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2ExtractVoxelValues/Gh2ExtractVoxelValues.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/VoxelDensity.svg",
+      "sourceSha256": "9A25A5683B90832D00E0A60D377F2545FD8DC8F1A5791728B3696F91C6A28706",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ExtractVoxelVectors",
+      "artwork": "VoxelVector",
+      "components": [
+        "Gh2ExtractVoxelVectors"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelVector.ghicon",
+      "sha256": "F09931FDCCE05FF9ADB026C7B2E1F747A7986928493AAB2217F7A5BB6908D0BF",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2ExtractVoxelVectors/Gh2ExtractVoxelVectors.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/VoxelVector.svg",
+      "sourceSha256": "29CF46B72840FAC2F3D7FEACC154341D33A64D8758882AB7CA7709B25A02A6B6",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelPeriodicSurface",
+      "artwork": "VoxelFunctionAttractor",
+      "components": [
+        "Gh2VoxelPeriodicSurface"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelFunctionAttractor.ghicon",
+      "sha256": "E9EC13A5B41025E2ABBEAFC88865E1C26452B0A3AE4415901EDAEDFAF3A31766",
+      "reviewSource": "docs/gh2-icon-reflections-v44/Gh2VoxelPeriodicSurface/Gh2VoxelPeriodicSurface.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/VoxelFunctionAttractor.svg",
+      "sourceSha256": "E3D803DAC695D8390A64219BCD2A67C0AA6A7F14AA89AD95A03A7E1922CFC192",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelImageMapper",
+      "artwork": "VoxelImageMapper",
+      "components": [
+        "Gh2VoxelImageMapper"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelImageMapper.ghicon",
+      "sha256": "D14CCA74E203695C1DC314038B967E5F84FCC80597C1113536849393957DAAB6",
+      "reviewSource": "docs/gh2-icon-final-reflections-v45/Gh2VoxelImageMapper/Gh2VoxelImageMapper.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/VoxelImageMapper.svg",
+      "sourceSha256": "71B917E3FA0096D56AC152582E203FE27C0994C600CDAC46FF293102FBF2FD52",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelAttractorMesh",
+      "artwork": "VoxelMeshAttractor",
+      "components": [
+        "Gh2VoxelAttractorMesh"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelMeshAttractor.ghicon",
+      "sha256": "82D1D1C2FF1A2BC5BEB3F5C7A56E4A4D4E48110E9A507C92D9ACDA7F6800E6EB",
+      "reviewSource": "docs/gh2-icon-final-reflections-v45/Gh2VoxelAttractorMesh/Gh2VoxelAttractorMesh.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/VoxelMeshAttractor.svg",
+      "sourceSha256": "191C29A4B89CA14C757CFF99830EF020AF2E05E7935B01D2D7CC5AE28AF40DC4",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelAttractorPoint",
+      "artwork": "VoxelPointAttractor",
+      "components": [
+        "Gh2VoxelAttractorPoint"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelPointAttractor.ghicon",
+      "sha256": "6F0B8A1215188947CD2F14035680B2EE4CD66D61EC75FFA1B1256FB8C360B8D1",
+      "reviewSource": "docs/gh2-icon-final-reflections-v45/Gh2VoxelAttractorPoint/Gh2VoxelAttractorPoint.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/VoxelPointAttractor.svg",
+      "sourceSha256": "3CD487513BC7E6E80B98F2836A7627AFB5139A3DC1FFFABCF7C87D97860E41F0",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelMeshInclusion",
+      "artwork": "VoxelMeshInclusion",
+      "components": [
+        "Gh2VoxelMeshInclusion"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelMeshInclusion.ghicon",
+      "sha256": "E2C5F97476AEC585A3ABE5D6F847F426A05BC75776FB0224532425EDCF0ED87A",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2VoxelMeshInclusion/Gh2VoxelMeshInclusion.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/VoxelMeshInclusion.svg",
+      "sourceSha256": "EBB7596B832B707E7F16C31CC6E7CDB1B1E0A9BE53C72824E0CD8A198BBC0373",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelSelectionDifference",
+      "artwork": "VoxelsDifference",
+      "components": [
+        "Gh2VoxelSelectionDifference"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelsDifference.ghicon",
+      "sha256": "20680B434C7BD40A3D98A71AB66F4C25671460BFD7CE7DB30A708559009D6DCF",
+      "reviewSource": "docs/gh2-icon-reflections-v44/Gh2VoxelSelectionDifference/Gh2VoxelSelectionDifference.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/VoxelsDifference.svg",
+      "sourceSha256": "C10A38C940C04657CF163C44FD6E1F06C34AEF71D546CF1835F0F5DE22003A13",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelSelectionIntersection",
+      "artwork": "VoxelsIntersection",
+      "components": [
+        "Gh2VoxelSelectionIntersection"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelsIntersection.ghicon",
+      "sha256": "F11A014E12815CEFBEC306779D0D523FE24B601B3B1427FF51CB086B69637057",
+      "reviewSource": "docs/gh2-icon-reflections-v44/Gh2VoxelSelectionIntersection/Gh2VoxelSelectionIntersection.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/VoxelsIntersection.svg",
+      "sourceSha256": "B030777AA087255407F9728289BD65A946E90375D0A7E421C35870EC78DF7479",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelSelectionUnion",
+      "artwork": "VoxelsUnion",
+      "components": [
+        "Gh2VoxelSelectionUnion"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelsUnion.ghicon",
+      "sha256": "51A820626DA880111ED7D74048B5CA794BECA3BA90C8A89635F79E0EF93CE350",
+      "reviewSource": "docs/gh2-icon-reflections-v44/Gh2VoxelSelectionUnion/Gh2VoxelSelectionUnion.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/VoxelsUnion.svg",
+      "sourceSha256": "178FC92EA2B848715021737EC1A4D3F562A7B75189C5105D73246D3EF77CBD10",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelSettingsAnt",
+      "artwork": "EnvironmentSettings_Ant",
+      "components": [
+        "Gh2VoxelSettingsAnt"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.EnvironmentSettings_Ant.ghicon",
+      "sha256": "6720081259CAF14D317FCD943F907065A8F0B58B75BD1A073F56D79946D815E4",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2VoxelSettingsAnt/Gh2VoxelSettingsAnt.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/EnvironmentSettings_Ant.svg",
+      "sourceSha256": "49FCE911BA362ECE5F7735A242076D90233FA4A02166045472B4675F66E88504",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelSettingsSlime",
+      "artwork": "EnvironmentSettings_Slime",
+      "components": [
+        "Gh2VoxelSettingsSlime"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.EnvironmentSettings_Slime.ghicon",
+      "sha256": "1B440D3584A6618C4A9D34379BA66DE2447507D3813ED1B9B2F7D5C7F391C689",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2VoxelSettingsSlime/Gh2VoxelSettingsSlime.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/EnvironmentSettings_Slime.svg",
+      "sourceSha256": "67CDC81747A42C88649C7AF8909C5B7D4DB39009F8D2F486B813AF028226AC0E",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelValuesBlendAll",
+      "artwork": "EnvironmentWithValues",
+      "components": [
+        "Gh2VoxelValuesBlendAll"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.EnvironmentWithValues.ghicon",
+      "sha256": "81EEA48F3ED49D0CD8C44340885D3598E82DBC56D532E45E9921E3C6E9A4DAB9",
+      "reviewSource": "docs/gh2-icon-reflections-v44/Gh2VoxelValuesBlendAll/Gh2VoxelValuesBlendAll.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/EnvironmentWithValues.svg",
+      "sourceSha256": "4D3DBF7407537760F39E12A8C119CB6F3FE6CA4EF714A45CF680E6F2E4CE63E7",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelVectorsBlend",
+      "artwork": "VoxelBlendVectors2",
+      "components": [
+        "Gh2VoxelVectorsBlend"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.VoxelBlendVectors2.ghicon",
+      "sha256": "B83B819DF5667136FDD579CDE0DB8B2BEA125ABFE5AA8FB106595E117B23ED66",
+      "reviewSource": "docs/gh2-icon-reflections-v44/Gh2VoxelVectorsBlend/Gh2VoxelVectorsBlend.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/VoxelBlendVectors2.svg",
+      "sourceSha256": "30A28EBFF306C080304B478CE17F2D0B43AB26E457E33A0E469832611DA6E79B",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelSettingsWrap",
+      "artwork": "EnvironmentSettings_Wrap",
+      "components": [
+        "Gh2VoxelSettingsWrap"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.EnvironmentSettings_Wrap.ghicon",
+      "sha256": "EAA91EC2D245A01FABCD6718B43DEF80C03FC153326A895601B0C4918E225537",
+      "reviewSource": "docs/gh2-icon-reflections-v44/Gh2VoxelSettingsWrap/Gh2VoxelSettingsWrap.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/EnvironmentSettings_Wrap.svg",
+      "sourceSha256": "619E202A0A13743AAD71ABC8BF2BFC2DB652347348D04DA273DA3C405F9E1F9B",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2LegacyPointCharge",
+      "artwork": "PointCharge",
+      "components": [
+        "Gh2LegacyPointCharge"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.PointCharge.ghicon",
+      "sha256": "36A9EC92E947FAD2D33441665DDA719F9328200635620B1DB763E56448DC3296",
+      "reviewSource": "docs/gh2-icon-family-refinements-v42/Gh2LegacyPointCharge/Gh2LegacyPointCharge.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/PointCharge.svg",
+      "sourceSha256": "C49D72874E954C2E6053031A5A960F0D9828C71A66246408C51148C461224FA8",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "ConstructAntParticles",
+      "artwork": "Particle_Ant",
+      "components": [
+        "ConstructAntParticles"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.Particle_Ant.ghicon",
+      "sha256": "CD2B069919C90C2E9F2249AD3B3372E1FC92AA8F8DE86FB7742DB6E3A386C50B",
+      "reviewSource": "docs/gh2-icon-family-refinements-v42/ConstructAntParticles/ConstructAntParticles.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/Particle_Ant.svg",
+      "sourceSha256": "AA71F3E7034A7C81681D586ABD38C8A7D0E12592CF95633A1F63608386BC0134",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "SlimeParticleGroup",
+      "artwork": "Particle_Slime",
+      "components": [
+        "SlimeParticleGroup"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.Particle_Slime.ghicon",
+      "sha256": "630291062C1B7591EC1F010281EBA54A7B5D32D648A8757DD98FEC576045540E",
+      "reviewSource": "docs/gh2-icon-family-refinements-v42/SlimeParticleGroup/SlimeParticleGroup.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/Particle_Slime.svg",
+      "sourceSha256": "62C79C4D4367C5B6CCEEAD8FBD76B33B359BC0BB71EF1758062A79010491D83A",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ExtractParticleNeighbourCount",
+      "artwork": "ParticleNeighborCount",
+      "components": [
+        "Gh2ExtractParticleNeighbourCount"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.ParticleNeighborCount.ghicon",
+      "sha256": "CD4678264A162B113AABBD709013D4296166CCE0F7860A84FA47546690FFC308",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2ExtractParticleNeighbourCount/Gh2ExtractParticleNeighbourCount.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/ParticleNeighborCount.svg",
+      "sourceSha256": "4686A6812440C9A81ACA10DA6A5E08F002CD3D5578EC98C1A39C2640E4DCC21A",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ExtractParticlePositions",
+      "artwork": "ParticlePositions",
+      "components": [
+        "Gh2ExtractParticlePositions",
+        "ParticlePositions"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.ParticlePositions.ghicon",
+      "sha256": "DA62E971D911E67B880E776E10A91FCE764546C26C311D0B94440D039E5A2E15",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2ExtractParticlePositions/Gh2ExtractParticlePositions.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/ParticlePositions.svg",
+      "sourceSha256": "AFD38FB177D447340FB22AAE1C6A69847D9AA153874905BD4BA3DAE52DC895A8",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ExtractParticleTrails",
+      "artwork": "ParticleTrails",
+      "components": [
+        "Gh2ExtractParticleTrails"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.ParticleTrails.ghicon",
+      "sha256": "42D38F60F934BDC601D6A1E25158947C0A288A698F0B9E423B3EE7393CD8EB39",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2ExtractParticleTrails/Gh2ExtractParticleTrails.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/ParticleTrails.svg",
+      "sourceSha256": "3785B32F1075466EFE0FCAC06F90957EE4ED404691E7C43FEADB3CBDDA869077",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ExtractParticleVectors",
+      "artwork": "ParticleVectors",
+      "components": [
+        "Gh2ExtractParticleVectors"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.ParticleVectors.ghicon",
+      "sha256": "56F8734C48212B881676D511559235C0C95A46617694DB3114C21AB683C98D60",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2ExtractParticleVectors/Gh2ExtractParticleVectors.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/ParticleVectors.svg",
+      "sourceSha256": "B47A21B65E8B8161AA59183041C3ACB2DDAB38E0C90D5CFDA8BB5E87EBCBA404",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ParticleDeathSettings",
+      "artwork": "ParticleDeath",
+      "components": [
+        "Gh2ParticleDeathSettings"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.ParticleDeath.ghicon",
+      "sha256": "A38FBB500FD1EE1625BA457A25737346244F80E61BC42171E9172450B08C78BA",
+      "reviewSource": "docs/gh2-icon-family-refinements-v42/Gh2ParticleDeathSettings/Gh2ParticleDeathSettings.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/ParticleDeath.svg",
+      "sourceSha256": "127F7639DE94A17B39B95B571D78B88C8BA584D58D300D58F4BF64455A649F3E",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ParticleDivisionSettings",
+      "artwork": "ParticleDivision",
+      "components": [
+        "Gh2ParticleDivisionSettings"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.ParticleDivision.ghicon",
+      "sha256": "4C253E77CDBEF5939A1B5C10F684DBD6315E03432CC3217619B152E9AA5F6463",
+      "reviewSource": "docs/gh2-icon-family-refinements-v42/Gh2ParticleDivisionSettings/Gh2ParticleDivisionSettings.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/ParticleDivision.svg",
+      "sourceSha256": "D2E263EE40493034B5FF14C47257D8E49C64D5475663D5A1ABC23AB01A4C8790",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ParticlePopulationSettings",
+      "artwork": "ParticlePopulationSettings",
+      "components": [
+        "Gh2ParticlePopulationSettings"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.ParticlePopulationSettings.ghicon",
+      "sha256": "26D9BA261ADC323EDE9E83BD1062828B053A5CA17B7DF5E3E5C57DBC39FA791F",
+      "reviewSource": "docs/gh2-icon-final-reflections-v45/Gh2ParticlePopulationSettings/Gh2ParticlePopulationSettings.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/ParticlePopulationSettings.svg",
+      "sourceSha256": "E987995433DFD3D9C1179392C7EB33024933C5D33B4777875B1BF3AB030FB0ED",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ParticleSettingsAntSlime",
+      "artwork": "ParticleSettings_Interaction",
+      "components": [
+        "Gh2ParticleSettingsAntSlime"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.ParticleSettings_Interaction.ghicon",
+      "sha256": "16F020124E9B8A18D1F435349A57555473A990CD4F0374FE16232CD657969834",
+      "reviewSource": "docs/gh2-icon-final-reflections-v45/Gh2ParticleSettingsAntSlime/Gh2ParticleSettingsAntSlime.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/ParticleSettings_Interaction.svg",
+      "sourceSha256": "D454EAF8B5F9EBFCE489DEBCEC2F93F3089BC2146DD0B0210AA7147C63EFB7BD",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "ParticleTrailSettings",
+      "artwork": "ParticleTrailSettings",
+      "components": [
+        "ParticleTrailSettings"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.ParticleTrailSettings.ghicon",
+      "sha256": "56F770156DD4CD68D7F07BAE1A5D63B753D44F9185E6E4211587E8A09B3FDC8A",
+      "reviewSource": "docs/gh2-icon-family-refinements-v42/ParticleTrailSettings/ParticleTrailSettings.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/ParticleTrailSettings.svg",
+      "sourceSha256": "FDD2E9FCBAB60042AF0DAC3CBB45A62B739386946BB8A7B0CA569011F0DEB4A4",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ParticlePreviewComponent",
+      "artwork": "PreviewParticles",
+      "components": [
+        "Gh2ParticlePreviewComponent"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.PreviewParticles.ghicon",
+      "sha256": "853EE16039B2950B403DCAAC68740D74E97A9D624B75D64A8266536D8321A70C",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2ParticlePreviewComponent/Gh2ParticlePreviewComponent.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/PreviewParticles.svg",
+      "sourceSha256": "90D8F3D92D5DFFD960D8E14357B12FEE0A920EA1F1B7000A607AB75B3DF96AB4",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "ParticleTrailPreview",
+      "artwork": "PreviewParticleTrails",
+      "components": [
+        "ParticleTrailPreview"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.PreviewParticleTrails.ghicon",
+      "sha256": "00F9E85188952FD2CFDBE561D820A178569A10A33F195F9635441C4DDAB98544",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/ParticleTrailPreview/ParticleTrailPreview.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/PreviewParticleTrails.svg",
+      "sourceSha256": "63442A590DEDE38C2DF3F268D761AAAB30FBA58F0BBA0CE1DE742BBCFB7F8391",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VoxelPreviewComponent",
+      "artwork": "PreviewVoxelDensities",
+      "components": [
+        "Gh2VoxelPreviewComponent"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.PreviewVoxelDensities.ghicon",
+      "sha256": "D90F9C71F35B5BF346333A4F6184D3F40E1212AE73B97668EF9FC73190B8C229",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2VoxelPreviewComponent/Gh2VoxelPreviewComponent.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/PreviewVoxelDensities.svg",
+      "sourceSha256": "36A5A067FC852C4ECD5EDC29544707E2CCEA1A833AB1EAA3EA5500D425A1C4B2",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "SolverGpu",
+      "artwork": "Solver",
+      "components": [
+        "SolverGpu"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.Solver.ghicon",
+      "sha256": "1CE217E85DEAF641D2E98BF4C3E9E4A83474034127FA73CEC77FD37188344365",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/SolverGpu/SolverGpu.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/Solver.svg",
+      "sourceSha256": "A3B67F5199611ED1A154689A3D51B13076C9D94DAF6C7BD62102EFC51F967914",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2Iterations",
+      "artwork": "Counter",
+      "components": [
+        "Gh2Iterations"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.Counter.ghicon",
+      "sha256": "7037D183C517CAD89D7CC9916345FC13DA68F7A6935C7E6154F1A02B990EC47D",
+      "reviewSource": "docs/gh2-icon-reflections-v44/Gh2Iterations/Gh2Iterations.ghicon",
+      "paleMix": null,
+      "source": "design/nuclei-icons/sources/Counter.svg",
+      "sourceSha256": "75CDCDE176FAA395E88BDAF4E4A32B79FD0B98643A9C89B4EE65C7E114C3B3D4",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2ExtractParentVoxel",
+      "artwork": "Point_ParentVoxel",
+      "components": [
+        "Gh2ExtractParentVoxel"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.Point_ParentVoxel.ghicon",
+      "sha256": "424F26631F7599EE85A99B334D6795B50B8BFFB9B021C63FABB08AA0A4AB5A74",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2ExtractParentVoxel/Gh2ExtractParentVoxel.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/Point_ParentVoxel.svg",
+      "sourceSha256": "B554A67ECC7DF764D4141FFF0828325530D4445ACC570BA46A599B45A6679BB4",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    },
+    {
+      "id": "Gh2VolumeToMesh",
+      "artwork": "NucleiToDendroVolume",
+      "components": [
+        "Gh2VolumeToMesh"
+      ],
+      "resource": "Nuclei4.GH2.Artwork.NucleiToDendroVolume.ghicon",
+      "sha256": "5765D18D105DBA7EC00E9FD866142D25E5F76865B334E9CE04F6463789F57B01",
+      "reviewSource": "docs/gh2-icon-pale-contrast-v46/Gh2VolumeToMesh/Gh2VolumeToMesh.ghicon",
+      "paleMix": 0.45,
+      "source": "design/nuclei-icons/sources/NucleiToDendroVolume.svg",
+      "sourceSha256": "A3FAD2770C899E79D1877310B65C5BFC63BFD77B0213E57C702F352CBAAEB3FE",
+      "designSystemVersion": "1.0.0",
+      "approved": true
+    }
+  ],
+  "designSystemVersion": "1.0.0"
+}

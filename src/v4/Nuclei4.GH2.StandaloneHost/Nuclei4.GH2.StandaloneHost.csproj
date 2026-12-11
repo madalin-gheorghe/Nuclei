@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetExt>.rhp</TargetExt>
+    <AssemblyName>Nuclei4.GH2.Host</AssemblyName>
+    <Version>4.2.2</Version>
+    <Title>Nuclei</Title>
+    <Company>Nuclei</Company>
+    <Description>Nuclei standalone GH2 loader for Rhino 9 on Windows</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Grasshopper2" Version="9.0.26300.9401" ExcludeAssets="runtime" />
+    <EmbeddedResource Include="$(NucleiGh2InnerPath)" LogicalName="Nuclei4.GH2.Standalone.Inner.rhp" Condition="'$(NucleiGh2InnerPath)' != ''" />
+  </ItemGroup>
+  <Target Name="ValidateInner" BeforeTargets="AssignTargetPaths">
+    <Error Condition="'$(NucleiGh2InnerPath)' == '' or !Exists('$(NucleiGh2InnerPath)')" Text="Build the standalone Nuclei4.GH2.rhp first and pass -p:NucleiGh2InnerPath=absolute-path." />
+  </Target>
+</Project>

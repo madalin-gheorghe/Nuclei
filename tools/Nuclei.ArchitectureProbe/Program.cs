@@ -3884,7 +3884,7 @@ internal static partial class Program
 
             v3Path = Path.Combine(
                 repositoryRoot,
-                "Nuclei-v3",
+                "src/v3",
                 "Nuclei3",
                 "bin",
                 "Release",
@@ -4391,7 +4391,7 @@ internal static partial class Program
             string repositoryRoot = FindRepositoryRoot(Directory.GetCurrentDirectory())
                 ?? FindRepositoryRoot(AppContext.BaseDirectory);
             v3Path = Path.Combine(
-                repositoryRoot!, "Nuclei-v3", "Nuclei3", "bin", "Release", "net7.0-windows", "Nuclei3.gha");
+                repositoryRoot!, "src/v3", "Nuclei3", "bin", "Release", "net7.0-windows", "Nuclei3.gha");
         }
         if (!File.Exists(v3Path))
         {
@@ -5219,8 +5219,8 @@ internal static partial class Program
             {
                 return new SlimeIntroBenchmarkProfile(
                     "standard",
-                    Path.Combine(repositoryRoot, "Nuclei Definitions", "v3", "01_Slime Intro_v3.gh"),
-                    Path.Combine(repositoryRoot, "Nuclei Definitions", "v4", "01__Slime Intro_v4.gh"),
+                    Path.Combine(repositoryRoot, "examples", "v3", "01_Slime Intro_v3.gh"),
+                    Path.Combine(repositoryRoot, "examples", "v4", "01__Slime Intro_v4.gh"),
                     ExpectedSlimeIntroV3Hash,
                     ExpectedSlimeIntroV4Hash,
                     SlimeIntroResolutionX,
@@ -5244,8 +5244,8 @@ internal static partial class Program
             {
                 return new SlimeIntroBenchmarkProfile(
                     "high",
-                    Path.Combine(repositoryRoot, "Nuclei Definitions", "01_Slime Intro_v3_high.gh"),
-                    Path.Combine(repositoryRoot, "Nuclei Definitions", "01_Slime Intro_v4_high.gh"),
+                    Path.Combine(repositoryRoot, "examples", "01_Slime Intro_v3_high.gh"),
+                    Path.Combine(repositoryRoot, "examples", "01_Slime Intro_v4_high.gh"),
                     ExpectedSlimeIntroHighV3Hash,
                     ExpectedSlimeIntroHighV4Hash,
                     4000,
@@ -5269,8 +5269,8 @@ internal static partial class Program
             {
                 return new SlimeIntroBenchmarkProfile(
                     "high3d",
-                    Path.Combine(repositoryRoot, "Nuclei Definitions", "01_Slime 3D_v3_high.gh"),
-                    Path.Combine(repositoryRoot, "Nuclei Definitions", "01_Slime 3D_v4_high.gh"),
+                    Path.Combine(repositoryRoot, "examples", "01_Slime 3D_v3_high.gh"),
+                    Path.Combine(repositoryRoot, "examples", "01_Slime 3D_v4_high.gh"),
                     ExpectedSlime3DHighV3Hash,
                     ExpectedSlime3DHighV4Hash,
                     300,
@@ -7200,7 +7200,7 @@ internal static partial class Program
             string root = FindRepositoryRoot(Directory.GetCurrentDirectory())
                 ?? FindRepositoryRoot(AppContext.BaseDirectory)
                 ?? throw new DirectoryNotFoundException("Could not locate the Nuclei repository root.");
-            path = Path.Combine(root, "Nuclei-v3", "Nuclei3", "bin", "Release", "net7.0-windows", "Nuclei3.gha");
+            path = Path.Combine(root, "src/v3", "Nuclei3", "bin", "Release", "net7.0-windows", "Nuclei3.gha");
         }
         if (!File.Exists(path)) throw new FileNotFoundException("Build V3 Release or pass --v3 <path>.", path);
         return LoadAssemblyOnce(path);
@@ -8425,7 +8425,7 @@ internal static partial class Program
                 "Could not locate the Nuclei repository root. Pass --nuclei-output <directory-or-gha>.");
         }
 
-        string releaseRoot = Path.Combine(root, "Nuclei-v4", "Nuclei4", "bin", "Release");
+        string releaseRoot = Path.Combine(root, "src/v4", "Nuclei4", "bin", "Release");
         string preferred = Path.Combine(releaseRoot, "net7.0-windows");
         if (File.Exists(Path.Combine(preferred, "Nuclei4.gha")))
         {
@@ -8451,7 +8451,7 @@ internal static partial class Program
         DirectoryInfo directory = new DirectoryInfo(Path.GetFullPath(start));
         while (directory != null)
         {
-            string marker = Path.Combine(directory.FullName, "Nuclei-v4", "Nuclei4", "Nuclei4.csproj");
+            string marker = Path.Combine(directory.FullName, "src/v4", "Nuclei4", "Nuclei4.csproj");
             if (File.Exists(marker))
             {
                 return directory.FullName;

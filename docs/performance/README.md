@@ -2,6 +2,26 @@
 
 Nuclei's biggest speed gains come from processing chemical maps more efficiently and avoiding unnecessary work. The latest comparison found the **GPU faster in all eight tested workloads**. Earlier before/after tests measured roughly **×3** improvement for CPU slime with food, **×1.6–1.8** for CPU ants, and **×1.21–1.22** for the combined GPU slime improvements.
 
+## Voxel volume preview and ant cache — 2026-12-10
+
+Food/base pheromone colors were restored. Alternating selected maps now reuses the shared RGBA atlas and cached gradients.
+
+| Synchronized field-access latency, ms/update | Before | Cache fix | Speedup |
+|---|---:|---:|---:|
+| Paused food → base → food | 61.186 (60.156–62.075) | 0.143 (0.128–0.308) | **×428.33** |
+| Food → base → food following a solver step | 159.286 (156.271–164.178) | 62.187 (61.359–62.815) | **×2.56** |
+
+Slime display comparison, previous versus current renderer on identical current-solver fields. These are completed GPU milliseconds per draw.
+
+| Workload, completed GPU ms/draw | Before, median (range) | After, median (range) | Speedup |
+|---|---:|---:|---:|
+| Slime, running | 72.477 (32.893–87.386) | 65.582 (20.662–85.643) | **×1.11** |
+| Slime, paused orbit | 53.873 (50.149–58.630) | 52.886 (50.738–55.651) | **×1.02** |
+
+Ant single-map draw medians were approximately 15–17 ms across the tested builds. The large reproduced cost was map switching/publication. Maximum Density and Speed now reach the shared renderer when a GPU field provider is available, with populated-field functional checks. GH1/GH2 fixes are installed.
+
+[Full ant/slime tables, method, raw timings, exclusions and deployment records](../research/gpu-performance/evidence/2026-12-10-volume-preview/README.md).
+
 ## Actual-food sensing priority — 2026-09-13
 
 Searching ants in V3 and V4 now prioritise remaining edible food at valid sensor locations over pheromone. They use the existing sensor lookup, with an additional food-value read; no neighbourhood search or GPU pass was added. Without sensed edible food, existing pheromone behaviour remains active. Returning ants and protected post-delivery departure retain their behaviour.

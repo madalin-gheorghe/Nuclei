@@ -25,3 +25,20 @@ Arithmetic means of batch means, in milliseconds per simulation step. Ranges are
 | [static250-million.json](evidence/static250-million.json) | 250³ | slime60 / 1,000,000 | 5 | 71.36 (71.12–71.61) | 71.58 | 45.40 | 22.54 | 3.42 | 0.00 | 0.00 | 0.00 |
 
 Requested preview scale 2 is normalized to 1 by this backend, so the scale-2 run is a repeat control, not a lower-resolution experiment.
+
+
+## Volume preview — 10 December 2026
+
+This viewport study reports medians of completed GPU ms/draw and synchronized field-access wall time.
+
+| Workload, completed GPU ms/draw | Before, median (range) | After, median (range) | Speedup |
+|---|---:|---:|---:|
+| Slime, running | 72.477 (32.893–87.386) | 65.582 (20.662–85.643) | **×1.11** |
+| Slime, paused orbit | 53.873 (50.149–58.630) | 52.886 (50.738–55.651) | **×1.02** |
+
+| Synchronized field-access latency, ms/update | Before | Cache fix | Speedup |
+|---|---:|---:|---:|
+| Paused food → base → food | 61.186 (60.156–62.075) | 0.143 (0.128–0.308) | **×428.33** |
+| Food → base → food following a solver step | 159.286 (156.271–164.178) | 62.187 (61.359–62.815) | **×2.56** |
+
+[Ant tables, raw viewport evidence and cache correctness](evidence/2026-12-10-volume-preview/README.md).

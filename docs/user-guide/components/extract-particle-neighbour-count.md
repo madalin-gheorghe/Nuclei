@@ -4,7 +4,7 @@ Read the neighbor count stored for each particle by the division rule.
 
 **Location:** Nuclei4 → Particles
 
-![Extract Particle Neighbour Count with its connected controls and wires.](../.gitbook/assets/extract-particle-neighbour-count-wired.png)
+![Extract Particle Neighbour Count with its connected controls and wires.](../assets/components/extract-particle-neighbour-count-wired.png)
 
 ## Use it
 

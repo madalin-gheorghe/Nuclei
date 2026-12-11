@@ -15,4 +15,6 @@ dotnet tools/Nuclei.GpuOptimizationProbe/bin/Release/net8.0-windows/Nuclei.GpuOp
 
 Pass `--json` to save evidence. Validation switches are private reflection hooks, not user-facing simulation settings. Runtime checks use .NET 8 to load the net7 backend; net48 is build-checked separately.
 
-Results and limitations: [GPU optimization report](../../docs/performance/gpu-optimization/README.md).
+See the [performance summary](../../docs/performance/README.md#do-the-simulations-still-behave-correctly)
+for the published correctness evidence and its limits. The detailed probe report
+is a local artifact at `docs/performance/gpu-optimization/README.md`, when available.

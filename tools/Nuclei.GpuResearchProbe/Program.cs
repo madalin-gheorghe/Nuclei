@@ -23,7 +23,7 @@ internal static class Program
     {
         try
         {
-            string directory = Path.GetFullPath(Option(args, "--nuclei-output") ?? "Nuclei-v4/Nuclei4/bin/Release/net7.0-windows");
+            string directory = Path.GetFullPath(Option(args, "--nuclei-output") ?? "src/v4/Nuclei4/bin/Release/net7.0-windows");
             IntroProfile = args.Contains("--intro-profile");
             ParticlePreview = args.Contains("--particle-preview");
             DynamicScan = args.Contains("--dynamic-scan");

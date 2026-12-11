@@ -4,7 +4,7 @@ Choose whether particles wrap around the field boundaries.
 
 **Location:** Nuclei4 → Environment
 
-![Voxel Wrap Settings with its connected controls and wires.](../.gitbook/assets/voxel-wrap-settings-wired.png)
+![Voxel Wrap Settings with its connected controls and wires.](../assets/components/voxel-wrap-settings-wired.png)
 
 ## Use it
 

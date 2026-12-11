@@ -29,11 +29,11 @@ namespace Nuclei.DefinitionValidationHost.NetFx
 
         public static int Run(string[] args)
         {
-            Definitions = RepositoryOption(args, "--definitions", "Nuclei Definitions", "v4_updated");
+            Definitions = RepositoryOption(args, "--definitions", "examples", "v4_updated");
             V4Gha = RepositoryOption(
                 args,
                 "--v4-gha",
-                "Nuclei-v4",
+                "src/v4",
                 "Nuclei4",
                 "bin",
                 "Release",
