@@ -29,6 +29,12 @@ def rect(bounds):
     return [float(v) for v in (bounds.X, bounds.Y, bounds.Width, bounds.Height)]
 
 
+def capture_progress(message):
+    root = os.environ.get('NUCLEI_INTERFACE_ROOT')
+    if root and os.environ.get('NUCLEI_CAPTURE_REQUEST'):
+        System.IO.File.AppendAllText(os.path.join(root, 'progress.txt'), '\n' + message)
+
+
 class Canvas(object):
     def __init__(self, path):
         self.gh2 = path.lower().endswith('.ghz')
@@ -44,12 +50,16 @@ class Canvas(object):
             self.editor.Documents.Push(self.doc,None)
             self.canvas = self.editor.Canvas
         else:
+            capture_progress('GH1: disabling solutions')
             GH_Document.EnableSolutions = False
+            capture_progress('GH1: creating document')
             self.doc = GH_Document()
             self.doc.Enabled = False
+            capture_progress('GH1: reading archive')
             archive = GH_Archive()
             if not archive.ReadFromFile(path) or not archive.ExtractObject(self.doc,'Definition'):
                 raise ValueError('GH1 could not open ' + path)
+            capture_progress('GH1: creating canvas')
             self.canvas = GH_Canvas()
             self.canvas.Size = Size(1000,650)
             self.canvas.Document = self.doc
@@ -58,7 +68,9 @@ class Canvas(object):
             if projection and projection.ItemExists('Zoom') and projection.ItemExists('Target'):
                 self.canvas.Viewport.Zoom = projection.GetSingle('Zoom')
                 self.canvas.Viewport.Target = projection.GetDrawingPoint('Target')
+            capture_progress('GH1: refreshing native attributes')
         self.refresh()
+        capture_progress('GH1: canvas ready')
 
     def close(self):
         if self.gh2:

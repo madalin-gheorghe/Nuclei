@@ -1,12 +1,12 @@
 [CmdletBinding()]
-param([int[]]$Numbers = (10..18), [switch]$OpenReview, [string]$FromBatch)
+param([int[]]$Numbers = (10,11,14,15,16,17,18), [switch]$OpenReview, [string]$FromBatch, [string]$PluginDirectory)
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path "$PSScriptRoot/../..").Path
 $stamp = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8)
-$out = Join-Path $repo "reviews/GH2-layouts/Batch_$stamp"
+$out = Join-Path $repo ".local-work/gh2-validation/reviews/Batch_$stamp"
 $work = Join-Path $repo ".local-work/gh2-validation/batch-$stamp"
 $jobs = @(foreach ($number in ($Numbers | Sort-Object -Unique)) {
-    $files = @(Get-ChildItem "$repo/reviews/GH2-layouts/Current_Definitions" -File -Filter ('{0:00}_*.ghz' -f $number))
+    $files = @(Get-ChildItem "$repo/examples/v4/gh2" -File -Filter ('{0:00}_*.ghz' -f $number))
     if ($files.Count -ne 1) { throw "Expected one GH2 source for example $number" }
     $file = $files[0]
     if ($FromBatch) { $file=Get-Item -LiteralPath (Join-Path (Join-Path $FromBatch $file.BaseName) $file.Name) }
@@ -22,7 +22,7 @@ $watch = [Diagnostics.Stopwatch]::StartNew()
 $launchError = $null
 try {
     $env:NUCLEI_LAYOUT_REQUEST = $manifest
-    & "$PSScriptRoot/../Nuclei.Gh2Validation/RunInterfaceReview.ps1" -Mode definitionlayout -PluginDirectory "$env:LOCALAPPDATA/Nuclei/Grasshopper2" -TimeoutSeconds (180+120*$jobs.Count)
+    & "$PSScriptRoot/../Nuclei.Gh2Validation/RunInterfaceReview.ps1" -Mode definitionlayout -PluginDirectory $PluginDirectory -TimeoutSeconds (180+120*$jobs.Count)
 } catch {
     $launchError = $_
 } finally { $env:NUCLEI_LAYOUT_REQUEST = $previous }

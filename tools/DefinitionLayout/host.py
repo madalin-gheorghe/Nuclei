@@ -21,6 +21,7 @@ def write(path, data):
     def text_safe(value):
         if isinstance(value, str):
             try: return value.decode('utf-8')
+            except UnicodeEncodeError: return value
             except UnicodeDecodeError: return value.decode('windows-1252')
         if isinstance(value, list): return [text_safe(item) for item in value]
         if isinstance(value, tuple): return [text_safe(item) for item in value]
@@ -234,7 +235,11 @@ def configure(c, reference, source_previews, applied):
         elif kind(obj) in CONTROL_TYPES:
             if oid in labels and c.label(obj).strip().lower() in ('','num','list','slider','toggle','col','number slider','value list','boolean toggle','colour swatch'):
                 c.rename(obj,' / '.join(distinct(labels[oid])))
-        if kind(obj)=='ValueListObject': obj.Mode = ValueListMode.ShowAll
+        if kind(obj)=='ValueListObject':
+            if sum(selected for _,_,selected in list_entries(obj)) == 1:
+                obj.Mode = ValueListMode.ShowAll
+            else:
+                applied.setdefault('retained_list_modes',{})[oid] = str(obj.Mode)
         if kind(obj)=='GH_ValueList': obj.ListMode = GH_ValueListMode.CheckList
     c.refresh()
     for attempt in range(2):
@@ -492,6 +497,7 @@ def main():
         progress('Saved copy')
         if c.gh2:
             retain_assets(source,destination)
+            retain_gh2_saved_options(source,destination)
             before,assets = gh2_content(source,applied)
             after,saved_assets = gh2_content(destination,applied)
             diff = [oid for oid in set(before)|set(after) if before.get(oid)!=after.get(oid)]
@@ -512,6 +518,10 @@ def main():
                 visible = str(obj.Display)=='Visible' if c.gh2 else not obj.Hidden
                 if visible!=(c.id(obj) in preview_ids): raise ValueError('Preview state differs: '+c.name(obj))
             if kind(obj) in ('GH_ValueList','ValueListObject'):
+                retained = applied.get('retained_list_modes',{}).get(c.id(obj))
+                if retained is not None:
+                    if str(obj.Mode) != retained: raise ValueError('Saved value list mode changed')
+                    continue
                 expanded=(obj.Mode==ValueListMode.ShowAll) if c.gh2 else (obj.ListMode==GH_ValueListMode.CheckList)
                 if not expanded:raise ValueError('Value list display mode did not persist')
         box = all_bounds(c)
@@ -570,7 +580,7 @@ def main():
 try:
     progress('Loading document adapters')
     from native import *
-    from preservation import retain_assets, gh2_content
+    from preservation import retain_assets, retain_gh2_saved_options, gh2_content
     from arrange import arrange_groups
     from workflow import measurements,align_upper_solver
     CONTROL_TYPES = ('GH_NumberSlider','NumberSliderObject','ToggleObject','GH_BooleanToggle','ValueListObject','GH_ValueList','ColourSwatchObject','GH_ColourSwatch')

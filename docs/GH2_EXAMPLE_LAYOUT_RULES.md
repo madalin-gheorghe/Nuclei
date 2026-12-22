@@ -1,6 +1,6 @@
 # GH2 example layout rules
 
-Current user-approved rules, updated 3 December 2026 with preview-state and opening-view requirements. Use the user's edited `reviews/GH2-layouts/02_Transport_Networks_Layout_Review/02_Minimizing Transport Networks Simple.Compact.ghz` and subsequent approved reviews as references. Keep an untouched baseline before applying these rules elsewhere.
+Current user-approved rules, updated 3 December 2026 with preview-state and opening-view requirements. Use the saved examples under `examples/v4/gh2/` as references. The user's original edited Compact reference is retained locally under `.local-work/retired-gh2-layouts/02_Transport_Networks_Layout_Review/`. Keep an untouched baseline before applying these rules elsewhere.
 
 ## Connections and spacing
 
