@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net7.0-windows</TargetFramework><AssemblyName>Nuclei5.Display.D3D11</AssemblyName><AssemblyVersion>5.0.0.0</AssemblyVersion></PropertyGroup>
+  <ItemGroup><Reference Include="../references/Nuclei5.Core.dll;../references/Nuclei5.Display.Abstractions.dll;../references/Vortice*.dll;../references/SharpGen*.dll" Private="false"/><Reference Include="RhinoCommon" HintPath="$(USERPROFILE)\.nuget\packages\rhinocommon\8.0.23304.9001\lib\net48\RhinoCommon.dll" Private="false"/><EmbeddedResource Include="../shaders/*.cso" Exclude="../shaders/DensityPreviewSoftHoney96.cso;../shaders/DensityPreviewRefinedHoney96.cso" LogicalName="Nuclei5.GpuShaders.%(Filename)%(Extension)" /></ItemGroup>
+</Project>

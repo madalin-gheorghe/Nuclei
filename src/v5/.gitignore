@@ -1,0 +1,17 @@
+# Development branch retains source, icons and manifests only.
+**/bin/
+**/obj/
+*.gha
+*.dll
+*.pdb
+*.cso
+*.exe
+*.yak
+*.rdc
+*.dmp
+*.zip
+*.gh
+*.ghx
+*.ghbak
+*.3dm
+*.user

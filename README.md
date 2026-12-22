@@ -11,6 +11,12 @@ For Rhino 9 on Windows in modern .NET mode, install **Nuclei4 4.2.2** for Grassh
 **Tutorial:** [Biomorphic Networks V3.0](https://www.youtube.com/watch?v=Hl2Dd9yihHw\&t=7424s) — an older version, but the same principles apply.
 
 
+## Nuclei 5 development snapshot
+
+This branch preserves work in progress for Grasshopper 1 on Windows. The [simulation source](src/v5) includes live particle and reaction–diffusion controls, a shared voxel grid and two-way field recipes through Brain. The [renderer changes](src/v5/preview) add opaque and translucent volume modes, viewport color correction and more stable floor shadows.
+
+The installation instructions above apply to V4. V5 has no public package in this snapshot. Document opening remains under investigation and the new renderer still needs full qualification.
+
 ## User documentation
 
 The [Nuclei V4 GitBook Guide](https://nuclei.gitbook.io/docs/) includes installation instructions, reviewed slime and ant walkthroughs, core concepts, a 40-component reference, and a visual gallery of 18 downloadable examples. Component pages document inputs, outputs, Value List choices, and troubleshooting, with a collapsed machine-readable JSON reference. Optimized screenshots show connected wires and aligned controls; full definition diagrams preserve the original Grasshopper layouts.
