@@ -8,3 +8,4 @@
 - Use clear, commit-specific descriptions for committed files and folders.
 - Do not store credentials, API keys, or private account information in the repository.
 - Run relevant verification before claiming a code, packaging, or documentation change is complete.
+- Before V5 work, read [the internal baseline and continuation guide](src/v5/BASELINE.md). Preserve the frozen package and keep new test results separate.

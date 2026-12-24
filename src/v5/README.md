@@ -2,6 +2,8 @@
 
 This development branch keeps the simulation and the latest volume preview together. It targets Rhino 9 on Windows in modern .NET mode. There is no public V5 installer or binary here.
 
+Read the [frozen internal baseline and continuation guide](BASELINE.md) before starting new work.
+
 ## Build from this checkout
 
 From the repository root in PowerShell 7, with the .NET 8 SDK selected by the root `global.json`, run
