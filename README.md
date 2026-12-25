@@ -1,5 +1,9 @@
 # Nuclei
 
+## Nuclei 5 development branch
+
+This branch includes the Grasshopper 1 Brain solver, reaction–diffusion, slime and ant coupling, the Direct3D volume preview, and an experimental Grasshopper 2 adapter. Start with the [V5 build guide](src/v5/README.md) and [validation summary](src/v5/BASELINE.md). No V5 release binaries are distributed here. The installation instructions below apply to earlier releases.
+
 Nuclei is a generative-design plugin for Grasshopper that combines behavior-based particle simulations with highly customizable voxel environments. Inspired by slime-mold transport networks and ant foraging systems, it allows particles to respond to spatial fields, producing branching networks, evolving patterns, and volumetric structures.
 
 **Development:** Madalin Gheorghe · [LinkedIn](https://www.linkedin.com/in/madalin-gheorghe-5026884a/) · [Instagram](https://www.instagram.com/madalin_gheorghe/)

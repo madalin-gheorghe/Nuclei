@@ -1,8 +1,10 @@
-# Nuclei 5 for Grasshopper 1
+# Nuclei 5 development source
 
 This development branch keeps the simulation and the latest volume preview together. It targets Rhino 9 on Windows in modern .NET mode. There is no public V5 installer or binary here.
 
-Read the [frozen internal baseline and continuation guide](BASELINE.md) before starting new work.
+Read the [GH1 validation summary](BASELINE.md). The [experimental GH2 build](Nuclei5.GH2/README.md) has separate outputs and shares the simulation projects.
+
+Use Windows x64, Rhino 9, Windows PowerShell, PowerShell 7.4+, .NET SDK 8.0.418 and access to the NuGet packages referenced in the projects. Run from a fresh checkout. To build offline, supply a populated local NuGet feed with `-RestoreSource` to the GH1 script or `-p:RestoreSources=...` to dotnet build. Restore warnings NU1701 indicate compatibility fallback for older host packages. A successful build alone does not establish Rhino compatibility.
 
 ## Build from this checkout
 
