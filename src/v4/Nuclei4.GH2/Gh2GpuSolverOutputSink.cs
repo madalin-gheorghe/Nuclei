@@ -116,9 +116,9 @@ namespace Nuclei4.GH2
             VoxelDynamicData existing = voxelField.Dynamic;
             voxelField.UpdateDynamicFields(
                 view.HasSlime ? view.Density : existing != null ? existing.Density : null,
-                view.HasAnt ? view.AntFood : existing != null ? existing.AntFoodPheromone : null,
+                view.HasAnt ? view.FoodPheromone : existing != null ? existing.AntFoodPheromone : null,
                 view.HasAnt ? view.AntBase : existing != null ? existing.AntBasePheromone : null,
-                view.HasAnt ? view.RemainingFood : existing != null ? existing.RemainingFood : null);
+                view.Food ?? existing?.Food);
         }
 
         public bool ApplyParticles(

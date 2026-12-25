@@ -56,7 +56,6 @@ namespace Nuclei4
 
         protected override void SolveInstance(IGH_DataAccess DA)
         {
-            VoxelFoodValueList.EnsureSeparateFoodChoices(this, 1);
 
             int valueIndex = 0;
             double diffuse = 0.25;
@@ -141,7 +140,7 @@ namespace Nuclei4
                 }
             }
 
-            VoxelGridData outputData = data.WithScalarMapValues(valueIndex, current);
+            VoxelGridData outputData = data.WithScalarMapValues(valueIndex, current, transform: true);
             DA.SetData(0, inputField.WithData(outputData));
         }
 

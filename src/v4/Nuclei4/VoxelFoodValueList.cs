@@ -10,20 +10,29 @@ namespace Nuclei4
     /// </summary>
     internal static class VoxelFoodValueList
     {
-        public static void EnsureSeparateFoodChoices(GH_Component component, int inputIndex)
+        public static void EnsureFoodChoice(GH_Component component, int inputIndex)
         {
             if (component == null || component.Params == null || component.Params.Input == null
-                || inputIndex < 0 || inputIndex >= component.Params.Input.Count
-                || component.Params.Input[inputIndex].SourceCount != 1)
+                || inputIndex < 0 || inputIndex >= component.Params.Input.Count)
             {
                 return;
             }
 
-            GH_ValueList valueList = component.Params.Input[inputIndex].Sources[0] as GH_ValueList;
-            if (valueList == null) return;
+            foreach (GH_ValueList valueList in component.Params.Input[inputIndex].Sources.OfType<GH_ValueList>())
+                MigrateItems(valueList);
+        }
 
+        static void MigrateItems(GH_ValueList valueList)
+        {
             GH_ValueListItem food = valueList.ListItems.FirstOrDefault(item => item.Expression == "6");
             GH_ValueListItem antFood = valueList.ListItems.FirstOrDefault(item => item.Expression == "13");
+            if (antFood != null && antFood.Selected && (food == null || !food.Selected))
+            {
+                antFood.Name = "Food";
+                if (food != null) valueList.ListItems.Remove(food);
+                return;
+            }
+
             if (food != null)
             {
                 food.Name = "Food";

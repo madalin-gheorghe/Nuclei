@@ -9,7 +9,6 @@
         public const int SensorAngle = 4;
         public const int RotationAngle = 5;
         public const int Food = 6;
-        public const int SlimeFood = Food;
         public const int SlimeChemoattractants = 7;
         public const int AntFoodPheromones = 8;
         public const int AntBasePheromones = 9;
@@ -40,10 +39,7 @@
         }
 
         /// <summary>
-        /// True when the field can use the shared GPU preview atlas. Ant Food
-        /// reuses its existing alpha channel in the combined atlas, so standalone
-        /// and combined previews render the same live remaining-food values.
-        /// Shared Food uses the atlas alpha channel for its live remaining quantity.
+        /// True when the field can use the shared GPU preview atlas. Food uses its alpha channel.
         /// </summary>
         public static bool HasGpuDensityTexture(int valueIndex)
         {
@@ -62,7 +58,7 @@
 
         public static bool HasFoodOverlay(int valueIndex)
         {
-            return valueIndex == Food;
+            return SourceField(valueIndex) == Food;
         }
 
         public static bool IsGpuSupported(int valueIndex)
@@ -72,7 +68,7 @@
 
         public static int SourceField(int valueIndex)
         {
-            if (valueIndex == Food) return AntFood;
+            if (valueIndex == AntFood) return Food;
             return valueIndex == SlimeChemoattractantsV2 ? SlimeChemoattractants : valueIndex;
         }
     }

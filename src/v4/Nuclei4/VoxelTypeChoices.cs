@@ -9,13 +9,14 @@ namespace Nuclei4
         internal static void Ensure(Grasshopper.Kernel.GH_Component component, int maximumValue, float offsetX = 250)
         {
             var document = component.OnPingDocument();
+            VoxelFoodValueList.EnsureFoodChoice(component, 1);
             if (component.Params.Input[1].SourceCount != 0 || document == null || component.Attributes == null) return;
             var list = new GH_ValueList { ListMode = GH_ValueListMode.DropDown };
             list.CreateAttributes();
             list.Attributes.Pivot = new System.Drawing.PointF(component.Attributes.Pivot.X - offsetX, component.Attributes.Pivot.Y - 31);
             list.ListItems.Clear();
             var items = Create();
-            items.RemoveAll(item => int.Parse(item.Expression) > maximumValue && item.Expression != "13");
+            items.RemoveAll(item => int.Parse(item.Expression) > maximumValue);
             list.ListItems.AddRange(items);
             SelectStoredValue(component, 1, list);
             document.AddObject(list, false);
@@ -32,6 +33,11 @@ namespace Nuclei4
                 {
                     var integer = value as Grasshopper.Kernel.Types.GH_Integer;
                     if (integer == null) continue;
+                    if (integer.Value == VoxelPreviewField.AntFood)
+                    {
+                        int food = list.ListItems.FindIndex(item => item.Expression == "6");
+                        if (food >= 0) list.ListItems[food] = new GH_ValueListItem("Food", "13");
+                    }
                     string expression = integer.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
                     int index = list.ListItems.FindIndex(item => item.Expression == expression);
                     if (index >= 0) selected = index;

@@ -14,8 +14,7 @@ namespace Nuclei4
         SensorDistance = 3,
         SensorAngle = 4,
         RotationAngle = 5,
-        Food = 6,
-        AntFood = 13
+        Food = 6
     }
 
     internal sealed class VoxelScalarMap
@@ -135,7 +134,7 @@ namespace Nuclei4
         public VoxelScalarMap SensorAngle = new VoxelScalarMap(-1);
         public VoxelScalarMap RotationAngle = new VoxelScalarMap(-1);
         public VoxelScalarMap Food = new VoxelScalarMap(-1);
-        public VoxelScalarMap AntFood = new VoxelScalarMap(-1);
+        internal bool HasLegacyFoodInput { get; set; }
         // Packed XYZ. Frequency is kept separately so a uniform frequency remains
         // one scalar instead of adding a fourth value to every voxel.
         public float[] VectorData;
@@ -210,7 +209,6 @@ namespace Nuclei4
             float[] sensorAngle = null;
             float[] rotationAngle = null;
             float[] food = null;
-            float[] antFood = null;
             float[] vectorData = null;
             int[] vectorFrequencies = null;
 
@@ -238,7 +236,6 @@ namespace Nuclei4
                         CaptureNonDefault(ref sensorAngle, count, flatIndex, voxel.sensorAngleMultiplier, -1);
                         CaptureNonDefault(ref rotationAngle, count, flatIndex, voxel.rotationAngleMultiplier, -1);
                         CaptureNonDefault(ref food, count, flatIndex, voxel.food, -1);
-                        CaptureNonDefault(ref antFood, count, flatIndex, voxel.antFood, -1);
 
                         if (voxel.voxelVector.Length > 0)
                         {
@@ -283,7 +280,6 @@ namespace Nuclei4
             data.SensorAngle = new VoxelScalarMap(-1, sensorAngle);
             data.RotationAngle = new VoxelScalarMap(-1, rotationAngle);
             data.Food = new VoxelScalarMap(-1, food);
-            data.AntFood = new VoxelScalarMap(-1, antFood);
             data.VectorData = vectorData;
             data.VectorFrequency = new VoxelFrequencyMap(3, vectorFrequencies);
             return data;
@@ -297,7 +293,7 @@ namespace Nuclei4
                 return result;
             }
 
-            VoxelScalarField field = (VoxelScalarField)fieldIndex;
+            VoxelScalarField field = (VoxelScalarField)VoxelPreviewField.SourceField(fieldIndex);
             if (values.Count == Count)
             {
                 float firstValue = (float)AdjustScalarValue(field, values[0]);
@@ -313,7 +309,7 @@ namespace Nuclei4
 
                 if (uniform)
                 {
-                    result.SetMap(field, new VoxelScalarMap(firstValue));
+                    result.SetInputMap(fieldIndex, field, new VoxelScalarMap(firstValue));
                     return result;
                 }
 
@@ -325,7 +321,7 @@ namespace Nuclei4
                     mapValues[flatIndex] = (float)AdjustScalarValue(field, values[flatIndex]);
                 }
 
-                result.SetMap(field, new VoxelScalarMap(inherited.DefaultValue, mapValues));
+                result.SetInputMap(fieldIndex, field, new VoxelScalarMap(inherited.DefaultValue, mapValues));
             }
             else if (values.Count == ActiveCount)
             {
@@ -338,22 +334,24 @@ namespace Nuclei4
                     mapValues[flatIndex] = (float)AdjustScalarValue(field, values[ordinal]);
                 }
 
-                result.SetMap(field, new VoxelScalarMap(inherited.DefaultValue, mapValues));
+                result.SetInputMap(fieldIndex, field, new VoxelScalarMap(inherited.DefaultValue, mapValues));
             }
             else if (values.Count == 1)
             {
-                result.SetMap(field, new VoxelScalarMap(AdjustScalarValue(field, values[0])));
+                result.SetInputMap(fieldIndex, field, new VoxelScalarMap(AdjustScalarValue(field, values[0])));
             }
 
             return result;
         }
 
-        public VoxelGridData WithScalarMapValues(int fieldIndex, float[] values)
+        public VoxelGridData WithScalarMapValues(int fieldIndex, float[] values, bool transform = false)
         {
-            VoxelScalarField field = (VoxelScalarField)fieldIndex;
+            VoxelScalarField field = (VoxelScalarField)VoxelPreviewField.SourceField(fieldIndex);
             VoxelScalarMap inherited = GetMap(field);
             VoxelGridData result = CloneSharedMaps();
-            result.SetMap(field, new VoxelScalarMap(inherited.DefaultValue, values));
+            var map = new VoxelScalarMap(inherited.DefaultValue, values);
+            if (transform) result.SetMap(field, map);
+            else result.SetInputMap(fieldIndex, field, map);
             return result;
         }
 
@@ -402,7 +400,7 @@ namespace Nuclei4
             result.SensorAngle = SensorAngle;
             result.RotationAngle = RotationAngle;
             result.Food = Food;
-            result.AntFood = AntFood;
+            result.HasLegacyFoodInput = HasLegacyFoodInput;
             result.VectorData = VectorData;
             result.VectorDefaultX = VectorDefaultX;
             result.VectorDefaultY = VectorDefaultY;
@@ -443,7 +441,7 @@ namespace Nuclei4
             result.SensorAngle = SensorAngle;
             result.RotationAngle = RotationAngle;
             result.Food = Food;
-            result.AntFood = AntFood;
+            result.HasLegacyFoodInput = HasLegacyFoodInput;
             result.VectorData = VectorData;
             result.VectorDefaultX = VectorDefaultX;
             result.VectorDefaultY = VectorDefaultY;
@@ -558,7 +556,6 @@ namespace Nuclei4
             voxel.sensorAngleMultiplier = SensorAngle.Get(flatIndex);
             voxel.rotationAngleMultiplier = RotationAngle.Get(flatIndex);
             voxel.food = Food.Get(flatIndex);
-            voxel.antFood = AntFood.Get(flatIndex);
 
             voxel.voxelVector = GetVectorValue(flatIndex);
             voxel.vectorField = voxel.voxelVector.Length > 0;
@@ -587,9 +584,9 @@ namespace Nuclei4
                 case 3: return SensorDistance.Get(flatIndex);
                 case 4: return SensorAngle.Get(flatIndex);
                 case 5: return RotationAngle.Get(flatIndex);
-                case 6: return Math.Max(Food.Get(flatIndex), AntFood.Get(flatIndex));
+                case VoxelPreviewField.Food:
+                case VoxelPreviewField.AntFood: return Food.Get(flatIndex);
                 case 7: return Density.Get(flatIndex);
-                case 13: return Math.Max(Food.Get(flatIndex), AntFood.Get(flatIndex));
                 default: return 0;
             }
         }
@@ -661,7 +658,6 @@ namespace Nuclei4
                 hash = HashDouble(hash, SensorAngle.Get(flatIndex));
                 hash = HashDouble(hash, RotationAngle.Get(flatIndex));
                 hash = HashDouble(hash, Food.Get(flatIndex));
-                hash = HashDouble(hash, AntFood.Get(flatIndex));
 
                 Vector3d vector = GetVectorValue(flatIndex);
                 hash = HashDouble(hash, vector.X);
@@ -876,7 +872,7 @@ namespace Nuclei4
             result.SensorAngle = SensorAngle;
             result.RotationAngle = RotationAngle;
             result.Food = Food;
-            result.AntFood = AntFood;
+            result.HasLegacyFoodInput = HasLegacyFoodInput;
             result.VectorData = VectorData;
             result.VectorDefaultX = VectorDefaultX;
             result.VectorDefaultY = VectorDefaultY;
@@ -966,9 +962,30 @@ namespace Nuclei4
                 case VoxelScalarField.SensorAngle: return SensorAngle;
                 case VoxelScalarField.RotationAngle: return RotationAngle;
                 case VoxelScalarField.Food: return Food;
-                case VoxelScalarField.AntFood: return AntFood;
                 default: return Speed;
             }
+        }
+
+        void SetInputMap(int fieldIndex, VoxelScalarField field, VoxelScalarMap map)
+        {
+            if (field == VoxelScalarField.Food)
+            {
+                // Preserve either order of the two saved input indices without storing a second map.
+                bool legacyInput = fieldIndex == VoxelPreviewField.AntFood;
+                if (legacyInput || HasLegacyFoodInput)
+                {
+                    double defaultValue = Math.Max(Food.DefaultValue, map.DefaultValue);
+                    float[] merged = Food.Values != null || map.Values != null ? new float[Count] : null;
+                    if (merged != null)
+                    {
+                        for (int i = 0; i < merged.Length; i++)
+                            merged[i] = Math.Max(Food.GetSingle(i), map.GetSingle(i));
+                    }
+                    map = new VoxelScalarMap(defaultValue, merged);
+                }
+                HasLegacyFoodInput = legacyInput;
+            }
+            SetMap(field, map);
         }
 
         void SetMap(VoxelScalarField field, VoxelScalarMap map)
@@ -995,9 +1012,6 @@ namespace Nuclei4
                     break;
                 case VoxelScalarField.Food:
                     Food = map;
-                    break;
-                case VoxelScalarField.AntFood:
-                    AntFood = map;
                     break;
             }
         }

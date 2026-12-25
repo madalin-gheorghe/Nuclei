@@ -311,13 +311,13 @@ namespace Nuclei4
         {
             // Runs even when required Voxels data is missing. Waiting until here
             // also preserves wires restored after AddedToDocument during load/paste.
+            VoxelFoodValueList.EnsureFoodChoice(this, 1);
             EnsureTypeValueList();
             EnsureMethodValueList();
         }
 
         void EnsureTypeValueList()
         {
-            VoxelFoodValueList.EnsureSeparateFoodChoices(this, 1);
             if (Params.Input[1].SourceCount != 0 || OnPingDocument() == null || Attributes == null) return;
             var list = new GH_ValueList { ListMode = GH_ValueListMode.DropDown };
             list.CreateAttributes();

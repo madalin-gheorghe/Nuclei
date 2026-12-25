@@ -47,10 +47,6 @@ namespace Nuclei4.GH2
         VoxelScalarMap obstacleMaximumDensity;
         double obstaclePlanarOffset;
         VoxelFoodPreview foodPreview;
-        VoxelGridData foodData;
-        VoxelScalarMap foodSources;
-        double foodPlanarOffset;
-        bool foodPreviewGpuStatic;
         readonly Dictionary<int, Gh2VoxelPreviewComponent> extraLayers = new Dictionary<int, Gh2VoxelPreviewComponent>();
         readonly List<int> orderedExtraLayers = new List<int>();
         readonly bool isInternalLayer;
@@ -80,6 +76,7 @@ namespace Nuclei4.GH2
 
         public Gh2VoxelPreviewComponent(IReader reader) : base(Gh2VoxelPreviewArchiveUpgrade.Prepare(reader))
         {
+            Gh2VoxelTypeChoices.MigratePresets(this);
             Gh2PlanarPreviewLayers.EnsureEnabled();
             DocumentChanged += OnDocumentChanged;
             DisplayChanged += OnDisplayChanged;
@@ -115,7 +112,7 @@ namespace Nuclei4.GH2
 
         protected override void Process(IDataAccess access)
         {
-            EnsureTypeValueListCanPickMultiple();
+            Gh2VoxelTypeChoices.MigrateList(this, multiple: true);
             VoxelField field = Gh2DataAccess.GetVoxelField(access, 0, Globals.voxelSize);
             int[] selected = Gh2DataAccess.GetTreeItems<int>(access, 1);
             // A disconnected Type input keeps its default. An explicitly empty
@@ -157,17 +154,6 @@ namespace Nuclei4.GH2
                 || orderedExtraLayers.Any(index => extraLayers[index].gpuFrame != null
                     && extraLayers[index].gpuFrame.IsValid && extraLayers[index].gpuFrame.VolumeMode))
                 Gh2GpuVoxelPreviewProviders.Mark3dPreview(field);
-        }
-
-        void EnsureTypeValueListCanPickMultiple()
-        {
-            if (Document == null) return;
-            var input = Parameters.Inputs.ElementAt(1);
-            if (input.Inputs.Count != 1) return;
-            var source = Document.Objects.FindParameter(input.Inputs[0]);
-            if (source is Grasshopper2.Parameters.Special.ValueListObject list
-                && list.Mode != Grasshopper2.Parameters.Special.ValueListMode.PickAll)
-                list.Mode = Grasshopper2.Parameters.Special.ValueListMode.PickAll;
         }
 
         void ProcessLayer(IDataAccess access, VoxelField field, int valueIndex,
@@ -386,32 +372,10 @@ namespace Nuclei4.GH2
                 obstacleMaximumDensity = null;
             }
 
-            if (!gpuPreview && VoxelPreviewField.HasFoodOverlay(valueIndex))
-            {
-                if (!ReferenceEquals(foodData, field.Data)
-                    || !ReferenceEquals(foodSources, field.Data.Food)
-                    || foodPlanarOffset != planarOffset
-                    || !gpuPreview
-                    || !foodPreviewGpuStatic)
-                {
-                    foodPreview?.Dispose();
-                    foodPreview = new VoxelFoodPreview(field.Data, planarOffset, index => gpuPreview
-                        ? field.Data.Food.Get(index)
-                        : Math.Max(field.Data.Food.Get(index), field.GetScalarValue(VoxelPreviewField.AntFood, index)));
-                    foodData = field.Data;
-                    foodSources = field.Data.Food;
-                    foodPlanarOffset = planarOffset;
-                    foodPreviewGpuStatic = gpuPreview;
-                }
-            }
-            else
-            {
-                foodPreview?.Dispose();
-                foodPreview = null;
-                foodData = null;
-                foodSources = null;
-                foodPreviewGpuStatic = false;
-            }
+            foodPreview?.Dispose();
+            foodPreview = !gpuPreview && VoxelPreviewField.HasFoodOverlay(valueIndex)
+                ? new VoxelFoodPreview(field.Data, planarOffset, index => field.GetScalarValue(VoxelPreviewField.Food, index))
+                : null;
         }
 
         void ApplyV4Style(GpuDensityFieldPreviewFrame frame, int currentValueIndex, double minimum, double maximum, Color color)
@@ -880,10 +844,6 @@ namespace Nuclei4.GH2
             obstaclePlanarOffset = 0;
             foodPreview?.Dispose();
             foodPreview = null;
-            foodData = null;
-            foodSources = null;
-            foodPlanarOffset = 0;
-            foodPreviewGpuStatic = false;
             GpuDensityFieldD3DRenderer.Unregister(RendererId);
         }
 

@@ -21,12 +21,14 @@ namespace Nuclei4.GH2
 
         public Gh2DefineVoxelValues()
             : base(new Nomen("Define Voxel Values", "Define Voxel Values", "Nuclei", "Environment")) { }
-        public Gh2DefineVoxelValues(IReader reader) : base(reader) { }
+        public Gh2DefineVoxelValues(IReader reader) : base(reader) {
+            Gh2VoxelTypeChoices.MigratePresets(this);
+        }
 
         protected override void AddInputs(InputAdder adder)
         {
             adder.AddGeneric("Voxels", "voxels", "Input voxel field.", Access.Item);
-            adder.AddInteger("Type", "type", "V4 authored field index: 0–6, with Food at 6.", Gh2Input.Integer(0), Access.Item, Requirement.MustExist);
+            Gh2VoxelTypeChoices.AddPresets(adder, "V4 authored field index: 0–6, with Food at 6.");
             adder.AddNumber("Multiplier Value", "multiplier", "Values in voxel order, or image-row branches (X by Y for each Z layer).", Access.Tree, Requirement.MustExist);
         }
 
@@ -37,6 +39,7 @@ namespace Nuclei4.GH2
 
         protected override void Process(IDataAccess access)
         {
+            Gh2VoxelTypeChoices.MigrateList(this);
             VoxelField field = Gh2DataAccess.GetVoxelField(access, 0, Globals.voxelSize);
             access.GetItem(1, out int fieldIndex);
             access.GetITree(2, out ITree valueTree);
@@ -120,12 +123,14 @@ namespace Nuclei4.GH2
     {
         public Gh2ExtractVoxelValues()
             : base(new Nomen("Extract Voxel Values", "Extract Voxel Values", "Nuclei", "Environment")) { }
-        public Gh2ExtractVoxelValues(IReader reader) : base(reader) { }
+        public Gh2ExtractVoxelValues(IReader reader) : base(reader) {
+            Gh2VoxelTypeChoices.MigratePresets(this);
+        }
 
         protected override void AddInputs(InputAdder adder)
         {
             adder.AddGeneric("Voxels", "voxels", "Input voxel field.", Access.Item);
-            adder.AddInteger("Type", "type", "V4 value index: 0–9 or 13 (ant food).", Gh2Input.Integer(0), Access.Item, Requirement.MustExist);
+            Gh2VoxelTypeChoices.AddPresets(adder, "V4 value index: 0–9.", includeRuntimeFields: true);
         }
 
         protected override void AddOutputs(OutputAdder adder)
@@ -135,6 +140,7 @@ namespace Nuclei4.GH2
 
         protected override void Process(IDataAccess access)
         {
+            Gh2VoxelTypeChoices.MigrateList(this);
             VoxelField field = Gh2DataAccess.GetVoxelField(access, 0, Globals.voxelSize);
             access.GetItem(1, out int fieldIndex);
             if (field == null) return;

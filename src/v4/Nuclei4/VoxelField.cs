@@ -61,7 +61,7 @@ namespace Nuclei4
                     Density = Dynamic.Density,
                     AntFoodPheromone = Dynamic.AntFoodPheromone,
                     AntBasePheromone = Dynamic.AntBasePheromone,
-                    RemainingFood = Dynamic.RemainingFood
+                    Food = Dynamic.Food
                 };
             }
 
@@ -163,7 +163,7 @@ namespace Nuclei4
             }
         }
 
-        internal void UpdateDynamicFields(float[] density, float[] antFood, float[] antBase, float[] remainingFood)
+        internal void UpdateDynamicFields(float[] density, float[] foodPheromone, float[] basePheromone, float[] food)
         {
             if (Dynamic == null)
             {
@@ -171,9 +171,9 @@ namespace Nuclei4
             }
 
             Dynamic.Density = density;
-            Dynamic.AntFoodPheromone = antFood;
-            Dynamic.AntBasePheromone = antBase;
-            Dynamic.RemainingFood = remainingFood;
+            Dynamic.AntFoodPheromone = foodPheromone;
+            Dynamic.AntBasePheromone = basePheromone;
+            Dynamic.Food = food;
             Dynamic.IncrementVersion();
         }
 
@@ -191,13 +191,13 @@ namespace Nuclei4
             }
 
             if ((fieldIndex == VoxelPreviewField.Food || fieldIndex == VoxelPreviewField.AntFood)
-                && Dynamic != null && Dynamic.RemainingFood != null)
+                && Dynamic != null && Dynamic.Food != null)
             {
-                return Dynamic.RemainingFood[flatIndex];
+                return Dynamic.Food[flatIndex];
             }
 
             if (fieldIndex == VoxelPreviewField.Food || fieldIndex == VoxelPreviewField.AntFood)
-                return Math.Max(Data.Food.Get(flatIndex), Data.AntFood.Get(flatIndex));
+                return Data.Food.Get(flatIndex);
 
             if (fieldIndex == VoxelPreviewField.SlimeChemoattractants)
             {
@@ -243,7 +243,6 @@ namespace Nuclei4
             voxel.towardsFoodPheromone = GetScalarValue(VoxelPreviewField.AntFoodPheromones, flatIndex);
             voxel.towardsBasePheromone = GetScalarValue(VoxelPreviewField.AntBasePheromones, flatIndex);
             voxel.food = GetScalarValue(VoxelPreviewField.Food, flatIndex);
-            voxel.antFood = GetScalarValue(VoxelPreviewField.AntFood, flatIndex);
             if (solverBoundaryMode)
             {
                 voxel.boundary = IsSolverBoundary(flatIndex);
@@ -303,7 +302,7 @@ namespace Nuclei4
         public float[] Density;
         public float[] AntFoodPheromone;
         public float[] AntBasePheromone;
-        public float[] RemainingFood;
+        public float[] Food;
         int version;
 
         public int Version { get { return Volatile.Read(ref version); } }

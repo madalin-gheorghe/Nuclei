@@ -40,6 +40,7 @@ namespace Nuclei4.GH2
 
         public Gh2VoxelImageMapper(IReader reader) : base(reader)
         {
+            Gh2VoxelTypeChoices.MigratePresets(this);
             DocumentChanged += OnDocumentChanged;
             RestoreImage(reader);
         }
@@ -47,7 +48,7 @@ namespace Nuclei4.GH2
         protected override void AddInputs(InputAdder adder)
         {
             adder.AddGeneric("Voxels", "voxels", "A 2D voxel field in XY, XZ or YZ.", Access.Item);
-            adder.AddInteger("Type", "type", "V4 value index: 0–6 or 13 (ant food).", Gh2Input.Integer(0), Access.Item, Requirement.MustExist);
+            Gh2VoxelTypeChoices.AddPresets(adder, "V4 value index: 0–6.");
             adder.AddNumber("Target Start", "targetStart", "Value assigned to black; may exceed Target End to reverse the mapping.", Gh2Input.Number(0), Access.Item, Requirement.MustExist);
             adder.AddNumber("Target End", "targetEnd", "Value assigned to white. Equal endpoints create a constant map.", Gh2Input.Number(1), Access.Item, Requirement.MustExist);
         }
@@ -57,6 +58,7 @@ namespace Nuclei4.GH2
 
         protected override void Process(IDataAccess access)
         {
+            Gh2VoxelTypeChoices.MigrateList(this);
             Label = string.Empty;
             VoxelField field = Gh2DataAccess.GetVoxelField(access, 0, Globals.voxelSize);
             access.GetItem(1, out int type);
@@ -81,10 +83,10 @@ namespace Nuclei4.GH2
                 access.AddWarning("Voxel field is empty", "Provide at least one active voxel.");
                 return;
             }
-            if ((type < 0 || type > 6) && type != 13)
+            if ((type < 0 || type > 6) && type != VoxelPreviewField.AntFood)
             {
                 Label = "Choose a valid voxel value Type";
-                access.AddError("Choose a valid voxel value Type", "Supported V4 values are 0–6 and 13 (ant food).");
+                access.AddError("Choose a valid voxel value Type", "Supported V4 values are 0–6.");
                 return;
             }
             if (!Finite(start) || !Finite(end))

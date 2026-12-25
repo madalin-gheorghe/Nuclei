@@ -137,7 +137,7 @@ namespace Nuclei4
         ID3D11Buffer antBaseB;
         ID3D11Buffer antFoodReadbackBuffer;
         ID3D11Buffer antBaseReadbackBuffer;
-        ID3D11Buffer antFoodRemainingReadbackBuffer;
+        ID3D11Buffer foodReadbackBuffer;
         ID3D11Buffer particlePositionBuffer;
         ID3D11Buffer particleDirectionBuffer;
         ID3D11Buffer particleYAxisBuffer;
@@ -229,8 +229,8 @@ namespace Nuclei4
         float[] densityReadback;
         float[] antFoodReadback;
         float[] antBaseReadback;
-        int[] antFoodRemainingReadback;
-        float[] antFoodRemainingAsFloat;
+        int[] foodReadback;
+        float[] foodAsFloat;
         float[] particlePositionReadback;
         float[] particleDirectionReadback;
         float[] particleYAxisReadback;
@@ -296,8 +296,7 @@ namespace Nuclei4
         readonly int slimeDepositOffset;
         readonly int antFoodDepositOffset;
         readonly int antBaseDepositOffset;
-        readonly int foodRemainingOffset;
-        readonly int foodSourceOffset;
+        readonly int foodOffset;
         ID3D11Buffer foodSourceIndicesBuffer;
         ID3D11ShaderResourceView foodSourceIndicesView;
         int foodSourceCount;
@@ -442,12 +441,8 @@ namespace Nuclei4
             slimeDepositOffset = ReserveAuxiliaryChannel(ref auxiliaryOffset, voxelCount, hasSlimeParticles);
             antFoodDepositOffset = ReserveAuxiliaryChannel(ref auxiliaryOffset, voxelCount, hasAntParticles);
             antBaseDepositOffset = ReserveAuxiliaryChannel(ref auxiliaryOffset, voxelCount, hasAntParticles);
-            // Legacy inputs may use either index. Both species now share the
-            // same remaining quantity; the old source channel is retained for
-            // buffer-layout compatibility until a separate layout migration.
-            bool hasFood = snapshot.InitialFood != null || snapshot.InitialAntFood != null;
-            foodRemainingOffset = ReserveAuxiliaryChannel(ref auxiliaryOffset, voxelCount, hasFood);
-            foodSourceOffset = ReserveAuxiliaryChannel(ref auxiliaryOffset, voxelCount, hasFood);
+            bool hasFood = snapshot.InitialFood != null;
+            foodOffset = ReserveAuxiliaryChannel(ref auxiliaryOffset, voxelCount, hasFood);
             freeSlotOffset = ReserveAuxiliaryChannel(ref auxiliaryOffset, particleCapacity, particleCapacity > 0);
             particleAgeOffset = ReserveAuxiliaryChannel(ref auxiliaryOffset, particleCapacity, particleCapacity > 0);
             particleDeathNeighbourOffset = ReserveAuxiliaryChannel(ref auxiliaryOffset, particleCapacity, particleCapacity > 0);
@@ -477,8 +472,8 @@ namespace Nuclei4
             densityReadback = null;
             antFoodReadback = null;
             antBaseReadback = null;
-            antFoodRemainingReadback = null;
-            antFoodRemainingAsFloat = null;
+            foodReadback = null;
+            foodAsFloat = null;
             particlePositionReadback = null;
             particleDirectionReadback = null;
             particleYAxisReadback = null;
@@ -845,8 +840,7 @@ namespace Nuclei4
                 && snapshot.HasAntParticles == hasAntParticles
                 && snapshot.HasSlimeParticles == hasSlimeParticles
                 && snapshot.ProcessDensity == processDensity
-                && (snapshot.InitialFood != null || snapshot.InitialAntFood != null) == (foodRemainingOffset >= 0)
-                && (snapshot.InitialFood != null || snapshot.InitialAntFood != null) == (foodSourceOffset >= 0)
+                && (snapshot.InitialFood != null) == (foodOffset >= 0)
                 && SupportsPopulationCapacity(settings);
         }
 
@@ -907,8 +901,8 @@ namespace Nuclei4
             if (densityReadback != null) Array.Clear(densityReadback, 0, densityReadback.Length);
             if (antFoodReadback != null) Array.Clear(antFoodReadback, 0, antFoodReadback.Length);
             if (antBaseReadback != null) Array.Clear(antBaseReadback, 0, antBaseReadback.Length);
-            if (antFoodRemainingReadback != null) Array.Clear(antFoodRemainingReadback, 0, antFoodRemainingReadback.Length);
-            if (antFoodRemainingAsFloat != null) Array.Clear(antFoodRemainingAsFloat, 0, antFoodRemainingAsFloat.Length);
+            if (foodReadback != null) Array.Clear(foodReadback, 0, foodReadback.Length);
+            if (foodAsFloat != null) Array.Clear(foodAsFloat, 0, foodAsFloat.Length);
             if (particlePositionReadback != null) Array.Clear(particlePositionReadback, 0, particlePositionReadback.Length);
             if (particleDirectionReadback != null) Array.Clear(particleDirectionReadback, 0, particleDirectionReadback.Length);
             if (particleYAxisReadback != null) Array.Clear(particleYAxisReadback, 0, particleYAxisReadback.Length);
@@ -1637,6 +1631,7 @@ namespace Nuclei4
             {
                 if (processDensity) ReadBackDensity();
                 if (hasAntParticles) ReadBackAntFields();
+                ReadBackFood();
                 ApplyDynamicFieldsToOutput();
             }
 
@@ -1691,6 +1686,7 @@ namespace Nuclei4
         {
             if (processDensity) ReadBackDensity();
             if (hasAntParticles) ReadBackAntFields();
+            ReadBackFood();
             ApplyDynamicFieldsToOutput();
         }
 
@@ -2949,8 +2945,7 @@ namespace Nuclei4
             parameters.SlimeDepositOffset = slimeDepositOffset;
             parameters.AntFoodDepositOffset = antFoodDepositOffset;
             parameters.AntBaseDepositOffset = antBaseDepositOffset;
-            parameters.FoodRemainingOffset = foodRemainingOffset;
-            parameters.FoodSourceOffset = foodSourceOffset;
+            parameters.FoodOffset = foodOffset;
             parameters.RandomPopulationFrequency = Math.Max(1, settings.RandomPopulationFrequency);
             parameters.RandomDeathProbability = (float)settings.RandomDeathProbability;
             parameters.RandomDivisionProbability = (float)settings.RandomDivisionProbability;
@@ -3035,8 +3030,7 @@ namespace Nuclei4
                 || (snapshot.VoxelVectorData != null && snapshot.VoxelVectorData.Length != checked(voxelCount * 3))
                 || (snapshot.VoxelVectorFrequencies != null && snapshot.VoxelVectorFrequencies.Length != voxelCount)
                 || !ValidDensityLimitLayout(snapshot, voxelCount)
-                || (snapshot.InitialFood != null || snapshot.InitialAntFood != null) != (foodRemainingOffset >= 0)
-                || (snapshot.InitialFood != null || snapshot.InitialAntFood != null) != (foodSourceOffset >= 0))
+                || (snapshot.InitialFood != null) != (foodOffset >= 0))
             {
                 return false;
             }
@@ -3417,17 +3411,6 @@ namespace Nuclei4
             {
                 antBaseReadbackBuffer = CreateReadbackBuffer(voxelCount * sizeof(float));
             }
-            if (foodRemainingOffset >= 0)
-            {
-                if (antFoodRemainingReadback == null || antFoodRemainingReadback.Length != voxelCount)
-                {
-                    antFoodRemainingReadback = new int[voxelCount];
-                }
-                if (antFoodRemainingReadbackBuffer == null)
-                {
-                    antFoodRemainingReadbackBuffer = CreateReadbackBuffer(voxelCount * sizeof(uint));
-                }
-            }
         }
 
         void ApplyDynamicFieldsToOutput()
@@ -3436,27 +3419,27 @@ namespace Nuclei4
                 processDensity ? densityReadback : null,
                 hasAntParticles ? antFoodReadback : null,
                 hasAntParticles ? antBaseReadback : null,
-                hasAntParticles ? ConvertRemainingFood() : null,
+                ConvertFood(),
                 processDensity,
                 hasAntParticles));
         }
 
-        float[] ConvertRemainingFood()
+        float[] ConvertFood()
         {
-            if (antFoodRemainingReadback == null)
+            if (foodReadback == null)
             {
                 return null;
             }
 
-            if (antFoodRemainingAsFloat == null || antFoodRemainingAsFloat.Length != antFoodRemainingReadback.Length)
+            if (foodAsFloat == null || foodAsFloat.Length != foodReadback.Length)
             {
-                antFoodRemainingAsFloat = new float[antFoodRemainingReadback.Length];
+                foodAsFloat = new float[foodReadback.Length];
             }
-            for (int i = 0; i < antFoodRemainingAsFloat.Length; i++)
+            for (int i = 0; i < foodAsFloat.Length; i++)
             {
-                antFoodRemainingAsFloat[i] = antFoodRemainingReadback[i] / DepositScale;
+                foodAsFloat[i] = (uint)foodReadback[i] / DepositScale;
             }
-            return antFoodRemainingAsFloat;
+            return foodAsFloat;
         }
 
         void ReadBackAntFields()
@@ -3464,16 +3447,22 @@ namespace Nuclei4
             EnsureAntReadbackResources();
             ReadBackFloatBuffer(antFoodReadbackBuffer, CurrentAntFoodBuffer(), antFoodReadback);
             ReadBackFloatBuffer(antBaseReadbackBuffer, CurrentAntBaseBuffer(), antBaseReadback);
+        }
 
-            if (foodRemainingOffset < 0)
+        void ReadBackFood()
+        {
+
+            if (foodOffset < 0)
             {
                 return;
             }
 
-            int sourceOffset = foodRemainingOffset * sizeof(uint);
+            int sourceOffset = foodOffset * sizeof(uint);
             int byteCount = voxelCount * sizeof(uint);
+            if (foodReadback == null) foodReadback = new int[voxelCount];
+            if (foodReadbackBuffer == null) foodReadbackBuffer = CreateReadbackBuffer(byteCount);
             context.CopySubresourceRegion(
-                antFoodRemainingReadbackBuffer,
+                foodReadbackBuffer,
                 0,
                 0,
                 0,
@@ -3481,14 +3470,14 @@ namespace Nuclei4
                 depositBuffer,
                 0,
                 new Vortice.Mathematics.Box(sourceOffset, 0, 0, sourceOffset + byteCount, 1, 1));
-            MappedSubresource mapped = context.Map(antFoodRemainingReadbackBuffer, MapMode.Read, Vortice.Direct3D11.MapFlags.None);
+            MappedSubresource mapped = context.Map(foodReadbackBuffer, MapMode.Read, Vortice.Direct3D11.MapFlags.None);
             try
             {
-                Marshal.Copy(mapped.DataPointer, antFoodRemainingReadback, 0, antFoodRemainingReadback.Length);
+                Marshal.Copy(mapped.DataPointer, foodReadback, 0, foodReadback.Length);
             }
             finally
             {
-                context.Unmap(antFoodRemainingReadbackBuffer);
+                context.Unmap(foodReadbackBuffer);
             }
         }
 
@@ -5382,15 +5371,9 @@ namespace Nuclei4
             }
             UpdateUIntBufferRegion(particleCountBuffer, voxelCount, populationState, populationState.Length);
 
-            float[] sharedFood = MergeFood(snapshot.InitialFood, snapshot.InitialAntFood, voxelCount);
-            if (foodRemainingOffset >= 0 && sharedFood != null)
+            if (foodOffset >= 0 && snapshot.InitialFood != null)
             {
-                UploadFoodChannel(sharedFood, foodRemainingOffset);
-            }
-
-            if (foodSourceOffset >= 0 && sharedFood != null)
-            {
-                UploadFoodChannel(sharedFood, foodSourceOffset);
+                UploadFoodChannel(snapshot.InitialFood, foodOffset);
             }
 
             UploadFreeParticleSlots();
@@ -5399,26 +5382,22 @@ namespace Nuclei4
             UploadParticleAntStates(snapshot);
             UploadParticleAntLaunchBoundaryStates(snapshot);
             UploadParticleAntHomeAxes(snapshot);
-            ResetFoodSourceIndices(snapshot);
+            ResetFoodSourceIndices(snapshot.InitialFood);
         }
 
-        void ResetFoodSourceIndices(GpuSolverInput snapshot)
+        void ResetFoodSourceIndices(float[] food)
         {
             if (foodSourceIndicesView != null) foodSourceIndicesView.Dispose();
             if (foodSourceIndicesBuffer != null) foodSourceIndicesBuffer.Dispose();
             foodSourceIndicesView = null;
             foodSourceIndicesBuffer = null;
             foodSourceCount = 0;
-            float[] slimeFood = hasSlimeParticles ? snapshot.InitialFood : null;
-            float[] antFood = hasAntParticles ? snapshot.InitialAntFood : null;
-            if (slimeFood == null && antFood == null) return;
-            // Food stays at its authored locations. Consumption only reduces its
-            // value, so this unique union remains valid until the next reset.
+            if (food == null) return;
+            // Consumption can reduce Food only at these authored locations.
             var indices = new List<uint>();
             for (int i = 0; i < voxelCount; i++)
             {
-                if ((slimeFood != null && i < slimeFood.Length && slimeFood[i] > 0)
-                    || (antFood != null && i < antFood.Length && antFood[i] > 0))
+                if (i < food.Length && food[i] > 0)
                     indices.Add((uint)i);
             }
             foodSourceCount = indices.Count;
@@ -5427,21 +5406,6 @@ namespace Nuclei4
                 CpuAccessFlags.None, ResourceOptionFlags.BufferStructured, checked(foodSourceCount * sizeof(uint)), sizeof(uint));
             foodSourceIndicesView = device.CreateShaderResourceView(foodSourceIndicesBuffer,
                 new ShaderResourceViewDescription(foodSourceIndicesBuffer, Format.Unknown, 0, foodSourceCount, BufferExtendedShaderResourceViewFlags.None));
-        }
-
-        static float[] MergeFood(float[] slimeFood, float[] antFood, int count)
-        {
-            if (slimeFood == null && antFood == null) return null;
-            if (slimeFood == null) return antFood;
-            if (antFood == null || ReferenceEquals(slimeFood, antFood)) return slimeFood;
-            var shared = new float[count];
-            for (int i = 0; i < count; i++)
-            {
-                float a = i < slimeFood.Length ? slimeFood[i] : 0;
-                float b = i < antFood.Length ? antFood[i] : 0;
-                shared[i] = Math.Max(a, b);
-            }
-            return shared;
         }
 
         void UploadFoodChannel(float[] initialFood, int channelOffset)
@@ -6247,7 +6211,7 @@ namespace Nuclei4
             if (antBaseB != null) antBaseB.Dispose();
             if (antFoodReadbackBuffer != null) antFoodReadbackBuffer.Dispose();
             if (antBaseReadbackBuffer != null) antBaseReadbackBuffer.Dispose();
-            if (antFoodRemainingReadbackBuffer != null) antFoodRemainingReadbackBuffer.Dispose();
+            if (foodReadbackBuffer != null) foodReadbackBuffer.Dispose();
             if (densityPreviewTexture != null) densityPreviewTexture.Dispose();
             if (particlePreviewTexture != null) particlePreviewTexture.Dispose();
             if (particleTrailPreviewTexture != null) particleTrailPreviewTexture.Dispose();
@@ -6650,19 +6614,19 @@ namespace Nuclei4
             public int SlimeDepositOffset;
             public int AntFoodDepositOffset;
             public int AntBaseDepositOffset;
-            public int FoodRemainingOffset;
+            public int FoodOffset;
             public int FreeSlotOffset;
             public int ParticleAgeOffset;
             public int ParticleDeathNeighbourOffset;
             public int ParticleDivisionNeighbourOffset;
             public int ParticleGenerationOffset;
             public int ParticleAntStateOffset;
-            public int FoodSourceOffset;
             public int RandomPopulationFrequency;
             public float RandomDeathProbability;
             public float RandomDivisionProbability;
             public int HighDepositOffset;
             public int AntLaunchBoundaryOffset;
+            public int ConstantBufferPadding;
         }
 
         [StructLayout(LayoutKind.Sequential)]
@@ -6776,14 +6740,13 @@ cbuffer Params : register(b0)
     int SlimeDepositOffset;
     int AntFoodDepositOffset;
     int AntBaseDepositOffset;
-    int FoodRemainingOffset;
+    int FoodOffset;
     int FreeSlotOffset;
     int ParticleAgeOffset;
     int ParticleDeathNeighbourOffset;
     int ParticleDivisionNeighbourOffset;
     int ParticleGenerationOffset;
     int ParticleAntStateOffset;
-    int FoodSourceOffset;
     int RandomPopulationFrequency;
     float RandomDeathProbability;
     float RandomDivisionProbability;
@@ -6980,15 +6943,11 @@ int AntBaseDepositIndex(int voxelIndex)
     return AntBaseDepositOffset + voxelIndex;
 }
 
-int FoodRemainingIndex(int voxelIndex)
+int FoodIndex(int voxelIndex)
 {
-    return FoodRemainingOffset + voxelIndex;
+    return FoodOffset + voxelIndex;
 }
 
-int FoodSourceIndex(int voxelIndex)
-{
-    return FoodSourceOffset + voxelIndex;
-}
 
 bool IsParticleAlive(int particleIndex)
 {
@@ -7139,22 +7098,17 @@ float ClampDensityLimits(float value, int index)
     return value;
 }
 
-float RemainingFoodAt(int index)
+float FoodAt(int index)
 {
-    if (FoodRemainingOffset < 0 || index < 0 || index >= VoxelCount) return 0.0;
-    return DepositFixed[FoodRemainingIndex(index)] / DepositScale;
+    if (FoodOffset < 0 || index < 0 || index >= VoxelCount) return 0.0;
+    return DepositFixed[FoodIndex(index)] / DepositScale;
 }
 
-bool HasRemainingFoodAt(int index)
+bool HasFoodAt(int index)
 {
-    return FoodRemainingOffset >= 0 && index >= 0 && index < VoxelCount && DepositFixed[FoodRemainingIndex(index)] != 0u;
+    return FoodOffset >= 0 && index >= 0 && index < VoxelCount && DepositFixed[FoodIndex(index)] != 0u;
 }
 
-float FoodSourceAt(int index)
-{
-    if (FoodSourceOffset < 0 || index < 0 || index >= VoxelCount) return 0.0;
-    return DepositFixed[FoodSourceIndex(index)] / DepositScale;
-}
 
 int VoxelIndexFromPosition(float3 position)
 {
@@ -7329,10 +7283,10 @@ float SampleDensity(float3 p)
     if (Wrap == 0 && IsBoundary(x, y, z)) return -1.0;
 
     float value = Source[index];
-    float foodValue = FoodSourceAt(index);
+    float foodValue = FoodAt(index);
     if (foodValue > 0.0)
     {
-        // V3 senses the authored slime-food strength directly, even when the
+        // V3 senses the live Food strength directly, even when the
         // diffused density field has already saturated at one.
         value = max(value, foodValue);
     }
@@ -7366,7 +7320,7 @@ float SampleAntField(float3 p, bool foundFood, int currentParentIndex, int parti
     if (Wrap == 0 && IsBoundary(x, y, z)) return -1.0;
 
     sensedFood = 0.0;
-    sensedEdibleFood = !foundFood ? RemainingFoodAt(index) : 0.0;
+    sensedEdibleFood = !foundFood ? FoodAt(index) : 0.0;
     float value = -99.0;
     // V3 lets ants sense the scalar density field whenever ant_slime is enabled,
     // including an ant-only retained population and its specialized move shader.
@@ -7375,7 +7329,7 @@ float SampleAntField(float3 p, bool foundFood, int currentParentIndex, int parti
     {
         value = AntBasePheromone[index] + slimeInfluence;
     }
-    else if (currentParentIndex >= 0 && !HasRemainingFoodAt(currentParentIndex))
+    else if (currentParentIndex >= 0 && !HasFoodAt(currentParentIndex))
     {
         sensedFood = AntFoodPheromone[index];
         if (sensedFood > 0.0)
@@ -7397,14 +7351,14 @@ float SampleAntField(float3 p, bool foundFood, int currentParentIndex, int parti
 
 bool TryConsumeFood(int voxelIndex)
 {
-    if (FoodRemainingOffset < 0 || voxelIndex < 0 || voxelIndex >= VoxelCount) return false;
+    if (FoodOffset < 0 || voxelIndex < 0 || voxelIndex >= VoxelCount) return false;
     uint amount = (uint)round(DepositScale);
-    uint current = DepositFixed[FoodRemainingIndex(voxelIndex)];
+    uint current = DepositFixed[FoodIndex(voxelIndex)];
     while (current > 0u)
     {
         uint consumed = min(current, amount);
         uint original;
-        InterlockedCompareExchange(DepositFixed[FoodRemainingIndex(voxelIndex)], current, current - consumed, original);
+        InterlockedCompareExchange(DepositFixed[FoodIndex(voxelIndex)], current, current - consumed, original);
         if (original == current) return true;
         current = original;
     }
@@ -8309,7 +8263,7 @@ void MoveSlimeParticlesAndDeposit(uint3 id : SV_DispatchThreadID)
 
 // Fixed food sources emit before diffusion. Each scent uses its existing field
 // settings; ant emission reads the quantity left after this step's consumption.
-// Visit only source voxels, once each, even when both species share a source.
+// Visit each authored Food voxel once, including when both species are present.
 [numthreads(256, 1, 1)]
 void ProjectFoodSources(uint3 id : SV_DispatchThreadID)
 {
@@ -8320,16 +8274,10 @@ void ProjectFoodSources(uint3 id : SV_DispatchThreadID)
 
     // V3 projects into every active voxel, including max-density-zero obstacle
     // voxels, and applies density limits only if a diffusion pass follows.
-    if (HasSlimeParticles != 0)
-    {
-        float foodValue = RemainingFoodAt(index);
-        if (foodValue > 0.0) Source[index] += foodValue;
-    }
-    if (HasAntParticles != 0)
-    {
-        float foodValue = RemainingFoodAt(index);
-        if (foodValue > 0.0) Destination[index] += foodValue;
-    }
+    float food = FoodAt(index);
+    if (food <= 0.0) return;
+    if (HasSlimeParticles != 0) Source[index] += food;
+    if (HasAntParticles != 0) Destination[index] += food;
 }
 
 void ApplyDepositsAtVoxel(int index)
@@ -9803,7 +9751,7 @@ float4 CombinedPreviewVoxel(int index)
     float slime = max(Source[index], 0.0);
     float foodPheromone = HasAntParticles != 0 ? max(AntFoodPheromone[index], 0.0) : 0.0;
     float basePheromone = HasAntParticles != 0 ? max(AntBasePheromone[index], 0.0) : 0.0;
-    float remainingFood = RemainingFoodAt(index);
+    float remainingFood = FoodAt(index);
     return float4(slime, foodPheromone, basePheromone, max(remainingFood, 0.0));
 }
 
@@ -9975,7 +9923,7 @@ float DensityAtlasValue(int x, int y, int z)
     if (FieldMode == 9) return max(0.0, max(sample.a, sample.b));
     if (FieldMode == 10) return max(0.0, max(sample.a, max(sample.g, sample.b)));
     if (FieldMode == 11) return max(0.0, max(sample.a, max(sample.r, max(sample.g, sample.b))));
-    if (FieldMode == 13) return max(sample.a, 0.0);
+    if (FieldMode == 6) return max(sample.a, 0.0);
     return max(sample.r, 0.0);
 }
 

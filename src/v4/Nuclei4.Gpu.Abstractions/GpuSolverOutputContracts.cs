@@ -9,27 +9,27 @@ namespace Nuclei4
     {
         public GpuVoxelReadbackView(
             float[] density,
-            float[] antFood,
+            float[] foodPheromone,
             float[] antBase,
-            float[] remainingFood,
+            float[] food,
             bool hasSlime,
             bool hasAnt)
         {
             Density = density;
-            AntFood = antFood;
+            FoodPheromone = foodPheromone;
             AntBase = antBase;
-            RemainingFood = remainingFood;
+            Food = food;
             HasSlime = hasSlime;
             HasAnt = hasAnt;
         }
 
         public float[] Density { get; }
 
-        public float[] AntFood { get; }
+        public float[] FoodPheromone { get; }
 
         public float[] AntBase { get; }
 
-        public float[] RemainingFood { get; }
+        public float[] Food { get; }
 
         public bool HasSlime { get; }
 

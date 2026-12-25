@@ -1,5 +1,13 @@
 # Nuclei
 
+## Nuclei 4 shared food update
+
+This branch contains the GH1 and GH2 source for the local V4 update. Slime and ants share the Food field. The voxel preview maps both Food (6) and the legacy Ant Food selection (13) to field 6. Open older definitions on a copy and check the selected fields before saving.
+
+The updated assemblies retain version 4.2.2.0. The published 4.2.2 downloads contain the earlier implementation. See the [standalone build guide](docs/V4_LOCAL_STANDALONE_INSTALL.md) for paired builds. Keep the GH1 assembly and its matching GH2 host together.
+
+In Rhino 9 SR3 on Windows, the local pair opened the Slime Intro examples with both editor startup orders and no unknown components. These checks cover loading and registration. GPU simulation and visual regression remain unverified for this update.
+
 Nuclei is a generative-design plugin for Grasshopper that combines behavior-based particle simulations with highly customizable voxel environments. Inspired by slime-mold transport networks and ant foraging systems, it allows particles to respond to spatial fields, producing branching networks, evolving patterns, and volumetric structures.
 
 **Development:** Madalin Gheorghe · [LinkedIn](https://www.linkedin.com/in/madalin-gheorghe-5026884a/) · [Instagram](https://www.instagram.com/madalin_gheorghe/)

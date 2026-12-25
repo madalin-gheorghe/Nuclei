@@ -69,8 +69,17 @@ namespace Nuclei4
             result.SensorDistance = BuildScalarMap(result, inputs, mode, 3, -1, union);
             result.SensorAngle = BuildScalarMap(result, inputs, mode, 4, -1, union);
             result.RotationAngle = BuildScalarMap(result, inputs, mode, 5, -1, union);
-            result.Food = BuildScalarMap(result, inputs, mode, 6, -1, union);
-            result.AntFood = BuildScalarMap(result, inputs, mode, VoxelPreviewField.AntFood, -1, union);
+            bool hasLegacyFood = false;
+            bool hasCanonicalFood = false;
+            foreach (VoxelGridData input in inputs)
+            {
+                if (!SameGrid(result, input) || (input.Food.Values == null && input.Food.DefaultValue == -1)) continue;
+                if (input.HasLegacyFoodInput) hasLegacyFood = true;
+                else hasCanonicalFood = true;
+            }
+            VoxelGridMergeMode foodMode = hasLegacyFood && hasCanonicalFood ? VoxelGridMergeMode.Maximum : mode;
+            result.Food = BuildScalarMap(result, inputs, foodMode, VoxelPreviewField.Food, -1, union);
+            result.HasLegacyFoodInput = hasLegacyFood && !hasCanonicalFood;
             VoxelFrequencyMap vectorFrequency;
             Vector3d vectorDefault;
             result.VectorData = BuildVectorData(result, inputs, mode, union, out vectorFrequency, out vectorDefault);
@@ -216,7 +225,6 @@ namespace Nuclei4
                 case 4: return data.SensorAngle;
                 case 5: return data.RotationAngle;
                 case 6: return data.Food;
-                case VoxelPreviewField.AntFood: return data.AntFood;
                 default: throw new ArgumentOutOfRangeException(nameof(fieldIndex));
             }
         }

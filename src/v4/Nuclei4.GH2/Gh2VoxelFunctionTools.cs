@@ -38,12 +38,14 @@ namespace Nuclei4.GH2
     {
         public Gh2VoxelValuesBlendAll()
             : base(new Nomen("Voxel Values Blend", "Voxel Values Blend", "Nuclei", "Environment")) { }
-        public Gh2VoxelValuesBlendAll(IReader reader) : base(reader) { }
+        public Gh2VoxelValuesBlendAll(IReader reader) : base(reader) {
+            Gh2VoxelTypeChoices.MigratePresets(this);
+        }
 
         protected override void AddInputs(InputAdder adder)
         {
             adder.AddGeneric("Voxels", "voxels", "Connects to Voxel Constructor.", Access.Item);
-            adder.AddInteger("Type", "type", "Type of voxel value.", Gh2Input.Integer(0), Access.Item, Requirement.MustExist);
+            Gh2VoxelTypeChoices.AddPresets(adder, "Type of voxel value.");
             adder.AddNumber("Blend Strength", "blendStrength", "Strength of Blend. Values between 0 and 1.", Gh2Input.Number(0.25), Access.Item, Requirement.MayBeMissing);
             adder.AddInteger("Blend Range", "range", "The range of blend.", Gh2Input.Integer(1), Access.Item, Requirement.MayBeMissing);
             adder.AddInteger("Blend Iterations", "iterations", "Number of blend iterations.", Gh2Input.Integer(1), Access.Item, Requirement.MayBeMissing);
@@ -56,6 +58,7 @@ namespace Nuclei4.GH2
 
         protected override void Process(IDataAccess access)
         {
+            Gh2VoxelTypeChoices.MigrateList(this);
             VoxelField inputField = Gh2DataAccess.GetVoxelField(access, 0, Globals.voxelSize);
             if (inputField == null) return;
 
@@ -115,7 +118,7 @@ namespace Nuclei4.GH2
                 }
             }
 
-            access.SetItem(0, inputField.WithData(data.WithScalarMapValues(valueIndex, current)));
+            access.SetItem(0, inputField.WithData(data.WithScalarMapValues(valueIndex, current, transform: true)));
         }
 
         static void RunAxisPass(VoxelGridData data, double[] weights, int range, int axis, double diffuse, bool wrap,

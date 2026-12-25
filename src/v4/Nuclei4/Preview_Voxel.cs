@@ -69,7 +69,6 @@ namespace Nuclei4
         /// <param name="DA">The DA object is used to retrieve from inputs and store in outputs.</param>
         protected override void SolveInstance(IGH_DataAccess DA)
         {
-            VoxelFoodValueList.EnsureSeparateFoodChoices(this, 1);
             if (Params.Input[0].SourceCount != 0)
             {
                 VoxelField inputField;
@@ -304,18 +303,8 @@ namespace Nuclei4
             }
 
             VoxelGridData data = voxel.Data;
-            // GPU ant food stays live in the shared atlas. Only immutable slime
-            // sources need CPU geometry, so this path never triggers readback.
-            if (gpuPreview && foodPreviewStatic && ReferenceEquals(foodPreviewData, data)
-                && ReferenceEquals(foodPreviewSources, data.Food) && foodPreviewPlanarOffset == planarOffset) return;
             clearFoodPreview();
-            foodPreview = new VoxelFoodPreview(data, planarOffset, index => gpuPreview
-                ? data.Food.Get(index)
-                : Math.Max(data.Food.Get(index), voxel.GetScalarValue(VoxelPreviewField.AntFood, index)));
-            foodPreviewStatic = gpuPreview;
-            foodPreviewData = data;
-            foodPreviewSources = data.Food;
-            foodPreviewPlanarOffset = planarOffset;
+            foodPreview = new VoxelFoodPreview(data, planarOffset, index => voxel.GetScalarValue(VoxelPreviewField.Food, index));
             // CPU fallback food also joins the final foreground pass, after
             // every voxel component and particle conduit has drawn its field.
             if (!isInternalLayer) NucleiGpuDisplayManager.SetVoxelDensityPreview(this);
@@ -327,9 +316,6 @@ namespace Nuclei4
                 NucleiGpuDisplayManager.DisableVoxelDensityPreview(InstanceGuid);
             foodPreview?.Dispose();
             foodPreview = null;
-            foodPreviewData = null;
-            foodPreviewSources = null;
-            foodPreviewStatic = false;
         }
 
         internal void DrawObstaclePreview(Rhino.Display.DisplayPipeline display)
@@ -413,6 +399,7 @@ namespace Nuclei4
 
         void PrepareValueLists(object sender, GH_SolutionEventArgs args)
         {
+            VoxelFoodValueList.EnsureFoodChoice(this, 1);
             // Input validation can skip SolveInstance on a newly placed component.
             // Wait until the first solution so saved/pasted wires are already restored.
             if (Params.Input[1].SourceCount != 0 || OnPingDocument() == null || Attributes == null) return;
@@ -1138,7 +1125,7 @@ namespace Nuclei4
                     if (value < 0) return false;
                     break;
                 case VoxelPreviewField.AntFood:
-                    value = voxel != null ? voxel.GetScalarValue(VoxelPreviewField.AntFood, flatIndex) : previewData != null ? previewData.AntFood.Get(flatIndex) : -1;
+                    value = voxel != null ? voxel.GetScalarValue(VoxelPreviewField.AntFood, flatIndex) : previewData != null ? previewData.Food.Get(flatIndex) : -1;
                     if (value < 0) return false;
                     break;
                 case 7:
@@ -1276,10 +1263,6 @@ namespace Nuclei4
         PlanarVoxelTexture planarPreviewTexture;
         VoxelObstaclePreview obstaclePreview;
         VoxelFoodPreview foodPreview;
-        VoxelGridData foodPreviewData;
-        VoxelScalarMap foodPreviewSources;
-        double foodPreviewPlanarOffset;
-        bool foodPreviewStatic;
         VoxelGridData obstaclePreviewData;
         VoxelScalarMap obstaclePreviewMaximumDensity;
         double obstaclePreviewPlanarOffset;

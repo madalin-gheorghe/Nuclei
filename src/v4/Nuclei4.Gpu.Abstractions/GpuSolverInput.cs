@@ -29,7 +29,6 @@
         // by maximum into one consumable source shared by slime and ants.
         public float[] InitialFood;
         // Legacy index 13 input retained for saved definitions and callers.
-        public float[] InitialAntFood;
         public uint[] ActiveVoxelFlags;
         public uint[] VoxelFlags;
         public bool HasStaticPreviewInput;

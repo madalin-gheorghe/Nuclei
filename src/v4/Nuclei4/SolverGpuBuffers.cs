@@ -106,7 +106,6 @@ namespace Nuclei4
             VoxelVectorDefaultFrequency = data.VectorFrequency != null ? data.VectorFrequency.DefaultValue : 3;
             VoxelDensityLimits = densityLimitElementCount > 0 ? new float[densityLimitElementCount] : null;
             InitialFood = null;
-            InitialAntFood = null;
             ActiveVoxelFlags = data.AllVoxelsActive ? null : new uint[(voxelCount + 31) >> 5];
             VoxelFlags = hasFlags ? new uint[(voxelCount + 31) >> 5] : null;
             StaticVoxelFields = null;
@@ -116,18 +115,12 @@ namespace Nuclei4
             bool hasDynamicDensity = includeDynamicState && Field.Dynamic != null && Field.Dynamic.Density != null;
             bool hasDynamicAntFood = includeDynamicState && Field.Dynamic != null && Field.Dynamic.AntFoodPheromone != null;
             bool hasDynamicAntBase = includeDynamicState && Field.Dynamic != null && Field.Dynamic.AntBasePheromone != null;
-            bool hasDynamicFood = includeDynamicState && Field.Dynamic != null && Field.Dynamic.RemainingFood != null;
+            bool hasDynamicFood = includeDynamicState && Field.Dynamic != null && Field.Dynamic.Food != null;
             bool mayHaveDensity = hasDynamicDensity || data.Density.Values != null || data.Density.DefaultValue != 0 || Field.LegacyVoxels != null;
             bool mayHaveAntFields = HasAntParticles && (hasDynamicAntFood || hasDynamicAntBase || Field.LegacyVoxels != null);
-            // hasDynamicFood tracks the remaining-food readback, which is the ant map
-            // after the food split. Both maps must be able to force the voxel scan;
-            // omitting ant food here left InitialAntFood null whenever nothing else
-            // required a scan, so ants saw no food while the preview still showed it.
-            bool mayHaveFood = data.Food.Values != null || PositiveValueOrZero(data.Food.DefaultValue) > 0;
-            bool mayHaveAntFood = hasDynamicFood || data.AntFood.Values != null
-                || PositiveValueOrZero(data.AntFood.DefaultValue) > 0;
+            bool mayHaveFood = hasDynamicFood || data.Food.Values != null || PositiveValueOrZero(data.Food.DefaultValue) > 0;
             bool needsFlagScan = hasFlags && (!wrapBoundaries || !data.AllVoxelsActive || data.MaximumDensity.Values != null);
-            bool needsVoxelScan = mayHaveDensity || mayHaveAntFields || mayHaveFood || mayHaveAntFood ||
+            bool needsVoxelScan = mayHaveDensity || mayHaveAntFields || mayHaveFood ||
                 VoxelBehaviorData != null || VoxelDensityLimits != null || needsFlagScan;
 
             if (!needsVoxelScan) return;
@@ -166,16 +159,11 @@ namespace Nuclei4
                 SetPackedValue(VoxelBehaviorData, RotationAngleOffset, flatIndex, MultiplierOrDefault(data.RotationAngle.Get(flatIndex)));
                 SetPackedValue(VoxelDensityLimits, MinimumDensityOffset, flatIndex, DensityLimitOrUnset(data.MinimumDensity.Get(flatIndex)));
                 SetPackedValue(VoxelDensityLimits, MaximumDensityOffset, flatIndex, DensityLimitOrUnset(data.MaximumDensity.Get(flatIndex)));
-                // Legacy archives can hold both food maps. One shared source uses
-                // the larger authored quantity rather than counting it twice.
-                float food = Math.Max(PositiveValueOrZero(Field.GetScalarValue(VoxelPreviewField.Food, flatIndex)),
-                    PositiveValueOrZero(Field.GetScalarValue(VoxelPreviewField.AntFood, flatIndex)));
+                float food = PositiveValueOrZero(Field.GetScalarValue(VoxelPreviewField.Food, flatIndex));
                 if (food > 0)
                 {
                     if (InitialFood == null) InitialFood = new float[voxelCount];
-                    if (InitialAntFood == null) InitialAntFood = new float[voxelCount];
                     InitialFood[flatIndex] = food;
-                    InitialAntFood[flatIndex] = food;
                 }
                 if (hasFlags && Field.IsSolverWalkableFlatIndex(flatIndex))
                 {
@@ -226,7 +214,6 @@ namespace Nuclei4
                 MinimumDensityOffset = MaximumDensityOffset = -1;
                 MinimumDensityDefault = MaximumDensityDefault = -1;
                 InitialFood = new float[0];
-                InitialAntFood = new float[0];
                 StaticVoxelFields = null;
                 StaticVoxelFieldMaximums = null;
                 VoxelVectorsXyz = new float[0];
@@ -264,7 +251,6 @@ namespace Nuclei4
             MinimumDensityDefault = MaximumDensityDefault = -1;
             VoxelDensityLimits = new float[voxelCount * 2];
             InitialFood = null;
-            InitialAntFood = null;
             StaticVoxelFields = null;
             StaticVoxelFieldMaximums = null;
             VoxelVectorsXyz = new float[voxelCount * 3];
@@ -336,13 +322,11 @@ namespace Nuclei4
 
             SetPackedValue(VoxelDensityLimits, MinimumDensityOffset, flatIndex, DensityLimitOrUnset(voxel.minDensity));
             SetPackedValue(VoxelDensityLimits, MaximumDensityOffset, flatIndex, DensityLimitOrUnset(voxel.maxDensity));
-            float food = Math.Max(PositiveValueOrZero(voxel.food), PositiveValueOrZero(voxel.antFood));
+            float food = PositiveValueOrZero(voxel.food);
             if (food > 0)
             {
                 if (InitialFood == null) InitialFood = new float[ResX * ResY * ResZ];
-                if (InitialAntFood == null) InitialAntFood = new float[ResX * ResY * ResZ];
                 InitialFood[flatIndex] = food;
-                InitialAntFood[flatIndex] = food;
             }
         }
 

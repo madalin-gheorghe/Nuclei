@@ -49,6 +49,7 @@ namespace Nuclei4.GH2
 
         public Gh2VolumeToMesh(IReader reader) : base(reader)
         {
+            Gh2VoxelTypeChoices.MigratePresets(this);
             DocumentChanged += OnDocumentChanged;
         }
 
@@ -90,6 +91,7 @@ namespace Nuclei4.GH2
 
         protected override void Process(IDataAccess access)
         {
+            Gh2VoxelTypeChoices.MigrateList(this);
             access.GetItem(5, out bool update);
             hasObservedUpdate = true;
             lastUpdateValue = update;

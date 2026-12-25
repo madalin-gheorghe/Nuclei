@@ -45,13 +45,13 @@ namespace Nuclei4
         public GpuDensityFieldPreviewFrame CreateFoodOverlay()
         {
             var overlay = (GpuDensityFieldPreviewFrame)MemberwiseClone();
-            overlay.ValueIndex = VoxelPreviewField.AntFood;
+            overlay.ValueIndex = VoxelPreviewField.Food;
             overlay.FoodOverlay = true;
             overlay.MinimumThreshold = 0;
             overlay.MaximumThreshold = float.MaxValue;
             overlay.UseCustomColor = false;
             overlay.FancyRender = false;
-            // The shared alpha channel is remaining ant food; the selected
+            // The shared alpha channel is the live Food field; the selected
             // signal's gradient must not shade the final food-only pass.
             overlay.GradientSharedHandle = IntPtr.Zero;
             overlay.NativeGradientTextureDescriptor = default(GpuTextureHandleDescriptor);

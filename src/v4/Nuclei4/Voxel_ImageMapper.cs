@@ -61,7 +61,7 @@ namespace Nuclei4
             int type = 0;
             double start = 0, end = 1;
             if (!da.GetData(1, ref type) || !da.GetData(2, ref start) || !da.GetData(3, ref end)) return;
-            if ((type < 0 || type > 6) && type != 13)
+            if ((type < 0 || type > 6) && type != VoxelPreviewField.AntFood)
             {
                 Report("Choose a valid voxel value Type", GH_RuntimeMessageLevel.Error);
                 return;

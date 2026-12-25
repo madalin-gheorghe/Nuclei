@@ -88,7 +88,6 @@ namespace Nuclei4
         {
             valueOrderMode = VoxelValueOrderMode.Auto;
             Message = string.Empty;
-            VoxelFoodValueList.EnsureSeparateFoodChoices(this, 1);
 
             valueMultipliers = new List<double>();
             valueMultiplierTree = new GH_Structure<GH_Number>();
