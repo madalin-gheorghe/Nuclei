@@ -41,7 +41,7 @@ internal static partial class Program
             {
                 var flags=Enumerable.Repeat(uint.MaxValue,(n+31)/32).ToArray();int invalid=At(sensor[2]);flags[invalid>>5]&=~(1u<<(invalid&31));Set(input,"VoxelFlags",flags);
             }
-            Set(input,"VoxelDensity",new float[n]);Set(input,"AntFoodPheromone",food);Set(input,"AntBasePheromone",bases);Set(input,"InitialAntFood",edible);
+            Set(input,"VoxelDensity",new float[n]);Set(input,"AntFoodPheromone",food);Set(input,"AntBasePheromone",bases);Set(input,"InitialFood",edible);
             Set(settings,"AntSlime",0d);Set(settings,"Decay",0d);
             object dim=RequiredType("Nuclei4.SolverGpuDimensionMode").GetMethod("FromResolution",Static)!.Invoke(null,new object[]{f.X,f.Y,f.Z})!;
             using var engine=(IDisposable)FoodEngine(input,settings);Invoke(engine,"Step",settings,dim,iteration,false,false,false);var state=Snapshot(engine);

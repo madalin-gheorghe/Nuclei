@@ -190,6 +190,16 @@ internal static partial class Program
                 throw new InvalidOperationException("Rhino.Inside was requested but no installed Rhino runtime could be started.");
             }
             LoadNuclei(args);
+            if (Array.IndexOf(args, "--dump-gh1-schema") >= 0)
+            {
+                Type componentBaseType = RequiredExternalType("Grasshopper.Kernel.GH_Component, Grasshopper");
+                Type[] componentTypes = NucleiAssembly.GetExportedTypes()
+                    .Where(type => type.IsSubclassOf(componentBaseType) && !type.IsAbstract)
+                    .OrderBy(type => type.FullName, StringComparer.CurrentCultureIgnoreCase)
+                    .ToArray();
+                foreach (string record in ComponentSchemaRecords(componentTypes)) Console.WriteLine(record);
+                return 0;
+            }
             if (Array.IndexOf(args, "--preservation-contracts") >= 0)
             {
                 TestPreservationContracts();
@@ -763,8 +773,8 @@ internal static partial class Program
             (3, "SensorDistance", "sensor distance"),
             (4, "SensorAngle", "sensor angle"),
             (5, "RotationAngle", "rotation angle"),
-            (6, "Food", "slime food"),
-            (13, "AntFood", "ant food")
+            (6, "Food", "food"),
+            (13, "Food", "legacy ant food")
         };
 
         foreach ((int fieldIndex, string mapName, string label) in authoredFields)
@@ -1606,7 +1616,7 @@ internal static partial class Program
         True(ReferenceEquals(density, Field<float[]>(dynamicData, "Density")), "voxel density readback was copied or lost");
         True(ReferenceEquals(antFood, Field<float[]>(dynamicData, "AntFoodPheromone")), "ant-food readback was copied or lost");
         True(ReferenceEquals(antBase, Field<float[]>(dynamicData, "AntBasePheromone")), "ant-base readback was copied or lost");
-        True(ReferenceEquals(remainingFood, Field<float[]>(dynamicData, "RemainingFood")), "food readback was copied or lost");
+        True(ReferenceEquals(remainingFood, Field<float[]>(dynamicData, "Food")), "food readback was copied or lost");
         Near(0.3, (double)Invoke(solverField, "GetScalarValue", PreviewFieldIndex("SlimeChemoattractants"), 2), 1e-6, "voxel density materialization");
         Near(1.3, (double)Invoke(solverField, "GetScalarValue", PreviewFieldIndex("AntFoodPheromones"), 2), 1e-6, "ant-food materialization");
         Near(2.3, (double)Invoke(solverField, "GetScalarValue", PreviewFieldIndex("AntBasePheromones"), 2), 1e-6, "ant-base materialization");
@@ -3302,7 +3312,9 @@ internal static partial class Program
         if (antParticles)
         {
             Invoke(reference, "ReadBackAntFields");
+            Invoke(reference, "ReadBackFood");
             Invoke(optimized, "ReadBackAntFields");
+            Invoke(optimized, "ReadBackFood");
         }
 
         EqualOptionalFloatBits(reference, optimized, "densityReadback", label + " density");
@@ -3314,7 +3326,7 @@ internal static partial class Program
         EqualOptionalIntArrays(reference, optimized, "particleAuxReadback", label + " particle auxiliary state");
         EqualOptionalFloatBits(reference, optimized, "antFoodReadback", label + " ant food pheromone");
         EqualOptionalFloatBits(reference, optimized, "antBaseReadback", label + " ant base pheromone");
-        EqualOptionalIntArrays(reference, optimized, "antFoodRemainingReadback", label + " ant remaining food");
+        EqualOptionalIntArrays(reference, optimized, "foodReadback", label + " ant remaining food");
         Equal(
             Field<int>(reference, "particleCount"),
             Field<int>(optimized, "particleCount"),
@@ -5360,8 +5372,16 @@ internal static partial class Program
 
         object inputField = CreateField(WithInitialDensity(CreateFullDomain(grid, grid, grid), initialDensity));
         object snapshot = CaptureGpuSignatureSnapshot(inputField, particleCount, true);
-        if (slimeFood) SetField(snapshot, "InitialFood", SparseFoodMap(voxelCount, grid, 8191u));
-        if (antFood) SetField(snapshot, "InitialAntFood", SparseFoodMap(voxelCount, grid, 5003u));
+        if (slimeFood || antFood)
+        {
+            float[] food = SparseFoodMap(voxelCount, grid, slimeFood ? 8191u : 5003u);
+            if (slimeFood && antFood)
+            {
+                float[] additional = SparseFoodMap(voxelCount, grid, 5003u);
+                for (int i = 0; i < food.Length; i++) food[i] = Math.Max(food[i], additional[i]);
+            }
+            SetField(snapshot, "InitialFood", food);
+        }
 
         Type settingsType = RequiredImplementationType("Nuclei4.SolverGpuSettings");
         object settings = Activator.CreateInstance(settingsType)!;
@@ -5418,10 +5438,8 @@ internal static partial class Program
                 ? "WARP SOFTWARE FALLBACK - timings are NOT representative of your GPU"
                 : "D3D11 hardware"));
 
-            Console.WriteLine("  channels: foodRemainingOffset=" + Field<int>(engine, "foodRemainingOffset")
-                + " foodSourceOffset=" + Field<int>(engine, "foodSourceOffset")
-                + " | snapshot.InitialFood=" + (Field<object>(snapshot, "InitialFood") == null ? "null" : "set")
-                + " snapshot.InitialAntFood=" + (Field<object>(snapshot, "InitialAntFood") == null ? "null" : "set"));
+            Console.WriteLine("  channels: foodOffset=" + Field<int>(engine, "foodOffset")
+                + " | snapshot.InitialFood=" + (Field<object>(snapshot, "InitialFood") == null ? "null" : "set"));
 
             MethodInfo step = RequiredNoReadbackStepMethod(engine.GetType());
             bool sixArguments = step.GetParameters().Length == 6;
@@ -5436,7 +5454,8 @@ internal static partial class Program
                     iteration++;
                     step.Invoke(engine, BenchmarkStepArguments(sixArguments, snapshot, settings, dimensionMode, iteration));
                     Invoke(engine, "ReadBackAntFields");
-                    int[] remaining = Field<int[]>(engine, "antFoodRemainingReadback");
+                    Invoke(engine, "ReadBackFood");
+                    int[] remaining = Field<int[]>(engine, "foodReadback");
                     long total = 0;
                     int cells = 0;
                     if (remaining != null)

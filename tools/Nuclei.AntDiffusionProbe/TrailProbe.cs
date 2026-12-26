@@ -23,7 +23,7 @@ internal static partial class Program
                 Set(input,"ParticleParentIndices",new[]{((int)pos[0]*f.Y+(int)pos[1])*f.Z+(int)pos[2]});Set(input,"ParticleGroupIndices",new[]{0});
                 Set(input,"ParticleAges",new[]{age-1});Set(input,"ParticleAntStates",new[]{carrying?1u:0u});Set(input,"ParticleAntLaunchBoundaryStates",new[]{1u});
                 Set(input,"GroupData0",new[]{speed,.1f,.7f,0f});Set(input,"GroupData1",new[]{.7f,1f,.2f,1f});
-                foreach(var name in new[]{"VoxelDensity","AntFoodPheromone","AntBasePheromone","InitialAntFood"})Set(input,name,new float[n]);
+                foreach(var name in new[]{"VoxelDensity","AntFoodPheromone","AntBasePheromone","InitialFood"})Set(input,name,new float[n]);
                 object dim=RequiredType("Nuclei4.SolverGpuDimensionMode").GetMethod("FromResolution",Static)!.Invoke(null,new object[]{f.X,f.Y,f.Z})!;
                 using var engine=(IDisposable)FoodEngine(input,settings);Invoke(engine,"Step",settings,dim,2,false,false,false);var state=Snapshot(engine);
                 double total=0;var bytes=state[carrying?"antFoodReadback":"antBaseReadback"];for(int i=0;i<n;i++)total+=BitConverter.ToSingle(bytes,i*4);

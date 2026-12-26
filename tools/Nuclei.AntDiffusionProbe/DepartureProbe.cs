@@ -15,11 +15,11 @@ internal static partial class Program
             Set(input,"HasSlimeParticles",mixed);Set(input,"ParticleCount",1);Set(input,"ParticlePositionsXyz",pos);Set(input,"ParticleDirectionsXyz",dir);Set(input,"ParticleYAxesXyz",y);Set(input,"ParticleHomesXyz",home);
             Set(input,"ParticleParentIndices",new[]{At(pos)});Set(input,"ParticleGroupIndices",new[]{0});Set(input,"ParticleAges",new[]{1999});Set(input,"ParticleAntStates",new[]{1u});Set(input,"ParticleAntLaunchBoundaryStates",new[]{1u});
             Set(input,"GroupData0",new[]{3f,9f,MathF.PI/4,0f});Set(input,"GroupData1",new[]{MathF.PI/4,1f,10f,10f});
-            Set(input,"VoxelDensity",new float[n]);Set(input,"AntBasePheromone",new float[n]);Set(input,"InitialAntFood",new float[n]);
+            Set(input,"VoxelDensity",new float[n]);Set(input,"AntBasePheromone",new float[n]);Set(input,"InitialFood",new float[n]);
             var scent=new float[n];for(int x=0;x<f.X;x++)for(int yy=0;yy<f.Y;yy++)for(int z=0;z<f.Z;z++)scent[(x*f.Y+yy)*f.Z+z]=1000-10*MathF.Sqrt(MathF.Pow(x+.5f-home[0],2)+MathF.Pow(yy+.5f-home[1],2)+MathF.Pow(z+.5f-home[2],2));
             Set(input,"AntFoodPheromone",scent);
             var ahead=(float[])home.Clone();ahead[axis]+=3;
-            if(scenario=="pickup"){var food=new float[n];food[At(ahead)]=.5f;Set(input,"InitialAntFood",food);}
+            if(scenario=="pickup"){var food=new float[n];food[At(ahead)]=.5f;Set(input,"InitialFood",food);}
             if(scenario=="obstacle"){var flags=Enumerable.Repeat(uint.MaxValue,(n+31)/32).ToArray();flags[At(ahead)>>5]&=~(1u<<(At(ahead)&31));Set(input,"VoxelFlags",flags);}
             object dim=RequiredType("Nuclei4.SolverGpuDimensionMode").GetMethod("FromResolution",Static)!.Invoke(null,new object[]{f.X,f.Y,f.Z})!;
             using var engine=(IDisposable)FoodEngine(input,settings);

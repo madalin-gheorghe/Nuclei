@@ -231,7 +231,7 @@ internal static class Program
         {
             var sourceValues=new float[voxels];
             for(int i=0;i<Math.Min(FoodSources,voxels);i++) sourceValues[(int)((long)i*voxels/Math.Min(FoodSources,voxels))]=ants?100f:.04f;
-            Set(input,ants?"InitialAntFood":"InitialFood",sourceValues);
+            Set(input,"InitialFood",sourceValues);
         }
         return input;
     }

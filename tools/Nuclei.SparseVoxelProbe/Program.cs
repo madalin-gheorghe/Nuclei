@@ -218,6 +218,7 @@ internal static class Program
                     if (ants)
                     {
                         Invoke(engine, "ReadBackAntFields");
+                        Invoke(engine, "ReadBackFood");
                         Write(writer, Get<float[]>(engine, "antFoodReadback"));
                         Write(writer, Get<float[]>(engine, "antBaseReadback"));
                     }

@@ -182,9 +182,10 @@ internal static partial class Program
     {
         Invoke(engine, "ReadBackDensity");
         Invoke(engine, "ReadBackAntFields");
+        Invoke(engine, "ReadBackFood");
         Invoke(engine, "ReadBackParticles");
         var state = new Dictionary<string, byte[]>();
-        foreach (string name in new[] { "densityReadback", "antFoodReadback", "antBaseReadback", "antFoodRemainingReadback", "particlePositionReadback", "particleDirectionReadback", "particleYAxisReadback", "particleHomeReadback", "particleHomeAxesReadback", "particleAuxReadback", "populationStateReadback" })
+        foreach (string name in new[] { "densityReadback", "antFoodReadback", "antBaseReadback", "foodReadback", "particlePositionReadback", "particleDirectionReadback", "particleYAxisReadback", "particleHomeReadback", "particleHomeAxesReadback", "particleAuxReadback", "populationStateReadback" })
         {
             object? data = engine.GetType().GetField(name, Instance)!.GetValue(engine);
             state.Add(name, data is Array array ? Bytes(array) : Array.Empty<byte>());
@@ -220,7 +221,7 @@ internal static partial class Program
             int i = (x * f.Y + y) * f.Z + z;
             bool isActive = active == null || (active[i >> 5] & 1u << (i & 31)) != 0;
             bool boundary = (f.X > 1 && (x == 0 || x == f.X - 1)) || (f.Y > 1 && (y == 0 || y == f.Y - 1)) || (f.Z > 1 && (z == 0 || z == f.Z - 1));
-            float expectedFood = !isActive || boundary && !f.Wrap ? 0 : Math.Max(food[i] + Get<float[]>(input, "InitialAntFood")[i] - (float)f.FoodDecay, 0);
+            float expectedFood = !isActive || boundary && !f.Wrap ? 0 : Math.Max(food[i] + Get<float[]>(input, "InitialFood")[i] - (float)f.FoodDecay, 0);
             float expectedHome = !isActive ? 0 : Math.Max(home[i] - (float)f.BaseDecay, 0);
             float actualFood = BitConverter.ToSingle(state["antFoodReadback"], i * 4);
             float actualHome = BitConverter.ToSingle(state["antBaseReadback"], i * 4);
@@ -310,7 +311,7 @@ internal static partial class Program
         Set(input, "GroupData0", f.Mixed ? new[] { .13f, 1.75f, .63f, 0f, .11f, 1.5f, .6f, 0f } : new[] { .13f, 1.75f, .63f, 0f });
         Set(input, "GroupData1", f.Mixed ? new[] { .41f, 1f, .15f, 17f, .39f, 0f, .07f, 0f } : new[] { .41f, 1f, .15f, 17f });
         Set(input, "GroupColorData", f.Mixed ? new[] { 1f, .5f, .1f, 1f, .2f, .8f, .3f, 1f } : new[] { 1f, .5f, .1f, 1f });
-        Set(input, "VoxelDensity", density); Set(input, "AntFoodPheromone", food); Set(input, "AntBasePheromone", home); Set(input, "InitialAntFood", remaining);
+        Set(input, "VoxelDensity", density); Set(input, "AntFoodPheromone", food); Set(input, "AntBasePheromone", home); Set(input, "InitialFood", remaining);
         if (f.Masks) { Set(input, "ActiveVoxelFlags", active); Set(input, "VoxelFlags", valid); }
         if (f.Limits)
         {

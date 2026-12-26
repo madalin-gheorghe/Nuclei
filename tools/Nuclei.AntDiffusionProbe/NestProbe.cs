@@ -24,7 +24,7 @@ internal static partial class Program
             Set(input,"ParticleHomesXyz",home.Select((v,i)=>(i==0?f.X:i==1?f.Y:f.Z)==1?0f:v).Concat(home.Select((v,i)=>(i==0?f.X:i==1?f.Y:f.Z)==1?0f:v)).ToArray());Set(input,"ParticleParentIndices",new[]{At(positions,0),At(positions,3)});
             Set(input,"ParticleGroupIndices",new[]{0,0});Set(input,"ParticleAges",new[]{40,40});Set(input,"ParticleAntStates",new[]{1u,1u});Set(input,"ParticleAntLaunchBoundaryStates",new[]{1u,1u});
             Set(input,"GroupData0",new[]{2f,2f,.7f,0f});Set(input,"GroupData1",new[]{.7f,1f,.2f,1f});
-            foreach(var name in new[]{"VoxelDensity","AntFoodPheromone","AntBasePheromone","InitialAntFood"})Set(input,name,new float[n]);
+            foreach(var name in new[]{"VoxelDensity","AntFoodPheromone","AntBasePheromone","InitialFood"})Set(input,name,new float[n]);
             Set(settings,"DynamicPopulation",dynamic);Set(settings,"MinimumPopulation",0);Set(settings,"MaximumPopulation",8);Set(settings,"Decay",0d);
             object dimension=RequiredType("Nuclei4.SolverGpuDimensionMode").GetMethod("FromResolution",Static)!.Invoke(null,new object[]{f.X,f.Y,f.Z})!;
             using var engine=(IDisposable)FoodEngine(input,settings);
@@ -70,7 +70,7 @@ internal static partial class Program
                 Set(input,"ParticleParentIndices",new[]{((int)pos[0]*f.Y+(int)pos[1])*f.Z+(int)pos[2]});Set(input,"ParticleGroupIndices",new[]{0});
                 Set(input,"ParticleAges",new[]{40});Set(input,"ParticleAntStates",new[]{1u});Set(input,"ParticleAntLaunchBoundaryStates",new[]{1u});
                 Set(input,"GroupData0",new[]{.001f,sensor,.7f,0f});Set(input,"GroupData1",new[]{.7f,1f,0f,1f});
-                foreach(var name in new[]{"VoxelDensity","AntFoodPheromone","AntBasePheromone","InitialAntFood"})Set(input,name,new float[n]);
+                foreach(var name in new[]{"VoxelDensity","AntFoodPheromone","AntBasePheromone","InitialFood"})Set(input,name,new float[n]);
                 object dim=RequiredType("Nuclei4.SolverGpuDimensionMode").GetMethod("FromResolution",Static)!.Invoke(null,new object[]{f.X,f.Y,f.Z})!;
                 using var engine=(IDisposable)FoodEngine(input,settings);Invoke(engine,"Step",settings,dim,2,false,false,false);var state=Snapshot(engine);
                 return Enumerable.Range(0,3).Select(i=>BitConverter.ToSingle(state["particleDirectionReadback"],i*4)).ToArray();
@@ -99,8 +99,8 @@ internal static partial class Program
             Set(input,"ParticleHomesXyz",home.Concat(home).ToArray());Set(input,"ParticleParentIndices",new[]{At(pos),At(pos)});Set(input,"ParticleGroupIndices",new[]{0,0});
             Set(input,"ParticleAges",new[]{40,40});Set(input,"ParticleAntStates",new[]{scenario=="obstacle"?1u:0u,scenario=="obstacle"?1u:0u});Set(input,"ParticleAntLaunchBoundaryStates",new[]{1u,1u});
             Set(input,"GroupData0",new[]{scenario=="obstacle"?2f:0f,2f,.7f,0f});Set(input,"GroupData1",new[]{.7f,1f,.2f,1f});
-            foreach(var name in new[]{"VoxelDensity","AntFoodPheromone","AntBasePheromone","InitialAntFood"})Set(input,name,new float[n]);
-            if(scenario=="pickup"){var food=new float[n];food[At(pos)]=.5f;Set(input,"InitialAntFood",food);}
+            foreach(var name in new[]{"VoxelDensity","AntFoodPheromone","AntBasePheromone","InitialFood"})Set(input,name,new float[n]);
+            if(scenario=="pickup"){var food=new float[n];food[At(pos)]=.5f;Set(input,"InitialFood",food);}
             if(scenario=="obstacle"){var flags=Enumerable.Repeat(uint.MaxValue,(n+31)/32).ToArray();flags[At(home)>>5]&=~(1u<<(At(home)&31));Set(input,"VoxelFlags",flags);}
             if(scenario=="death"){Set(settings,"DynamicPopulation",true);Set(settings,"MinimumPopulation",0);Set(settings,"MaximumPopulation",8);Set(settings,"RandomDeathProbability",1d);}
             object dim=RequiredType("Nuclei4.SolverGpuDimensionMode").GetMethod("FromResolution",Static)!.Invoke(null,new object[]{f.X,f.Y,f.Z})!;
@@ -110,7 +110,7 @@ internal static partial class Program
             if(scenario=="pickup")
             {
                 int offset=Get<int>(engine,"particleAntStateOffset");uint carried=BitConverter.ToUInt32(state["Deposits"],offset*4)+BitConverter.ToUInt32(state["Deposits"],(offset+1)*4);
-                Assert(carried==1,"shared food picked up twice");Assert(BitConverter.ToUInt32(state["antFoodRemainingReadback"],At(pos)*4)==0,"fractional food remains");
+                Assert(carried==1,"shared food picked up twice");Assert(BitConverter.ToUInt32(state["foodReadback"],At(pos)*4)==0,"fractional food remains");
             }
             if(scenario=="obstacle")Assert(BitConverter.ToUInt32(state["ParticleCounts"],At(home)*4)==0,"overlap bypassed obstacle");
             cases++;

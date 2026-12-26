@@ -76,7 +76,7 @@ internal static class Program
         Set(input, "VoxelSize", 1f);
         Set(input, "HasAntParticles", ants); Set(input, "HasSlimeParticles", scenario != "ant-only");
         Set(input, "VoxelDensity", slime); Set(input, "AntFoodPheromone", food); Set(input, "AntBasePheromone", home);
-        Set(input, "InitialAntFood", remaining);
+        Set(input, "InitialFood", remaining);
         object settings = Create("Nuclei4.SolverGpuSettings");
         object dimension = RequiredType("Nuclei4.SolverGpuDimensionMode").GetMethod("FromResolution", Static)!
             .Invoke(null, new object[] { nx, ny, nz })!;
@@ -94,7 +94,7 @@ internal static class Program
             var retained = new Dictionary<int, (object Frame, byte[] Gradient)>();
             foreach (int requested in ants ? new[] { 8, 9, 10, 11, 13, 6, 7, 12, 8 } : new[] { 7, 11, 13, 6, 12 })
             {
-                int field = requested == 12 ? 7 : requested == 6 ? 13 : requested;
+                int field = requested == 12 ? 7 : requested == 13 ? 6 : requested;
                 object frame = Invoke(engine, "CreateVoxelFieldPreviewFrame", requested, dimension, 0f, float.MaxValue, scale)
                     ?? throw new InvalidOperationException($"Missing {scenario} preview {requested}.");
                 Assert(Get<int>(frame, "ValueIndex") == field, "Unexpected source field.");
@@ -113,7 +113,7 @@ internal static class Program
                     {
                         IntPtr previousHandle = Get<IntPtr>(previous.Value.Frame, "GradientSharedHandle");
                         Assert((Get<IntPtr>(frame, "GradientSharedHandle") == previousHandle) == (previous.Key == field),
-                            "Different source fields require distinct gradient textures; slime 7/12 must share one.");
+                            "Different source fields require distinct gradient textures; legacy aliases must share one.");
                         Assert(Read(engine, previous.Value.Frame, true).AsSpan().SequenceEqual(previous.Value.Gradient),
                             $"Selecting field {requested} overwrote the retained field {previous.Key} gradient.");
                     }
@@ -151,20 +151,20 @@ internal static class Program
             if (volume && scenario == "mixed" && !DensityOnly)
             {
                 var before = new Dictionary<int, byte[]>();
-                foreach (int field in new[] { 7, 8, 9, 10, 11, 13 })
+                foreach (int field in new[] { 7, 8, 9, 10, 11, 6 })
                     before[field] = Read(engine, Invoke(engine, "CreateVoxelFieldPreviewFrame", field, dimension, 0f, float.MaxValue, 1)!, true);
                 Set(settings, "Diffuse", 0d); Set(settings, "AntFoodDiffuse", 0d); Set(settings, "AntBaseDiffuse", 0d);
                 Set(settings, "Decay", 0.25d); Set(settings, "AntFoodDecay", 0.25d); Set(settings, "AntBaseDecay", 0.25d);
                 // Deplete the packed food channel without resetting the engine.
                 // Both preview modes must refresh from this live GPU state.
-                Invoke(engine, "UploadFoodChannel", new float[nx * ny * nz], Get<int>(engine, "foodRemainingOffset"));
+                Invoke(engine, "UploadFoodChannel", new float[nx * ny * nz], Get<int>(engine, "foodOffset"));
                 Invoke(engine, "Step", settings, dimension, 2, false, false, false);
                 foreach (int field in before.Keys)
                 {
                     object updated = Invoke(engine, "CreateVoxelFieldPreviewFrame", field, dimension, 0f, float.MaxValue, 1)!;
                     byte[] density = Read(engine, updated, false), gradient = Read(engine, updated, true);
                     ValidateGradient(updated, density, gradient, field);
-                    if (field == 13 || field == 11)
+                    if (field == 6 || field == 11)
                         for (int offset = 12; offset < density.Length; offset += 16)
                             Assert(BitConverter.ToSingle(density, offset) == 0, "Depleted food remained visible in field " + field);
                     Assert(!gradient.AsSpan().SequenceEqual(before[field]), $"Field {field} reused a stale gradient after a solver step.");
@@ -306,7 +306,7 @@ internal static class Program
             int p = ((z / columns * ny + y) * width + z % columns * nx + x) * 4;
             float selected = field switch { 7 => values[p], 8 => values[p + 1], 9 => values[p + 2],
                 10 => Math.Max(values[p + 1], values[p + 2]),
-                11 => Math.Max(values[p], Math.Max(values[p + 1], values[p + 2])), 13 => 0,
+                11 => Math.Max(values[p], Math.Max(values[p + 1], values[p + 2])), 6 => 0,
                 _ => throw new ArgumentOutOfRangeException(nameof(field)) };
             // Existing slime normals intentionally stay based on the slime channel.
             return field == 7 ? Math.Max(0, selected) : Math.Max(0, Math.Max(values[p + 3], selected));

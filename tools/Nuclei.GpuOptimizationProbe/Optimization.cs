@@ -78,7 +78,7 @@ internal static partial class Program
     static void MakeSlimeInput(object input, float scale)
     {
         Set(input, "HasAntParticles", false); Set(input, "HasSlimeParticles", true);
-        Set(input, "AntFoodPheromone", null); Set(input, "AntBasePheromone", null); Set(input, "InitialAntFood", null);
+        Set(input, "AntFoodPheromone", null); Set(input, "AntBasePheromone", null); Set(input, "InitialFood", null);
         Set(input, "GroupData0", new[] { 3f * scale, 9f * scale, MathF.PI / 4, 0f });
         Set(input, "GroupData1", new[] { MathF.PI / 4, 0f, 1f, 0f });
         Set(input, "ParticleAntStates", new uint[Get<int>(input, "ParticleCount")]);

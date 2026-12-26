@@ -26,7 +26,7 @@ internal static partial class Program
             Set(input, "GroupData1", new[] { MathF.PI / 2, 1f, .15f, 17f });
             Set(input, "VoxelDensity", new float[n]);
             Set(input, "AntBasePheromone", new float[n]);
-            Set(input, "InitialAntFood", new float[n]);
+            Set(input, "InitialFood", new float[n]);
             float[] scent = new float[n];
             for (int x = 0; x < f.X; x++) for (int y = 0; y < f.Y; y++) for (int z = 0; z < f.Z; z++)
             {

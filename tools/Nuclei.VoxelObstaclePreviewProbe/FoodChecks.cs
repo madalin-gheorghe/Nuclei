@@ -61,7 +61,7 @@ internal static class FoodChecks
             foreach (string name in new[] { "SharedHandle", "Version", "Width", "Height", "ResX", "ResY", "ResZ", "SourceResX", "SourceResY",
                 "SourceResZ", "AtlasColumns", "AtlasRows", "VoxelSize", "UseNewRenderer", "VolumeSampleCount" })
                 Check(Equals(Get(source, name), Get(overlay, name)), "food overlay keeps live source geometry and quality: " + name);
-            Check((int)Get(overlay, "ValueIndex") == 13 && (bool)Get(overlay, "FoodOverlay"), "GPU overlay selects remaining food");
+            Check((int)Get(overlay, "ValueIndex") == 6 && (bool)Get(overlay, "FoodOverlay"), "GPU overlay selects remaining food");
             Check((float)Get(overlay, "MinimumThreshold") == 0 && (float)Get(overlay, "MaximumThreshold") == float.MaxValue,
                 "signal thresholds cannot hide food");
             Check(!(bool)Get(overlay, "UseCustomColor") && !(bool)Get(overlay, "FancyRender")
@@ -73,58 +73,32 @@ internal static class FoodChecks
     {
         object component = Activator.CreateInstance(main.GetType("Nuclei4.Preview_Voxel", true));
         object data = Grid(4, 3, 1);
-        float[] sources = new float[12], authoredAnt = new float[12], remaining = new float[12];
-        sources[0] = .0001f; authoredAnt[1] = 7; remaining[2] = .0001f;
-        Set(data, "Food", Map(-1, sources)); Set(data, "AntFood", Map(-1, authoredAnt));
+        float[] sources = new float[12], liveFood = new float[12];
+        sources[0] = .0001f;
+        liveFood[2] = .0001f;
+        Set(data, "Food", Map(-1, sources));
         object dynamic = Activator.CreateInstance(main.GetType("Nuclei4.VoxelDynamicData", true), true);
-        Set(dynamic, "RemainingFood", remaining);
+        Set(dynamic, "Food", liveFood);
         object field = Activator.CreateInstance(main.GetType("Nuclei4.VoxelField", true), All, null, new[] { data, dynamic, null }, null);
-        Set(field, "DynamicStateSynchronizer", (Action)(() => throw new Exception("Food overlay triggered a live field readback.")));
         Set(component, "voxel", field);
-        Set(component, "min", .9); Set(component, "max", 1d); Set(component, "colour", Color.Red);
-        foreach (int fieldIndex in new[] { 7, 8, 9, 10, 11, 12 })
+        Set(component, "valueIndex", 6);
+        Invoke(component, "updateFoodPreview", .01, false);
+        object original = Get(component, "foodPreview");
+        CheckMembership(original, 4, 3, 1, i => i == 2, .01);
+        liveFood[2] = 0;
+        liveFood[3] = 3;
+        Invoke(component, "updateFoodPreview", .01, false);
+        Disposed(original);
+        CheckMembership(Get(component, "foodPreview"), 4, 3, 1, i => i == 3, .01);
+        foreach (int fieldIndex in new[] { 0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12 })
         {
             Set(component, "valueIndex", fieldIndex);
             Invoke(component, "updateFoodPreview", .01, false);
-            CheckMembership(Get(component, "foodPreview"), 4, 3, 1, i => i == 0 || i == 2, .01);
-        }
-        Check(Registered(component), "CPU food joins final foreground display pass");
-        Invoke(component, "disableGpuDensityPreview");
-        Check(!Registered(component), "disabling a CPU food preview removes display registration");
-        Invoke(component, "updateFoodPreview", .01, false);
-        object original = Get(component, "foodPreview");
-        remaining[2] = 0;
-        Invoke(component, "updateFoodPreview", .01, false);
-        CheckMembership(Get(component, "foodPreview"), 4, 3, 1, i => i == 0, .01);
-        Disposed(original);
-        remaining[2] = 3;
-        Invoke(component, "updateFoodPreview", .01, true);
-        original = Get(component, "foodPreview");
-        CheckMembership(original, 4, 3, 1, i => i == 0, .01);
-        foreach (int fieldIndex in new[] { 7, 8, 9, 10, 11, 12 })
-        {
-            Set(component, "valueIndex", fieldIndex);
-            Invoke(dynamic, "IncrementVersion");
-            Invoke(component, "updateFoodPreview", .01, true);
-            Check(ReferenceEquals(original, Get(component, "foodPreview")), "GPU field changes reuse authored slime-food geometry");
-        }
-        Set(data, "Food", Map(0));
-        Invoke(component, "updateFoodPreview", .01, true);
-        Check(!ReferenceEquals(original, Get(component, "foodPreview")), "replacing authored food invalidates GPU overlay");
-        Disposed(original);
-        CheckMembership(Get(component, "foodPreview"), 4, 3, 1, _ => false, .01);
-        foreach (int fieldIndex in new[] { 0, 1, 2, 3, 4, 5, 6, 13 })
-        {
-            Set(component, "valueIndex", fieldIndex);
-            Invoke(component, "updateFoodPreview", .01, true);
             Check(Get(component, "foodPreview") == null, "unrelated preview has no food overlay");
         }
-        Set(component, "valueIndex", 11);
-        Invoke(component, "updateFoodPreview", .01, false);
-        original = Get(component, "foodPreview");
-        Invoke(component, "clearFoodPreview");
-        Check(Get(component, "foodPreview") == null, "clearing component removes food overlay");
-        Disposed(original);
+        Set(component, "valueIndex", 6);
+        Invoke(component, "updateFoodPreview", .01, true);
+        Check(Get(component, "foodPreview") == null, "GPU Food preview uses only the live atlas");
         Invoke(component, "clearPreviewCache");
         Check(!Registered(component), "clearing component cache releases foreground registration");
     }
