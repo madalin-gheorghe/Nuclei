@@ -41,6 +41,13 @@ namespace Nuclei5
         public int DeathMaximumNeighbours = 10;
         public int DeathFrequency = 5;
 
+        internal SolverGpuSettings WithWrapBoundaries(bool wrap)
+        {
+            var copy = (SolverGpuSettings)MemberwiseClone();
+            copy.WrapBoundaries = wrap;
+            return copy;
+        }
+
         public static SolverGpuSettings FromStrings(IList<string> settings)
         {
             SolverGpuSettings parsed = new SolverGpuSettings();
@@ -248,3 +255,4 @@ namespace Nuclei5
         }
     }
 }
+

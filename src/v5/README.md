@@ -39,6 +39,10 @@ Use one **Construct Voxels** grid and place **Simulation Setup** once per simula
 
 A simple test adds `0.003 * A` from the slime chemoattractant field to RD concentration B. A second recipe can use B as its input to set the slime speed multiplier to `0.5 + 1.5 * clamp(A, 0, 1)`. The letter A in each formula denotes its first input. Each recipe reads the last completed state. An RD substep advances the chemistry without applying the same deposit again.
 
+## Partition Voxels (GH1)
+
+Connect **Partition Voxels** between Construct Voxels (or mapped voxels) and the particle constructor / GPU solver. X, Y and Z divide the voxel grid into equal integer-sized domains; maps remain global. Each domain wraps movement, sensing and diffusion locally. The current mode supports static slime populations with periodic boundaries; setting Wrap OFF produces an informational notice and forces Wrap ON for that solver. The planar divider overlay follows the component preview setting. The all-ones layout retains the existing single-domain behavior. GH2, coupled solvers, dynamic populations and non-periodic partitions are not supported by this feature.
+
 ## Verification status
 
 The earlier GH1 candidate reopened eight examples in each of two reviews. Both reviewers passed 70 checks outside the document-opening group. Ordinary startup and file opening remain unresolved. The renderer and GH1 component changed subsequently. That combined build still needs full qualification. Earlier performance numbers cover a predecessor of the floor-shadow fix.

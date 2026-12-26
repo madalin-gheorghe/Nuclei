@@ -114,6 +114,16 @@ namespace Nuclei5
 
     internal sealed class VoxelGridData
     {
+        public int PartitionX { get; private set; } = 1;
+        public int PartitionY { get; private set; } = 1;
+        public int PartitionZ { get; private set; } = 1;
+        public VoxelGridData WithPartitions(int x, int y, int z)
+        {
+            if (x<1 || y<1 || z<1 || ResX<1 || ResY<1 || ResZ<1 || ResX%x!=0 || ResY%y!=0 || ResZ%z!=0 || (ResX>1 && ResX/x<2) || (ResY>1 && ResY/y<2) || (ResZ>1 && ResZ/z<2))
+                throw new ArgumentException("Division counts must divide actual voxel counts and leave at least two voxels per active axis.");
+            checked { _ = x*y*z; }
+            var copy=CloneSharedMaps(); copy.PartitionX=x; copy.PartitionY=y; copy.PartitionZ=z; return copy;
+        }
         public readonly int ResX;
         public readonly int ResY;
         public readonly int ResZ;
@@ -392,6 +402,7 @@ namespace Nuclei5
             VoxelGridData result = activeCount == Count
                 ? CreateFullDomain(ResX, ResY, ResZ, VoxelSize)
                 : CreatePartialDomain(ResX, ResY, ResZ, VoxelSize, activeMask, activeCount);
+            result.PartitionX=PartitionX; result.PartitionY=PartitionY; result.PartitionZ=PartitionZ;
 
             result.Density = Density;
             result.MinimumDensity = MinimumDensity;
@@ -433,6 +444,7 @@ namespace Nuclei5
             VoxelGridData result = activeCount == Count
                 ? CreateFullDomain(ResX, ResY, ResZ, VoxelSize)
                 : CreatePartialDomain(ResX, ResY, ResZ, VoxelSize, activeWords, activeCount);
+            result.PartitionX=PartitionX; result.PartitionY=PartitionY; result.PartitionZ=PartitionZ;
 
             result.Density = Density;
             result.MinimumDensity = MinimumDensity;
@@ -639,6 +651,7 @@ namespace Nuclei5
             hash = HashInt(hash, ResY);
             hash = HashInt(hash, ResZ);
             hash = HashDouble(hash, VoxelSize);
+            hash = HashInt(HashInt(HashInt(hash, PartitionX), PartitionY), PartitionZ);
             hash = HashInt(hash, ActiveCount);
             hash = HashInt(hash, AllVoxelsActive ? 1 : 0);
 
@@ -865,6 +878,7 @@ namespace Nuclei5
                 activeWords,
                 activeWordPrefix,
                 ActiveCount);
+            result.PartitionX=PartitionX; result.PartitionY=PartitionY; result.PartitionZ=PartitionZ;
             result.Density = Density;
             result.MinimumDensity = MinimumDensity;
             result.MaximumDensity = MaximumDensity;
