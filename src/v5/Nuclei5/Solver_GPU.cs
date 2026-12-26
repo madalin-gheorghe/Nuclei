@@ -152,6 +152,14 @@ namespace Nuclei5
 
             stageStart = Stopwatch.GetTimestamp();
             SolverGpuSettings solverSettings = setup?.Settings ?? SolverGpuSettings.FromStrings(settings);
+            bool partitioned = inputVoxels.Data.PartitionX != 1 || inputVoxels.Data.PartitionY != 1 || inputVoxels.Data.PartitionZ != 1;
+            bool partitionWrapOverridden = partitioned && !solverSettings.WrapBoundaries;
+            if (partitionWrapOverridden)
+            {
+                // Current partition mode is periodic. Do not mutate a shared Setup settings object.
+                solverSettings = solverSettings.WithWrapBoundaries(true);
+                AddRuntimeMessage(GH_RuntimeMessageLevel.Remark, "Partition Voxels requires periodic local domains. Wrap is OFF in Settings and has been overridden to ON for this solver.");
+            }
             latestSolverSettings = solverSettings;
             if (voxels != null)
             {
@@ -416,6 +424,8 @@ namespace Nuclei5
                 Message = gpuFaultMessage != null ? gpuFaultStatus : "GPU unavailable";
                 AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, gpuStatus.Message);
             }
+
+            if (partitionWrapOverridden) Message += "\nWrap forced ON (partitions)";
 
             DA.SetData(2, CreateStatus(solverSettings, solverResult)
                 + (populationCapacityExceeded ? " | paused: " + populationCapacityWarning : ""));
@@ -745,7 +755,8 @@ namespace Nuclei5
                 return resX == 0 && resY == 0 && resZ == 0;
             }
 
-            return inputVoxels.ResX == resX
+            return (inputVoxelReference == null ? inputVoxels.Data.PartitionX==1 && inputVoxels.Data.PartitionY==1 && inputVoxels.Data.PartitionZ==1 : inputVoxels.Data.PartitionX==inputVoxelReference.Data.PartitionX && inputVoxels.Data.PartitionY==inputVoxelReference.Data.PartitionY && inputVoxels.Data.PartitionZ==inputVoxelReference.Data.PartitionZ)
+                && inputVoxels.ResX == resX
                 && inputVoxels.ResY == resY
                 && inputVoxels.ResZ == resZ
                 && Math.Abs(inputVoxels.VoxelSize - voxelSize) < 0.000001
@@ -1845,3 +1856,5 @@ namespace Nuclei5
         }
     }
 }
+
+

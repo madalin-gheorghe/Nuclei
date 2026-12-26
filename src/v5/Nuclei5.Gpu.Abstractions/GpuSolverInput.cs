@@ -6,6 +6,7 @@ namespace Nuclei5
     /// </summary>
     internal class GpuSolverInput
     {
+        public int PartitionX=1, PartitionY=1, PartitionZ=1;
         public int ResX;
         public int ResY;
         public int ResZ;

@@ -4,7 +4,7 @@
 
 Explore the [12 GH1 examples](examples/v5/README.md), run the [offline checks](tools/benchmarks/README.md) or inspect the [renderer experiments](docs/performance/v5/README.md).
 
-This branch includes the Grasshopper 1 Brain solver, reaction–diffusion, slime and ant coupling, the Direct3D volume preview, and an experimental Grasshopper 2 adapter. Start with the [V5 build guide](src/v5/README.md) and [validation summary](src/v5/BASELINE.md). No V5 release binaries are distributed here. The installation instructions below apply to earlier releases.
+This branch includes the Grasshopper 1 Brain solver, reaction–diffusion, slime and ant coupling, the Direct3D volume preview, and an experimental Grasshopper 2 adapter. Start with the [V5 build guide](src/v5/README.md) and [validation summary](src/v5/BASELINE.md). The GH1 Partition Voxels component supports independent periodic slime simulation domains inside one global voxel grid, while preserving global behavior maps. No V5 release binaries are distributed here. The installation instructions below apply to earlier releases.
 
 Nuclei is a generative-design plugin for Grasshopper that combines behavior-based particle simulations with highly customizable voxel environments. Inspired by slime-mold transport networks and ant foraging systems, it allows particles to respond to spatial fields, producing branching networks, evolving patterns, and volumetric structures.
 

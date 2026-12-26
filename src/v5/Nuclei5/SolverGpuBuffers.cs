@@ -53,6 +53,7 @@ namespace Nuclei5
             Field = includeDynamicState ? sourceField.ForkRuntimeState() : sourceField.ForkResetState();
             Field.ConfigureSolverBoundaries(wrapBoundaries);
             VoxelGridData data = Field.Data;
+            PartitionX = data.PartitionX; PartitionY = data.PartitionY; PartitionZ = data.PartitionZ;
             ResX = data.ResX;
             ResY = data.ResY;
             ResZ = data.ResZ;

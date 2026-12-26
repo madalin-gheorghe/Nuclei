@@ -221,6 +221,8 @@ namespace Nuclei5
         ID3D11UnorderedAccessView particlePreviewTextureView;
         ID3D11UnorderedAccessView particleTrailPreviewTextureView;
 
+        readonly int partitionX=1, partitionY=1, partitionZ=1;
+        bool IsPartitioned => partitionX!=1 || partitionY!=1 || partitionZ!=1;
         readonly int resX;
         readonly int resY;
         readonly int resZ;
@@ -405,6 +407,9 @@ namespace Nuclei5
             {
             this.outputSink = outputSink;
 
+            partitionX=snapshot.PartitionX; partitionY=snapshot.PartitionY; partitionZ=snapshot.PartitionZ;
+            if (partitionX<1 || partitionY<1 || partitionZ<1 || snapshot.ResX%partitionX!=0 || snapshot.ResY%partitionY!=0 || snapshot.ResZ%partitionZ!=0 || (snapshot.ResX>1 && snapshot.ResX/partitionX<2) || (snapshot.ResY>1 && snapshot.ResY/partitionY<2) || (snapshot.ResZ>1 && snapshot.ResZ/partitionZ<2)) throw new ArgumentException("Invalid partition layout.");
+            if(IsPartitioned && (snapshot.HasAntParticles || reserveRemainingFoodForRecipe || settings==null || !settings.WrapBoundaries || settings.DynamicPopulation || settings.Division || settings.Death)) throw new NotSupportedException("Experimental partitions require wrapped slime-only static population; coupled solvers are not supported.");
             resX = snapshot.ResX;
             resY = snapshot.ResY;
             resZ = snapshot.ResZ;
@@ -857,7 +862,8 @@ namespace Nuclei5
                 return false;
             }
 
-            return snapshot.ResX == resX
+            return snapshot.PartitionX == partitionX && snapshot.PartitionY == partitionY && snapshot.PartitionZ == partitionZ
+                && snapshot.ResX == resX
                 && snapshot.ResY == resY
                 && snapshot.ResZ == resZ
                 && Math.Abs(snapshot.VoxelSize - voxelSize) < 0.000001f
@@ -1476,6 +1482,7 @@ namespace Nuclei5
             bool syncParticleState,
             bool buildPreviewCache)
         {
+            if(IsPartitioned && (!settings.WrapBoundaries || settings.DynamicPopulation || settings.Division || settings.Death)) throw new NotSupportedException("Experimental partitions require wrapped static population.");
             lastSolverIteration = iteration;
             Stopwatch total = Stopwatch.StartNew();
             Stopwatch stage = Stopwatch.StartNew();
@@ -2374,7 +2381,7 @@ namespace Nuclei5
                 && (enableRadiusOneTilingForValidation
                     || (dimensionMode.Tridimensional && !hasActiveVoxelFlags
                         && resX >= 128 && resY >= 128 && resZ >= 128));
-            if (forceDirectDiffusionForValidation
+            if (IsPartitioned || forceDirectDiffusionForValidation
                 || range < (tileRadiusOne ? 1 : 2)
                 || range > MaximumTiledDiffusionRange)
             {
@@ -2978,6 +2985,7 @@ namespace Nuclei5
             parameters.ChannelDefaultPadding0 = 0;
             parameters.ChannelDefaultPadding1 = 0;
             parameters.HasLiveSpeed = liveSpeedReadView != null ? 1 : 0;
+            parameters.Partitioned = IsPartitioned ? 1 : 0; parameters.LocalX=resX/partitionX; parameters.LocalY=resY/partitionY; parameters.LocalZ=resZ/partitionZ;
             parameters.SlimeDepositOffset = slimeDepositOffset;
             parameters.AntFoodDepositOffset = antFoodDepositOffset;
             parameters.AntBaseDepositOffset = antBaseDepositOffset;
@@ -6807,6 +6815,7 @@ namespace Nuclei5
             public int HighDepositOffset;
             public int AntLaunchBoundaryOffset;
             public int HasLiveSpeed;
+            public int Partitioned, LocalX, LocalY, LocalZ;
         }
 
         [StructLayout(LayoutKind.Sequential)]
@@ -6933,6 +6942,7 @@ cbuffer Params : register(b0)
     int HighDepositOffset;
     int AntLaunchBoundaryOffset;
     int HasLiveSpeed;
+    int Partitioned; int LocalX; int LocalY; int LocalZ;
 }
 
 cbuffer MeshParams : register(b1)
@@ -7225,6 +7235,32 @@ int WrapIndex(int value, int count)
     return value < 0 ? value + count : value;
 }
 
+int PartitionWrapIndex(int value, int source, int size) {
+    int origin=(source/size)*size;
+    return origin+WrapIndex(value-origin,size);
+}
+bool SamePartition(int a, int b) {
+    if(a<0 || b<0) return false;
+    int ax,ay,az,bx,by,bz;
+    Coordinates(a,ax,ay,az); Coordinates(b,bx,by,bz);
+    return ax/LocalX==bx/LocalX && ay/LocalY==by/LocalY && az/LocalZ==bz/LocalZ;
+}
+float3 PartitionWrapPosition(float3 candidate, int sourceIndex) {
+    int x,y,z; Coordinates(sourceIndex,x,y,z);
+    int3 size=int3(LocalX,LocalY,LocalZ);
+    int3 start=(int3(x,y,z)/size)*size;
+    float3 local=candidate/VoxelSize-float3(start);
+    float3 wrapped=local-float3(size)*floor(local/float3(size));
+    float3 resolved=(float3(start)+wrapped)*VoxelSize;
+    // Roundoff at a domain edge must never produce the adjacent domain.
+    // Stay two representable world-coordinate floats inside each active face.
+    float3 lo=float3(start)*VoxelSize, hi=float3(start+size)*VoxelSize;
+    resolved=clamp(resolved,asfloat(asuint(lo)+2u),asfloat(asuint(hi)-2u));
+    if(PlanarXY!=0)resolved.z=candidate.z;
+    if(PlanarXZ!=0)resolved.y=candidate.y;
+    if(PlanarYZ!=0)resolved.x=candidate.x;
+    return resolved;
+}
 bool IsBoundary(int x, int y, int z)
 {
     if (Tridimensional != 0)
@@ -7341,6 +7377,7 @@ bool IsRetainedBlockedParent(int particleIndex, int parentIndex)
 
 bool TryClaimParticleMove(int particleIndex, int currentVoxelIndex, int targetVoxelIndex, bool sourceShared, bool targetShared)
 {
+    if(Partitioned!=0 && !SamePartition(currentVoxelIndex,targetVoxelIndex))return false;
     if (currentVoxelIndex < 0 || currentVoxelIndex >= VoxelCount || targetVoxelIndex < 0 || targetVoxelIndex >= VoxelCount) return false;
     bool sourceOwned = ParticleOwnsVoxel(particleIndex, currentVoxelIndex);
     bool sourceBlocked = IsRetainedBlockedParent(particleIndex, currentVoxelIndex);
@@ -7458,15 +7495,15 @@ float3 WrapSensorPosition(float3 p)
     return p;
 }
 
-float SampleDensity(float3 p)
+float SampleDensity(float3 p, int source)
 {
     if (Wrap != 0)
     {
-        p = WrapSensorPosition(p);
+        p = Partitioned != 0 ? PartitionWrapPosition(p,source) : WrapSensorPosition(p);
     }
 
     int index = VoxelIndexFromPosition(p);
-    if (index < 0) return -1.0;
+    if (index < 0 || (Partitioned!=0 && !SamePartition(source,index))) return -1.0;
 
     int x;
     int y;
@@ -7905,6 +7942,7 @@ bool TryRecoverWalkableStep(int currentParentIndex, int particleIndex, float spe
                 if (PlanarXZ != 0 && y != 0) continue;
                 if (PlanarXY != 0 && z != 0) continue;
 
+                if(Partitioned!=0 && (x/LocalX!=parentX/LocalX || y/LocalY!=parentY/LocalY || z/LocalZ!=parentZ/LocalZ)) continue;
                 int candidateIndex = FlatIndex(x, y, z);
                 if (!IsValidVoxelIndex(candidateIndex) || (Wrap == 0 && IsBoundary(x, y, z))) continue;
 
@@ -8147,9 +8185,9 @@ void MoveParticlesAndDepositCore(uint3 id, bool antOnly, bool slimeOnly)
 
     float food0 = -1.0, food1 = -1.0, food2 = -1.0, food3 = -1.0, food4 = -1.0;
     float edible0 = -1.0, edible1 = -1.0, edible2 = -1.0, edible3 = -1.0, edible4 = -1.0;
-    float value0 = isAnt ? SampleAntField(leftSensor, foundFood, currentParentIndex, particleIndex, antOnly, food0, edible0) : SampleDensity(leftSensor);
-    float value1 = isAnt ? SampleAntField(frontSensor, foundFood, currentParentIndex, particleIndex, antOnly, food1, edible1) : SampleDensity(frontSensor);
-    float value2 = isAnt ? SampleAntField(rightSensor, foundFood, currentParentIndex, particleIndex, antOnly, food2, edible2) : SampleDensity(rightSensor);
+    float value0 = isAnt ? SampleAntField(leftSensor, foundFood, currentParentIndex, particleIndex, antOnly, food0, edible0) : SampleDensity(leftSensor, currentParentIndex);
+    float value1 = isAnt ? SampleAntField(frontSensor, foundFood, currentParentIndex, particleIndex, antOnly, food1, edible1) : SampleDensity(frontSensor, currentParentIndex);
+    float value2 = isAnt ? SampleAntField(rightSensor, foundFood, currentParentIndex, particleIndex, antOnly, food2, edible2) : SampleDensity(rightSensor, currentParentIndex);
     float value3 = -1.0;
     float value4 = -1.0;
 
@@ -8162,13 +8200,13 @@ void MoveParticlesAndDepositCore(uint3 id, bool antOnly, bool slimeOnly)
         if (Wrap == 0) ApplyNonWrappedSensorBoundaries(upSensor, x, y);
         value3 = isAnt
             ? SampleAntField(upSensor, foundFood, currentParentIndex, particleIndex, antOnly, food3, edible3)
-            : SampleDensity(upSensor);
+            : SampleDensity(upSensor, currentParentIndex);
 
         float3 downSensor = position + RotateAroundAxis(sensorPlaneX, y, sensorCos, -sensorSin) * sensorDistance;
         if (Wrap == 0) ApplyNonWrappedSensorBoundaries(downSensor, x, y);
         value4 = isAnt
             ? SampleAntField(downSensor, foundFood, currentParentIndex, particleIndex, antOnly, food4, edible4)
-            : SampleDensity(downSensor);
+            : SampleDensity(downSensor, currentParentIndex);
     }
 
     int bestIndex = ChooseBestSensor(value0, value1, value2, value3, value4);
@@ -8309,7 +8347,8 @@ void MoveParticlesAndDepositCore(uint3 id, bool antOnly, bool slimeOnly)
     }
 
     uint wrapped = 0;
-    ApplyMovementBoundaries(nextPosition, moveDirection, wrapped);
+    if(Partitioned!=0){float3 candidate=nextPosition; nextPosition=PartitionWrapPosition(candidate,currentParentIndex); wrapped=any(candidate!=nextPosition)?1u:0u;}
+    else ApplyMovementBoundaries(nextPosition, moveDirection, wrapped);
     nextPosition = CenterPlanarMovePosition(nextPosition);
 
     int parentIndex = VoxelIndexFromPosition(nextPosition);
@@ -9222,19 +9261,19 @@ void DiffuseAxis(uint3 id : SV_DispatchThreadID)
         if (Axis == 0)
         {
             sx = x + offset;
-            if (Wrap != 0) sx = WrapIndex(sx, ResX);
+            if (Wrap != 0) sx = Partitioned != 0 ? PartitionWrapIndex(sx, x, LocalX) : WrapIndex(sx, ResX);
             else include = sx >= 0 && sx < ResX;
         }
         else if (Axis == 1)
         {
             sy = y + offset;
-            if (Wrap != 0) sy = WrapIndex(sy, ResY);
+            if (Wrap != 0) sy = Partitioned != 0 ? PartitionWrapIndex(sy, y, LocalY) : WrapIndex(sy, ResY);
             else include = sy >= 0 && sy < ResY;
         }
         else
         {
             sz = z + offset;
-            if (Wrap != 0) sz = WrapIndex(sz, ResZ);
+            if (Wrap != 0) sz = Partitioned != 0 ? PartitionWrapIndex(sz, z, LocalZ) : WrapIndex(sz, ResZ);
             else include = sz >= 0 && sz < ResZ;
         }
 
