@@ -22,6 +22,7 @@
     <Compile Include="Bootstrap.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="GrasshopperStage.cs" />
+    <Compile Include="SlimeAntFixtureStage.cs" />
     <Compile Include="PythonValidationStage.cs" />
     <Reference Include="RhinoCommon">
       <HintPath>$(Rhino9Root)\System\netcore\RhinoCommon.dll</HintPath>

@@ -1,6 +1,18 @@
+param([string]$OutputDirectory)
 $ErrorActionPreference='Stop'
-$repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'));$output=Join-Path $repo 'docs/gh2-icon-design-system-checks';[void][IO.Directory]::CreateDirectory((Join-Path $output 'negative'))
-$valid=Join-Path $output 'example-voxel/ExampleVoxelPosition.svg';$source=[IO.File]::ReadAllText($valid);$validator=Join-Path $PSScriptRoot 'Validate-Icons.ps1'
+$repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+if (!$OutputDirectory) {
+    $OutputDirectory = Join-Path $repo ('development/icon-validation/scratch/' + [guid]::NewGuid().ToString('N'))
+}
+$output=[IO.Path]::GetFullPath($OutputDirectory)
+[void][IO.Directory]::CreateDirectory((Join-Path $output 'negative'))
+$example=Join-Path $output 'example-voxel'
+$valid=Join-Path $example 'ExampleVoxelPosition.svg'
+if (!(Test-Path -LiteralPath $valid)) {
+    & node (Join-Path $PSScriptRoot 'create.cjs') --name ExampleVoxelPosition --recipe voxel-extractor --glyph position --out $example
+    if ($LASTEXITCODE) {throw 'Could not generate the validation fixture.'}
+}
+$source=[IO.File]::ReadAllText($valid);$validator=Join-Path $PSScriptRoot 'Validate-Icons.ps1'
 & $validator -SourcePath $valid
 $cases=[ordered]@{
  width=$source.Replace('stroke-width="0.75"','stroke-width="0.6"')

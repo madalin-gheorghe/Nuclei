@@ -44,6 +44,8 @@ internal static class RhinoHost
                 WindowStyle.NoWindow);
             Progress("rhino-core-started", options.StageTimeoutSeconds);
             Console.WriteLine("Rhino version: " + RhinoApp.Version);
+            foreach (Assembly loaded in AppDomain.CurrentDomain.GetAssemblies().Where(value => value.GetName().Name == "Nuclei4"))
+                Console.WriteLine("Nuclei4 already loaded after RhinoCore: " + loaded.Location);
             if (options.SafeMode)
             {
                 if (!RhinoApp.IsSafeModeEnabled)
@@ -65,9 +67,20 @@ internal static class RhinoHost
                 Console.WriteLine("Safe mode active; all three Rhino-MCP plug-ins are unloaded.");
             }
 
-            string stageName = options.RunValidator
-                ? "Nuclei.DefinitionValidationHost.PythonValidationStage"
-                : "Nuclei.DefinitionValidationHost.GrasshopperStage";
+            string stageName = args.Contains("--slime-ants-interactive-fixture", StringComparer.OrdinalIgnoreCase)
+                || args.Contains("--slime-ants-interactive-run", StringComparer.OrdinalIgnoreCase)
+                || args.Contains("--slime-ants-output-inventory", StringComparer.OrdinalIgnoreCase)
+                || args.Contains("--slime-ants-v5-migrate", StringComparer.OrdinalIgnoreCase)
+                || args.Contains("--slime-ants-export-n5", StringComparer.OrdinalIgnoreCase)
+                || args.Contains("--slime-ants-fixture", StringComparer.OrdinalIgnoreCase)
+                || args.Contains("--slime-ants-run", StringComparer.OrdinalIgnoreCase)
+                || args.Contains("--slime-ants-diagnostic", StringComparer.OrdinalIgnoreCase)
+                || args.Contains("--slime-ants-pickup", StringComparer.OrdinalIgnoreCase)
+                || args.Contains("--slime-ants-capture", StringComparer.OrdinalIgnoreCase)
+                ? "Nuclei.DefinitionValidationHost.SlimeAntFixtureStage"
+                : options.RunValidator
+                    ? "Nuclei.DefinitionValidationHost.PythonValidationStage"
+                    : "Nuclei.DefinitionValidationHost.GrasshopperStage";
             Type stageType = Assembly.GetExecutingAssembly().GetType(
                 stageName,
                 throwOnError: true)!;

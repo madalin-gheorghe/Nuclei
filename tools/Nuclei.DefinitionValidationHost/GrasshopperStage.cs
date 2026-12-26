@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Text.Json;
 using Grasshopper.Kernel;
+using Grasshopper.Kernel.Special;
 using Rhino;
 using Rhino.PlugIns;
 using Rhino.Runtime.InProcess;
@@ -57,6 +58,36 @@ internal static class GrasshopperStage
             }
             VerifyNucleiAssemblyOrigin(nucleiObjects, options.V4Gha);
 
+            if (Environment.GetCommandLineArgs().Contains("--advance-definition"))
+            {
+                var inventory = nucleiObjects.OfType<GH_Component>().Select(c => new
+                {
+                    type = c.GetType().Name,
+                    inputs = c.Params.Input.Select((p, index) => new { index, p.Name,
+                        sources = p.Sources.Select(s => s.GetType().Name + ":" + s.Name).ToArray() }).ToArray()
+                }).ToArray();
+                Console.WriteLine("ADVANCE_INVENTORY " + JsonSerializer.Serialize(inventory));
+                Grasshopper.Kernel.GH_Document.EnableSolutions = true;
+                document.Enabled = true;
+                document.NewSolution(false);
+                Console.WriteLine("ADVANCE_INITIAL " + JsonSerializer.Serialize(
+                    nucleiObjects.OfType<GH_Component>().Select(c => new { type = c.GetType().Name,
+                        errors = c.RuntimeMessages(GH_RuntimeMessageLevel.Error).ToArray(),
+                        outputs = c.Params.Output.Select(p => new { p.Name,
+                            values = p.VolatileData.AllData(true).Take(3).Select(v => v?.ToString()).ToArray() }).ToArray() })));
+                var solver = nucleiObjects.OfType<GH_Component>().Single(c => c.GetType().Name == "SolverGPU");
+                var resetToggle = (GH_BooleanToggle)solver.Params.Input[0].Sources.Single();
+                resetToggle.Value = false;
+                resetToggle.ExpireSolution(false);
+                document.NewSolution(false);
+                Console.WriteLine("ADVANCE_STEP " + JsonSerializer.Serialize(new
+                {
+                    iteration = solver.GetType().GetField("iteration", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(solver),
+                    status = solver.Params.Output.Last().VolatileData.AllData(true).FirstOrDefault()?.ToString(),
+                    errors = solver.RuntimeMessages(GH_RuntimeMessageLevel.Error).ToArray()
+                }));
+            }
+
             int wireCount = objects.Sum(CountInputSources);
             var result = new
             {
@@ -84,6 +115,19 @@ internal static class GrasshopperStage
     public static void PreloadForValidator(HostOptions options, string isolatedProfile, RhinoCore core)
     {
         ConfigureGrasshopperProfile(isolatedProfile);
+        Assembly.LoadFrom(options.V4Gha);
+        Console.WriteLine("Preloaded candidate before ComponentServer: " + options.V4Gha);
+        Console.WriteLine("Grasshopper default assembly folder: " + Grasshopper.Folders.DefaultAssemblyFolder);
+        Console.WriteLine("Grasshopper assembly folders: " + string.Join(" | ", Grasshopper.Folders.AssemblyFolders));
+        foreach (var member in typeof(Grasshopper.Folders).GetFields(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
+            Console.WriteLine("Grasshopper.Folders field: " + member.FieldType + " " + member.Name);
+        foreach (var member in typeof(Grasshopper.Folders).GetMembers(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
+            .Where(value => value.Name.Contains("Assembly", StringComparison.OrdinalIgnoreCase)
+                || value.Name.Contains("Plugin", StringComparison.OrdinalIgnoreCase)
+                || value.Name.Contains("Package", StringComparison.OrdinalIgnoreCase)))
+            Console.WriteLine("Grasshopper.Folders member: " + member.MemberType + " " + member.Name);
+        foreach (Assembly loaded in AppDomain.CurrentDomain.GetAssemblies().Where(value => value.GetName().Name == "Nuclei4"))
+            Console.WriteLine("Nuclei4 already loaded before ComponentServer: " + loaded.Location);
         RhinoHost.Progress("grasshopper-rhp-loading", options.StageTimeoutSeconds);
         bool grasshopperLoaded;
         if (options.SafeMode)
@@ -110,6 +154,8 @@ internal static class GrasshopperStage
 
         var server = Grasshopper.Instances.ComponentServer
             ?? throw new InvalidOperationException("Grasshopper component server is unavailable after initialization.");
+        foreach (Assembly loaded in AppDomain.CurrentDomain.GetAssemblies().Where(value => value.GetName().Name == "Nuclei4"))
+            Console.WriteLine("Nuclei4 loaded after ComponentServer: " + loaded.Location);
         var skipped = new HashSet<string>(
             (options.SkipExtras ?? string.Empty)
                 .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
