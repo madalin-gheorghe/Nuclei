@@ -1,7 +1,7 @@
 """Independently verify and aggregate FD3 settings-only host captures."""
 import hashlib,json,sys
 from pathlib import Path
-base=Path('.codex-temp-gh2-reference');candidate='FD3E82096DD23C9C4766CBB615F137B4BBDD0D9672F81D61F57742033AE90F3C'
+base=Path('development/gh2-validation/scratch');candidate='FD3E82096DD23C9C4766CBB615F137B4BBDD0D9672F81D61F57742033AE90F3C'
 runs=['82ec20ce193b4aa2a59776c8c400e2fc','a77a29c0346c4e3bb770ceb8f5a66a22','ad8adf8784374a769b17f90bbda32e31','f8b2eb614fb64cc2a208cb22f818a43d','fea20b09049147d9b8cb7a33ebca91be','351fe6649eb64b398bf42e5e4fdb3e7f']
 read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper()

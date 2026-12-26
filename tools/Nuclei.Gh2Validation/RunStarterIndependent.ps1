@@ -3,15 +3,15 @@ param(
     [ValidateRange(3,30)][int]$CalibrationGh1 = 3,
     [ValidateRange(1,30)][int]$HeldoutPairs = 3,
     [ValidateRange(30,600)][int]$TimeoutSeconds = 180,
-    [string]$Gh1Source = 'C:\Nuclei\.codex-temp-gh2-reference\trail-candidate\Nuclei4\bin\Release\net7.0-windows',
-    [string]$Gh2Source = 'C:\Nuclei\.codex-temp-gh2-reference\trail-candidate\Nuclei4.GH2\bin\Release\net8.0-windows',
+    [string]$Gh1Source = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh2-validation\scratch\trail-candidate\Nuclei4\bin\Release\net7.0-windows'))),
+    [string]$Gh2Source = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh2-validation\scratch\trail-candidate\Nuclei4.GH2\bin\Release\net8.0-windows'))),
     [string]$RhinoExe = 'C:\Program Files\Rhino 9\System\Rhino.exe',
     [Parameter(Mandatory=$true)][string]$PythonExe
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run = Join-Path $repo ('.codex-temp-gh2-reference\starter-independent-' + [guid]::NewGuid().ToString('N'))
+$run = Join-Path $repo ('development\gh2-validation\scratch\starter-independent-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $run | Out-Null
 $shared1 = (Get-FileHash (Join-Path $Gh1Source 'Nuclei4.gha') -Algorithm SHA256).Hash
 $shared2 = (Get-FileHash (Join-Path $Gh2Source 'Nuclei4.dll') -Algorithm SHA256).Hash

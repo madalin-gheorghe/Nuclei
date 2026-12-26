@@ -3,10 +3,10 @@ param([ValidateRange(15, 600)][int]$TimeoutSeconds = 90, [switch]$PreviewSample,
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run = Join-Path $repo ('.codex-temp-gh2-reference\lifecycle-' + [guid]::NewGuid().ToString('N'))
+$run = Join-Path $repo ('development\gh2-validation\scratch\lifecycle-' + [guid]::NewGuid().ToString('N'))
 $stage = Join-Path $run 'gh2'
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
-if (-not $Gh2Source) { $Gh2Source = Join-Path $repo '.codex-temp-gh2-reference\test-host\GH2-parity-20261201' }
+if (-not $Gh2Source) { $Gh2Source = Join-Path $repo 'development\gh2-validation\scratch\test-host\GH2-parity-20261201' }
 $source = $Gh2Source
 Get-ChildItem -LiteralPath $source -File | Where-Object Extension -in '.dll','.rhp','.json','.config' | Copy-Item -Destination $stage
 $env:NUCLEI_GH2_IDENTITY_RESULT = Join-Path $run 'identity.log'

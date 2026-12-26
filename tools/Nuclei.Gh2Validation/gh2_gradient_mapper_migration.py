@@ -1,7 +1,7 @@
 """User-authorized07 image mapper replacement, saved separately before layout."""
 from Grasshopper2.Doc import FileContents,BackupMethod
 SolutionServer.EnableSolutions=False
-e=os.path.join(repo,'.codex-temp-gh2-reference','layout-07-review-20261203')
+e=os.path.join(repo,'development/gh2-validation/scratch','layout-07-review-20261203')
 rows=json.load(open(os.path.join(e,'native-conversion.json')))
 doc=reopen(os.path.join(e,'07-conversion-before.ghz'))
 objects={str(o.InstanceId):o for o in doc.Objects.PrimaryAndSecondary}
@@ -13,7 +13,7 @@ tree_paths=System.Activator.CreateInstance(item(159).GetType().Assembly.GetType(
 tree_paths.UserName='Tree Paths'
 doc.Objects.Add(tree_paths,item(161).Attributes.Pivot)
 doc.Objects.Add(mapper,PointF(2302,338));doc.Objects.Add(extractor,PointF(4511,1600))
-asset=os.path.join(repo,'reviews/GH2-layouts','07_Gradient_Map_Layout_Review','Assets','07-gradient-image.png')
+asset=os.path.join(repo,'development/gh2-layouts/scratch','07_Gradient_Map_Layout_Review','Assets','07-gradient-image.png')
 mapper.GetType().GetMethod('ImportEmbeddedImage',flags).Invoke(mapper,System.Array[object]([System.IO.File.ReadAllBytes(asset),'07-gradient-image.png']))
 removed=[100,101,102,103,104,105,107,108,112,161,186]
 removed_ids=[str(item(i).InstanceId) for i in removed]

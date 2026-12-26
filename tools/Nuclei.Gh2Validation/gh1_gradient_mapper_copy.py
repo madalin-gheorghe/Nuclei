@@ -5,7 +5,7 @@ from System.Drawing import PointF as GhPoint
 import hashlib
 GH_Document.EnableSolutions=False
 source=os.path.join(repo,'examples','v4','07_Gradient Map.gh')
-destination=os.path.join(repo,'reviews/GH2-layouts','07_Gradient_Map_Layout_Review','GH1_Revised','07_Gradient Map.gh')
+destination=os.path.join(repo,'development/gh2-layouts/scratch','07_Gradient_Map_Layout_Review','GH1_Revised','07_Gradient Map.gh')
 if not os.path.isdir(os.path.dirname(destination)):os.makedirs(os.path.dirname(destination))
 original_hash=hashlib.sha256(open(source,'rb').read()).hexdigest()
 def load_gh1(path):
@@ -32,7 +32,7 @@ mapper.CreateAttributes();mapper.Attributes.Pivot=GhPoint(1300,300)
 extractor.CreateAttributes();extractor.Attributes.Pivot=GhPoint(4240,1550)
 mapper.Hidden=True;extractor.Hidden=True
 doc1.AddObject(mapper,False);doc1.AddObject(extractor,False)
-asset=os.path.join(repo,'reviews/GH2-layouts','07_Gradient_Map_Layout_Review','Assets','07-gradient-image.png')
+asset=os.path.join(repo,'development/gh2-layouts/scratch','07_Gradient_Map_Layout_Review','Assets','07-gradient-image.png')
 mapper.GetType().GetField('embeddedImage',flags).SetValue(mapper,System.IO.File.ReadAllBytes(asset))
 mapper.GetType().GetField('imageName',flags).SetValue(mapper,'07-gradient-image.png')
 mapper.GetType().GetMethod('RestoreImage',flags).Invoke(mapper,None)
@@ -56,7 +56,7 @@ voxel_index=next(i for i,p in enumerate(old[191].Params.Input) if p.Name=='Voxel
 wire(mapper,0,old[191],voxel_index,True)
 wire(mapper,0,extractor,0);wire(old[186],None,extractor,1);wire(extractor,0,old[59],2,True)
 # Use the original group memberships, recorded before removal.
-groups=json.load(open(os.path.join(repo,'.codex-temp-gh2-reference','layout-07-review-20261203','gh1-workflow.json')))
+groups=json.load(open(os.path.join(repo,'development/gh2-validation/scratch','layout-07-review-20261203','gh1-workflow.json')))
 for row in groups:
     members=row.get('members',[])
     g=doc1.FindObject(System.Guid(row['id']),False)

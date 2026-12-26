@@ -3,10 +3,10 @@ from GH_IO.Serialization import GH_Archive
 from Grasshopper.Kernel import GH_Document
 from Grasshopper2.UI import Editor
 SolutionServer.EnableSolutions=False
-palette=json.loads(System.IO.File.ReadAllText(os.path.join(repo,'.codex-temp-gh2-reference','slime-group-colours-20261202','gh1-palette.json')).lstrip(u'\ufeff'))
+palette=json.loads(System.IO.File.ReadAllText(os.path.join(repo,'development/gh2-validation/scratch','slime-group-colours-20261202','gh1-palette.json')).lstrip(u'\ufeff'))
 result['gh1_palette']=[p for p in palette if p['file']=='01_Slime Intro.gh']
 yellow_only=result['mode']=='particleyellow'
-baseline=os.path.join(repo,'reviews/GH2-layouts','Slime_Intro_Layout_Review','01_Slime Intro.Colours.ghz' if yellow_only else '01_Slime Intro.ghz')
+baseline=os.path.join(repo,'development/gh2-layouts/scratch','Slime_Intro_Layout_Review','01_Slime Intro.Colours.ghz' if yellow_only else '01_Slime Intro.ghz')
 doc=reopen(baseline);Editor.Instance.Documents.Push(doc,None);Rhino.RhinoApp.Wait()
 groups=[o for o in doc.Objects.PrimaryAndSecondary if o.GetType().Name=='GroupObject']
 result['gh2_group_properties']=[str(p.Name)+':'+str(p.PropertyType.FullName)+':'+str(p.CanWrite) for p in groups[0].GetType().GetProperties()]
@@ -36,7 +36,7 @@ if result['mode'] in ('groupcolours','particleyellow'):
         for oid in preview_ids:
             if not preview.AddContent(System.Guid(oid)):raise Exception('Preview membership failed')
     result['preview_group']={'id':str(preview.InstanceId),'name':'Preview','family':'Teal','members':preview_ids}
-    destination=os.path.join(repo,'reviews/GH2-layouts','Slime_Intro_Layout_Review','01_Slime Intro.Yellow.ghz' if yellow_only else '01_Slime Intro.Colours.ghz')
+    destination=os.path.join(repo,'development/gh2-layouts/scratch','Slime_Intro_Layout_Review','01_Slime Intro.Yellow.ghz' if yellow_only else '01_Slime Intro.Colours.ghz')
     # Render before saving so group bounds and the thumbnail use the new colours.
     def capture(prefix):
         Editor.Instance.Documents.Push(doc,None);Rhino.RhinoApp.Wait()

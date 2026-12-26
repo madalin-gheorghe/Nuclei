@@ -2,7 +2,7 @@
 import hashlib,json,os
 from pathlib import Path
 repo=Path(__file__).resolve().parents[2]
-base=repo/'.codex-temp-gh2-reference'
+base=repo/'development/gh2-validation/scratch'
 e=base/'trail-cadence-20261203'
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest().upper()

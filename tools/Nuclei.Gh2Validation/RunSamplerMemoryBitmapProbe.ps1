@@ -4,13 +4,13 @@ param(
     [ValidateSet('All','Tile','TileFlipX','TileFlipY','TileFlipXY','Clamp')][string]$Wrap = 'All',
     [ValidateSet('All','Off','On')][string]$Interpolation = 'All',
     [ValidateRange(-1,5)][int]$PointIndex = -1,
-    [string]$Gh1Source = 'C:\Nuclei\.codex-temp-gh2-reference\trail-candidate\Nuclei4\bin\Release\net7.0-windows',
-    [string]$Gh2Source = 'C:\Nuclei\.codex-temp-gh2-reference\trail-candidate\Nuclei4.GH2\bin\Release\net8.0-windows'
+    [string]$Gh1Source = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh2-validation\scratch\trail-candidate\Nuclei4\bin\Release\net7.0-windows'))),
+    [string]$Gh2Source = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh2-validation\scratch\trail-candidate\Nuclei4.GH2\bin\Release\net8.0-windows')))
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run=Join-Path $repo ('.codex-temp-gh2-reference\sampler-memory-bitmap-' + [guid]::NewGuid().ToString('N'))
+$run=Join-Path $repo ('development\gh2-validation\scratch\sampler-memory-bitmap-' + [guid]::NewGuid().ToString('N'))
 $gh1=Join-Path $run 'gh1'; $gh2=Join-Path $run 'gh2'
 New-Item -ItemType Directory -Force -Path (Join-Path $gh1 'Libraries'),$gh2 | Out-Null
 Get-ChildItem -LiteralPath $Gh1Source -File | Where-Object {

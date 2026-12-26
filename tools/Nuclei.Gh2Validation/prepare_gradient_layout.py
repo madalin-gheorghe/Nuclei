@@ -1,7 +1,7 @@
 """Explicit GH1-referenced07 layout plan after the authorized mapper replacement."""
 import json
 from pathlib import Path
-repo=Path(__file__).resolve().parents[2];e=repo/'.codex-temp-gh2-reference/layout-07-review-20261203'
+repo=Path(__file__).resolve().parents[2];e=repo/'development/gh2-validation/scratch/layout-07-review-20261203'
 rows=json.loads((e/'native-conversion.json').read_text());m=json.loads((e/'migration-result.json').read_text())
 o={i:r['id'] for i,r in enumerate(rows)};o[203]=m['mapper'];o[204]=m['extractor']
 o[161]=m['tree_paths']
@@ -12,7 +12,7 @@ while True:
     new=[gid for gid,ids in members.items() if gid in valid and not(set(ids)&valid)]
     if not new:break
     empty+=new;valid-=set(new)
-p={'destination':str(repo/'reviews/GH2-layouts/07_Gradient_Map_Layout_Review/07_Gradient Map.ghz'),
+p={'destination':str(repo/'development/gh2-layouts/scratch/07_Gradient_Map_Layout_Review/07_Gradient Map.ghz'),
    'positions':{},'right_edges':{},'labels':{},'colours':{},'remove_groups':empty,
    'sliders':[r['id'] for r in rows if r['type']=='NumberSliderObject'],'slider_width':263,
    'value_lists':{o[187]:[280,162],o[195]:[350,262]},'sizes':{o[156]:[263,22],**{o[i]:[210,22] for i in [139,141,144,153]}},

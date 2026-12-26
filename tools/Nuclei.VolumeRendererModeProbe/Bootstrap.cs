@@ -31,9 +31,9 @@ internal static class Program
             string gha = Path.GetFullPath(args[0]);
             string output = Path.GetFullPath(args[1]);
             if (!File.Exists(gha)) throw new FileNotFoundException("Built GHA not found.", gha);
-            string allowed = Path.GetFullPath(@"C:\Nuclei\.codex-temp") + Path.DirectorySeparatorChar;
+            string allowed = Path.GetFullPath(Path.Combine(Environment.GetEnvironmentVariable("NUCLEI_REPO_ROOT") ?? @"C:\Nuclei", "development", "renderer-probes", "scratch")) + Path.DirectorySeparatorChar;
             if (!output.StartsWith(allowed, StringComparison.OrdinalIgnoreCase) || Directory.Exists(output))
-                throw new IOException("Choose a new directory below C:/Nuclei/.codex-temp; existing output is never overwritten.");
+                throw new IOException("Choose a new directory below development/renderer-probes/scratch; existing output is never overwritten.");
 
             var roots = new[] { Path.Combine(RhinoSystem, "netcore"), GrasshopperRoot, Path.GetDirectoryName(gha), RhinoSystem };
             SetDllDirectory(RhinoSystem);

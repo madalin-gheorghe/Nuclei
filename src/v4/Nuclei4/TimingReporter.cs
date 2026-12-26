@@ -34,8 +34,8 @@ namespace Nuclei4
         }
 
         static readonly object fileLock = new object();
-        static readonly string outputDirectory = @"C:\Nuclei\src\v4\BenchmarkSuite1";
-        static readonly string outputPath = Path.Combine(outputDirectory, "NucleiTiming.csv");
+        static readonly string outputDirectory = RendererDiagnostics.RunDirectory;
+        static readonly string outputPath = RendererDiagnostics.FilePath("NucleiTiming.csv");
 
         static bool disabled = false;
         static bool headerWritten = false;
@@ -249,7 +249,7 @@ namespace Nuclei4
 
         static void WriteRawLine(string line)
         {
-            if (disabled) return;
+            if (disabled || outputDirectory == null) return;
 
             try
             {

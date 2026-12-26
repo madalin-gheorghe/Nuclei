@@ -7,7 +7,7 @@ from Grasshopper2.UI.Flex import Projection
 SolutionServer.EnableSolutions=False
 editor=Editor.Instance
 result['sampler_output_offset']=1
-destination=os.path.join(repo,'reviews/GH2-layouts','07_Gradient_Map_Layout_Review','07_Gradient Map.Display Fixed.ghz')
+destination=os.path.join(repo,'development/gh2-layouts/scratch','07_Gradient_Map_Layout_Review','07_Gradient Map.Display Fixed.ghz')
 def capture(name):
     boxes=[o.Attributes.Bounds for o in doc.Objects.PrimaryAndSecondary if o.ParentObject is None and o.Attributes is not None and(o.GetType().Name!='GroupObject' or list(o.Content))]
     x=min(b.Left for b in boxes)-40;y=min(b.Top for b in boxes)-40

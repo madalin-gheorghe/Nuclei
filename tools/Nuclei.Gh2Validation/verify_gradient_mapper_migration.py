@@ -1,7 +1,7 @@
 """Verify only the authorized mapper replacement and its exact edge changes."""
 import copy,hashlib,json
 from pathlib import Path
-repo=Path(__file__).resolve().parents[2];e=repo/'.codex-temp-gh2-reference/layout-07-review-20261203'
+repo=Path(__file__).resolve().parents[2];e=repo/'development/gh2-validation/scratch/layout-07-review-20261203'
 def load(n):return json.loads((e/n).read_text(encoding='utf-8-sig'))
 def items(n):return {v['name']:v['value'] for v in n['items']}
 def child(n,k):return next(v for v in n['nodes'] if v['name']==k)
@@ -54,7 +54,7 @@ def norm(n,group=False,value_object=False):
 fail=[oid for oid in before.keys()&after.keys() if norm(before[oid])!=norm(after[oid])]
 if fail:(e/'migration-unexpected-diff.json').write_text(json.dumps({oid:{'before':norm(before[oid]),'after':norm(after[oid])} for oid in fail},indent=2))
 assert not fail,'Unexpected retained-object changes: '+str(fail)
-image=repo/'reviews/GH2-layouts/07_Gradient_Map_Layout_Review/Assets/07-gradient-image.png'
+image=repo/'development/gh2-layouts/scratch/07_Gradient_Map_Layout_Review/Assets/07-gradient-image.png'
 assert hashlib.sha256(image.read_bytes()).hexdigest().upper()==m['embedded_image_sha256']
 mapper=child(after[m['mapper']],'obj');stored=items(mapper)['EmbeddedMapImage']
 assert bytes(stored)==image.read_bytes()

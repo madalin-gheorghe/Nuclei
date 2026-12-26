@@ -22,7 +22,7 @@ namespace Nuclei5
         const int MaxTrailPaletteGroups = 256;
         const int PaletteBufferFloatCount = MaxTrailPaletteGroups * 8;
         const int PaletteBufferBytes = PaletteBufferFloatCount * sizeof(float);
-        const string StatusPath = @"C:\Nuclei\output\Nuclei5_Translucent_Lab\Preview-Integration\diagnostics\NucleiD3DTrailPreviewRenderer.txt";
+        static readonly string StatusPath = RendererDiagnostics.FilePath("NucleiD3DTrailPreviewRenderer.txt");
 
         static readonly ParticleTrailD3DRenderer instance = new ParticleTrailD3DRenderer();
 
@@ -423,6 +423,7 @@ namespace Nuclei5
         {
             try
             {
+                if (StatusPath == null) return;
                 Directory.CreateDirectory(Path.GetDirectoryName(StatusPath));
                 File.AppendAllText(
                     StatusPath,

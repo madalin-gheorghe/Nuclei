@@ -1,6 +1,6 @@
 """Read native script, cluster, and wire APIs without solving."""
 SolutionServer.EnableSolutions=False
-e=os.path.join(repo,'.codex-temp-gh2-reference','gradient-display-fix-20261203')
+e=os.path.join(repo,'development/gh2-validation/scratch','gradient-display-fix-20261203')
 doc=reopen(os.path.join(e,'gh2-before.ghz'))
 script=next(o for o in doc.Objects.PrimaryAndSecondary if o.GetType().Name=='CSharpComponent')
 context=get(script,'Context');code=context.GetType().GetProperty('Script',flags).GetValue(context,None)

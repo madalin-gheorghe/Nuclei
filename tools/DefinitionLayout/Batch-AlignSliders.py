@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 repo=Path(__file__).resolve().parents[2]
-out=repo/'reviews/GH2-layouts'/'Slider_Alignment_02_06'
+out=repo/'development/gh2-layouts/scratch'/'Slider_Alignment_02_06'
 out.mkdir(parents=True,exist_ok=True)
 tool=repo/'tools'/'DefinitionLayout'
 def powershell(script,*args):
@@ -16,7 +16,7 @@ def powershell(script,*args):
 jobs=[]
 for number in range(2,7):
     gh1=next((repo/'examples'/'v4').glob(f'{number:02}_*.gh'))
-    gh2=repo/'reviews/GH2-layouts'/'Approved_Definitions'/(gh1.stem+'.ghz')
+    gh2=repo/'development/gh2-layouts/scratch'/'Approved_Definitions'/(gh1.stem+'.ghz')
     if not gh2.is_file():
         raise FileNotFoundError(gh2)
     gh2_sliders=json.loads(powershell(tool/'Get-ArchiveSliders.ps1','-Path',gh2))

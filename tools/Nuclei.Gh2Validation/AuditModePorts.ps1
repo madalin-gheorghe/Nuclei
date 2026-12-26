@@ -1,8 +1,8 @@
 $ErrorActionPreference='Stop'
 Add-Type -Path 'C:\Program Files\Rhino 9\Plug-ins\Grasshopper2\net8.0\GrasshopperIO.dll'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$paths=@(Get-ChildItem "$repo\.codex-temp-gh2-reference\interface-all-3264d6829ad7409a87aabc2dd210f7fc" -Filter '*.interfaces.ghz' | Select-Object -ExpandProperty FullName)
-$paths+=@(Get-ChildItem "$repo\reviews\GH2-layouts" -Recurse -Filter '*.ghz' | Select-Object -ExpandProperty FullName)
+$paths=@(Get-ChildItem "$repo\development\gh2-validation\scratch\interface-all-3264d6829ad7409a87aabc2dd210f7fc" -Filter '*.interfaces.ghz' | Select-Object -ExpandProperty FullName)
+$paths+=@(Get-ChildItem "$repo\development\gh2-layouts\scratch" -ErrorAction SilentlyContinue -Recurse -Filter '*.ghz' | Select-Object -ExpandProperty FullName)
 $paths+="$repo\src\v4\Nuclei4.GH2\Examples\Slime_Intro.ghz"
 function Value($node,$key){if(!$node){return $null};$v=$node.FindItem([GrasshopperIO.Name]::new($key));if($v){return $v.RawData};return $null}
 $rows=@()
@@ -23,6 +23,6 @@ foreach($path in $paths){
   }
  }
 }
-$out="$repo\.codex-temp-gh2-reference\menu-parity-20261202\mode-input-inventory.json"
+$out="$repo\development\gh2-validation\scratch\menu-parity-20261202\mode-input-inventory.json"
 $rows | ConvertTo-Json -Depth 8 | Set-Content $out -Encoding utf8
 Write-Output "$($paths.Count) definitions; $($rows.Count) mode ports; $(@($rows | Where-Object {$_.wires.Count -gt 0}).Count) wired mode ports. $out"

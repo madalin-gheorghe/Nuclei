@@ -6,7 +6,7 @@ Set-StrictMode -Version Latest
 $preview = $PSScriptRoot
 $v5 = Split-Path $preview -Parent
 $repo = [IO.Path]::GetFullPath((Join-Path $v5 '../..'))
-$destination = Join-Path $repo ('output/nuclei5-rebuild/' + [guid]::NewGuid().ToString('N'))
+$destination = Join-Path $repo ('development/preview-rebuild/scratch/' + [guid]::NewGuid().ToString('N'))
 $baseAssembly = Join-Path $v5 'Nuclei5/bin/Release/net7.0-windows'
 $intermediate = 'obj/Release/net7.0-windows'
 $buildOptions = @('-c','Release','-m:1','-p:SkipGrasshopperInstall=true','-p:InstallToGrasshopper=false',

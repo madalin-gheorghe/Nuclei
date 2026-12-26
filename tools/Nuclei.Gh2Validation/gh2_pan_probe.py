@@ -6,8 +6,8 @@ from Eto.Forms import Application,UITimer
 from Eto.Drawing import SizeF
 from System import Action
 SolutionServer.EnableSolutions=False
-original=os.path.join(repo,'reviews/GH2-layouts','05_Growth_2_Layout_Review','05_Growth 2.ghz')
-if result['mode'].endswith('06'):original=os.path.join(repo,'reviews/GH2-layouts','Approved_Definitions','06_Multiple Populations.ghz')
+original=os.path.join(repo,'development/gh2-layouts/scratch','05_Growth_2_Layout_Review','05_Growth 2.ghz')
+if result['mode'].endswith('06'):original=os.path.join(repo,'development/gh2-layouts/scratch','Approved_Definitions','06_Multiple Populations.ghz')
 source_hash=hashlib.sha256(open(original,'rb').read()).hexdigest()
 copy=os.path.join(root,'pan-probe.ghz');shutil.copyfile(original,copy)
 doc=reopen(copy);editor=Editor.Instance;editor.Documents.Push(doc,None)

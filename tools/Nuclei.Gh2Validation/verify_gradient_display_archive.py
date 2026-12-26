@@ -1,7 +1,7 @@
 """Verify the display-only boundary against the user's frozen saved review."""
 import copy,hashlib,itertools,json,sys,zipfile
 from pathlib import Path
-repo=Path(__file__).resolve().parents[2];e=repo/'.codex-temp-gh2-reference/gradient-display-fix-20261203'
+repo=Path(__file__).resolve().parents[2];e=repo/'development/gh2-validation/scratch/gradient-display-fix-20261203'
 run=Path(sys.argv[1]);r=json.loads((run/'verified-before-capture.json').read_text())
 def load(name):return json.loads((e/name).read_text(encoding='utf-8-sig'))
 def vals(n):return {x['name']:x['value'] for x in n['items']}
@@ -26,7 +26,7 @@ fail=[oid for oid in set(a)&set(b) if norm(a[oid],oid)!=norm(b[oid],oid)]
 if fail:(e/'unexpected-diff.json').write_text(json.dumps({oid:{'before':norm(a[oid],oid),'after':norm(b[oid],oid)} for oid in fail},indent=2))
 assert not fail,'Unexpected retained processing/control changes: '+str(fail)
 rows={v['id']:v for v in r['root_objects']}
-before_native=json.loads((repo/'.codex-temp-gh2-reference/interface-gradientdisplayinspect-527bdad275b64b7cbde98bb68b531531/metadata.json').read_text())
+before_native=json.loads((repo/'development/gh2-validation/scratch/interface-gradientdisplayinspect-527bdad275b64b7cbde98bb68b531531/metadata.json').read_text())
 for v in before_native['objects']:
     if v['id'] not in rows or v['type'].endswith('GroupObject') or v['id'] in moved:continue
     assert rows[v['id']]['pivot']==v['pivot'],'Retained object moved'
@@ -38,10 +38,10 @@ for x,y in itertools.combinations((v for v in rows.values() if v['type']!='Group
     if min(ax+aw,bx+bw)-max(ax,bx)>.01 and min(ay+ah,by+bh)-max(ay,by)>.01:overlaps.append([x['name'],y['name'],x['id'],y['id']])
 assert not overlaps,overlaps
 for name,digest in load('protected-hashes.json').items():assert hashlib.sha256((repo/name).read_bytes()).hexdigest()==digest
-assert hashlib.sha256((e/'gh2-before.ghz').read_bytes()).hexdigest()==hashlib.sha256((repo/'reviews/GH2-layouts/07_Gradient_Map_Layout_Review/07_Gradient Map.ghz').read_bytes()).hexdigest()
+assert hashlib.sha256((e/'gh2-before.ghz').read_bytes()).hexdigest()==hashlib.sha256((repo/'development/gh2-layouts/scratch/07_Gradient_Map_Layout_Review/07_Gradient Map.ghz').read_bytes()).hexdigest()
 approved=e/'gh1-user-approved.gh';original=repo/'examples/v4/07_Gradient Map.gh'
 assert approved.read_bytes()==original.read_bytes()
-backup=repo/'reviews/GH2-layouts/07_Gradient_Map_Layout_Review/GH1_Revised/Backups/07_Gradient Map.Before Approved Replacement.gh'
+backup=repo/'development/gh2-layouts/scratch/07_Gradient_Map_Layout_Review/GH1_Revised/Backups/07_Gradient Map.Before Approved Replacement.gh'
 assert backup.read_bytes()==(e/'gh1-original-backup.gh').read_bytes()
 result={'status':'pass','root_objects_before':len(a),'root_objects_after':len(b),'wireless_senders':len(r['wireless']),
         'retained_processing_inputs_values_states_positions':'exact','protected_sources':'unchanged',

@@ -1,4 +1,4 @@
-param([string]$Inventory='C:\Nuclei\.codex-temp-gh2-reference\interfaces-20261202\solver-archive-inventory.json')
+param([string]$Inventory=([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh2-validation\scratch\interfaces-20261202\solver-archive-inventory.json'))))
 $ErrorActionPreference='Stop'
 Add-Type -Path 'C:\Program Files\Rhino 9\Plug-ins\Grasshopper2\net8.0\GrasshopperIO.dll'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))

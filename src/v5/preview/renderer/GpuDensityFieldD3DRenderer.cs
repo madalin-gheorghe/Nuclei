@@ -22,7 +22,7 @@ namespace Nuclei5
         const int ConstantBufferFloatCount = 64;
         const int ConstantBufferBytes = ConstantBufferFloatCount * sizeof(float);
         const int FullscreenVertexCount = 3;
-        const string StatusPath = @"C:\Nuclei\output\Nuclei5_Translucent_Lab\Preview-Integration\diagnostics\NucleiGpuDensityFieldRenderer.txt";
+        static readonly string StatusPath = RendererDiagnostics.FilePath("NucleiGpuDensityFieldRenderer.txt");
 
         static readonly GpuDensityFieldD3DRenderer instance = new GpuDensityFieldD3DRenderer();
 
@@ -1118,6 +1118,7 @@ namespace Nuclei5
         {
             try
             {
+                if (StatusPath == null) return;
                 Directory.CreateDirectory(Path.GetDirectoryName(StatusPath));
                 File.AppendAllText(
                     StatusPath,

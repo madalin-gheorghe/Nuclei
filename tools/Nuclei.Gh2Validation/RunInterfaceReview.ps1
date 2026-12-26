@@ -2,10 +2,7 @@ param([string]$Mode='pilot', [int]$TimeoutSeconds=180, [switch]$LeaveOpen, [stri
 $ErrorActionPreference='Stop'
 $existingRhino=@(Get-Process Rhino -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Id)
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run=Join-Path $repo ('.codex-temp-gh2-reference\interface-'+$Mode+'-'+[guid]::NewGuid().ToString('N'))
-if ($Mode -in 'definitionlayout','layoutcapture','missingconversion') {
-    $run=Join-Path $repo ('.local-work/gh2-validation/interface-'+$Mode+'-'+[guid]::NewGuid().ToString('N'))
-}
+$run=Join-Path $repo ('development\gh2-validation\scratch\interface-'+$Mode+'-'+[guid]::NewGuid().ToString('N'))
 $profile=Join-Path $run 'profile'; $gh1=Join-Path $run 'gh1'; $gh2=Join-Path $run 'gh2'
 New-Item -ItemType Directory -Force "$profile\roaming\Settings","$gh1\Libraries",$gh2,"$run\tools" | Out-Null
 $source=Join-Path $repo 'src\v4\Nuclei4.GH2\bin\Release\net8.0-windows'

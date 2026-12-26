@@ -3,7 +3,7 @@ param([string]$Directory = 'C:\Nuclei\examples\v4')
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run = Join-Path $repo ('.codex-temp-gh2-reference\archive-inventory-' + [guid]::NewGuid().ToString('N'))
+$run = Join-Path $repo ('development\gh2-validation\scratch\archive-inventory-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $run | Out-Null
 $output = Join-Path $run 'summary.json'
 $summary = @{ status = 'blocked'; run = $run; scope = 'read-only GH1 archive preflight';

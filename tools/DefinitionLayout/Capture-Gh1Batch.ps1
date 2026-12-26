@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
- [string]$StagingDirectory = 'C:\Nuclei\.codex-temp\gh1-gitbook-refresh-2026-12-11',
+ [string]$StagingDirectory = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh1-gitbook\scratch\gh1-gitbook-refresh-2026-12-11'))),
  [switch]$Pilot,
  [int]$TimeoutSeconds = 1200
 )
@@ -8,7 +8,10 @@ $ErrorActionPreference = 'Stop'
 $stage = (Resolve-Path $StagingDirectory).Path
 $repo = (Resolve-Path "$PSScriptRoot\..\..").Path
 $sourceDirectory = Join-Path $repo 'examples\v4'
-$plugin = 'C:\Users\madal\AppData\Roaming\McNeel\Rhinoceros\packages\9.0\Nuclei4\4.2.2\net7.0-windows\Nuclei4.gha'
+$plugin = Join-Path $env:APPDATA 'McNeel\Rhinoceros\packages\9.0\Nuclei4\4.2.2\net7.0-windows\Nuclei4.gha'
+if (!(Test-Path -LiteralPath $plugin -PathType Leaf)) {
+    $plugin = Join-Path $env:APPDATA 'Grasshopper\Libraries\Nuclei4.gha'
+}
 if (!(Test-Path $plugin)) { throw "Installed GH1 plugin missing: $plugin" }
 $pluginHash = (Get-FileHash $plugin -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($pluginHash -ne '7c41185be759be77c01f5ef2fbc7e5e04b35fdf906ca89e10557e801f7928ecf') { throw "Unexpected installed GH1 plugin build: $pluginHash" }

@@ -3,9 +3,9 @@ from Grasshopper2.Doc import ObjectActivity,ObjectDisplay
 from Grasshopper2.UI import Editor
 from Grasshopper2.Parameters.Standard import IntegerParameter
 import shutil
-e=os.path.join(repo,'.codex-temp-gh2-reference','layout-07-review-20261203')
+e=os.path.join(repo,'development/gh2-validation/scratch','layout-07-review-20261203')
 rows=json.load(open(os.path.join(e,'native-conversion.json')))
-path=os.path.join(root,'legend-probe.ghz');shutil.copyfile(os.path.join(repo,'reviews/GH2-layouts','07_Gradient_Map_Layout_Review','07_Gradient Map.ghz'),path)
+path=os.path.join(root,'legend-probe.ghz');shutil.copyfile(os.path.join(repo,'development/gh2-layouts/scratch','07_Gradient_Map_Layout_Review','07_Gradient Map.ghz'),path)
 SolutionServer.EnableSolutions=False;doc=reopen(path);Editor.Instance.Documents.Push(doc,None)
 byid={str(o.InstanceId):o for o in doc.Objects.PrimaryAndSecondary}
 solver(doc).Activity=ObjectActivity.Disabled

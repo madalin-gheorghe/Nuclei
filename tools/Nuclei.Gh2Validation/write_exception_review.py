@@ -2,7 +2,7 @@
 import html,json,re
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
-repo=Path(__file__).resolve().parents[2];docs=repo/'docs';root=repo/'.codex-temp-gh2-reference/run-after-reset-20261202'
+repo=Path(__file__).resolve().parents[2];docs=repo/'docs';root=repo/'development/gh2-validation/scratch/run-after-reset-20261202'
 rows=json.loads((root/'exception-endpoints.json').read_text(encoding='utf-8-sig'))
 assets=docs/'images/run-after-reset-20261202';assets.mkdir(exist_ok=True)
 names=['01 Slime Intro · Geometric autosave','01 Slime Intro · DRAFT autosave','07 Gradient Map · review autosave','Original starter · autosave']

@@ -2,7 +2,7 @@
 from Grasshopper2.UI import Editor
 from Grasshopper2.Doc import DocumentState,ObjectDisplay
 import shutil
-e=os.path.join(repo,'.codex-temp-gh2-reference','approved-presentation-20261203')
+e=os.path.join(repo,'development/gh2-validation/scratch','approved-presentation-20261203')
 cases=json.load(open(os.path.join(e,'cases.json')))
 SolutionServer.EnableSolutions=False
 result['cases']=[]

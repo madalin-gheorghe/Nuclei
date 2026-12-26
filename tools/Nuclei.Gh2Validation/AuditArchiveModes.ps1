@@ -21,7 +21,7 @@ if ($SelfTest) {
 }
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 $capture = [IO.Path]::GetFullPath($CaptureRun)
-$run = Join-Path $repo ('.codex-temp-gh2-reference\archive-mode-audit-' + [guid]::NewGuid().ToString('N'))
+$run = Join-Path $repo ('development\gh2-validation\scratch\archive-mode-audit-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $run | Out-Null
 $report = @{ status='blocked'; scope='GH1 serialized attractor/union menu modes versus converted and reopened GH2 mode inputs';
     limits='Mode-value equivalence only; malformed multi-flag GH1 states, output behavior, timer scheduling and saved data remain separate';

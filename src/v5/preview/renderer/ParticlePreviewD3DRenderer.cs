@@ -24,7 +24,7 @@ namespace Nuclei5
         const int QuadCornerCount = 4;
         const int ConstantBufferFloatCount = 24;
         const int ConstantBufferBytes = ConstantBufferFloatCount * sizeof(float);
-        const string StatusPath = @"C:\Nuclei\output\Nuclei5_Translucent_Lab\Preview-Integration\diagnostics\NucleiD3DPreviewRenderer.txt";
+        static readonly string StatusPath = RendererDiagnostics.FilePath("NucleiD3DPreviewRenderer.txt");
 
         static readonly float[] QuadCorners =
         {
@@ -440,6 +440,7 @@ namespace Nuclei5
         {
             try
             {
+                if (StatusPath == null) return;
                 Directory.CreateDirectory(Path.GetDirectoryName(StatusPath));
                 File.AppendAllText(
                     StatusPath,

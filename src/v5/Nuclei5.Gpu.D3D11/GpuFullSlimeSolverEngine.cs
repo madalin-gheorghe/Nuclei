@@ -46,8 +46,8 @@ namespace Nuclei5
         static readonly SolverGpuSettings GradientPreviewSettings = new SolverGpuSettings();
         const int MaxAdaptiveVolumePreviewResolution = 256;
         const int MaxParticleTrailPreviewTexels = 33554432;
-        const string SharedDensityPreviewStatusPath = @"C:\Nuclei\src\v4\BenchmarkSuite1\NucleiGpuDensityFieldSource.txt";
-        const string SharedParticlePreviewStatusPath = @"C:\Nuclei\src\v4\BenchmarkSuite1\NucleiGpuParticlePreviewSource.txt";
+        static readonly string SharedDensityPreviewStatusPath = RendererDiagnostics.FilePath("NucleiGpuDensityFieldSource.txt");
+        static readonly string SharedParticlePreviewStatusPath = RendererDiagnostics.FilePath("NucleiGpuParticlePreviewSource.txt");
         static readonly bool TraceSharedPreview = Environment.GetEnvironmentVariable("NUCLEI_GPU_PREVIEW_TRACE") == "1";
         static readonly int[,] TridimensionalDiffusionAxisOrders = new int[,]
         {
@@ -6662,7 +6662,7 @@ namespace Nuclei5
 
         static void WriteSharedDensityPreviewStatus(string message)
         {
-            if (!TraceSharedPreview) return;
+            if (!TraceSharedPreview || RendererDiagnostics.RunDirectory == null) return;
             try
             {
                 string directory = Path.GetDirectoryName(SharedDensityPreviewStatusPath);
@@ -6682,7 +6682,7 @@ namespace Nuclei5
 
         static void WriteSharedParticlePreviewStatus(string message)
         {
-            if (!TraceSharedPreview) return;
+            if (!TraceSharedPreview || RendererDiagnostics.RunDirectory == null) return;
             try
             {
                 string directory = Path.GetDirectoryName(SharedParticlePreviewStatusPath);

@@ -24,5 +24,6 @@ except:
 
 path = System.Environment.GetEnvironmentVariable("NUCLEI_GH1_REGISTRY_RESULT")
 if not path:
-    path = r"C:\Nuclei\.codex-temp-gh2-reference\gh1-registry-current.log"
+    path = System.IO.Path.Combine(System.Environment.GetEnvironmentVariable("NUCLEI_REPO_ROOT") or r"C:\Nuclei", "development/gh2-validation/scratch/gh1-registry-current.log")
+System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(path)))
 System.IO.File.WriteAllLines(path, System.Array[System.String](lines))

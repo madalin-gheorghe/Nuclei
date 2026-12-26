@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
- [string]$OutputDirectory = (Join-Path (Resolve-Path "$PSScriptRoot\..\..").Path ('.codex-temp\gh1-gitbook-refresh-' + (Get-Date -Format 'yyyy-MM-dd'))),
+ [string]$OutputDirectory = (Join-Path (Resolve-Path "$PSScriptRoot\..\..").Path ('development\gh1-gitbook\scratch\gh1-gitbook-refresh-' + (Get-Date -Format 'yyyy-MM-dd'))),
  [switch]$SkipCapture,
  [int]$CaptureTimeoutSeconds = 1200
 )

@@ -16,7 +16,7 @@ public static class CaptureProbe
     {
         if (args.Contains("--mixed-resolution")) return MixedResolutionRenderProbe.Run(args, assemblyPath);
         if (args.Contains("--preview")) return PreviewCaptureProbe.Run(args, assemblyPath);
-        string output = Path.GetFullPath(Program.Option(args, "--output", ".codex-temp/trail-capture-current"));
+        string output = Path.GetFullPath(Program.Option(args, "--output", "development/renderer-probes/scratch/trail-capture-current"));
         Directory.CreateDirectory(output);
         Assembly renderer = AssemblyLoadContext.Default.LoadFromAssemblyPath(assemblyPath);
         if (args.Contains("--compile-shaders"))

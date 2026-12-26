@@ -48,7 +48,7 @@ def pump(seconds):
     while System.DateTime.UtcNow<end: Rhino.RhinoApp.Wait();System.Threading.Thread.Sleep(10)
 
 progress('public palette inventory')
-ledger=json.load(open(os.path.join(repo,'.codex-temp-gh2-reference','interfaces-20261202','component-source-inventory.json')))
+ledger=json.load(open(os.path.join(repo,'development/gh2-validation/scratch','interfaces-20261202','component-source-inventory.json')))
 inventory=[]
 for row in ledger:
     t=assembly.GetType('Nuclei4.GH2.'+row['type'],True)
@@ -187,9 +187,9 @@ if result['mode'] in ('upgrade','all'):
     import shutil
     SolutionServer.EnableSolutions=False
     progress('old GH2 upgrades on copies')
-    inventory_path=os.path.join(repo,'.codex-temp-gh2-reference','interfaces-20261202','solver-archive-inventory.json')
+    inventory_path=os.path.join(repo,'development/gh2-validation/scratch','interfaces-20261202','solver-archive-inventory.json')
     archive_inventory=json.loads(System.IO.File.ReadAllText(inventory_path).lstrip(u'\ufeff'))
-    primary=[r for r in archive_inventory['solvers'] if r['path'].startswith(os.path.join(repo,'reviews/GH2-layouts')+os.sep) or r['path'].startswith(os.path.join(repo,'src/v4','Nuclei4.GH2','Examples')+os.sep)]
+    primary=[r for r in archive_inventory['solvers'] if r['path'].startswith(os.path.join(repo,'development/gh2-layouts/scratch')+os.sep) or r['path'].startswith(os.path.join(repo,'src/v4','Nuclei4.GH2','Examples')+os.sep)]
     # Exercise the reader constructor directly so archive loader recovery cannot
     # hide a schema exception behind a missing-object placeholder.
     from System.IO.Compression import ZipFile

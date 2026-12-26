@@ -2,7 +2,7 @@
 import json,sys,zipfile,hashlib
 from pathlib import Path
 repo=Path(__file__).resolve().parents[2]
-e=Path(sys.argv[2]) if len(sys.argv)>2 else repo/'.codex-temp-gh2-reference/layout-02-review-20261202'
+e=Path(sys.argv[2]) if len(sys.argv)>2 else repo/'development/gh2-validation/scratch/layout-02-review-20261202'
 plan=json.loads((e/'layout-plan.json').read_text())
 result=json.loads((Path(sys.argv[1])/'result.json').read_text())
 assert result['status']=='pass'

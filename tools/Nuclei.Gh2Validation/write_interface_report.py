@@ -36,7 +36,7 @@ for index,row in enumerate(palette):
         a=Image.open(oldimage).convert('RGBA');b=Image.open(source).convert('RGBA')
         icon_checks.append({'component':row['name'],'resource':reference['icon'],'actual_icon_matches_resource':a.size==b.size and a.tobytes()==b.tobytes()})
 contact.convert('RGB').save(repo/'docs/images/interfaces-20261202/palette-24.png')
-(repo/'.codex-temp-gh2-reference/interfaces-20261202/icon-source-comparison.json').write_text(json.dumps(icon_checks,indent=2))
+(repo/'development/gh2-validation/scratch/interfaces-20261202/icon-source-comparison.json').write_text(json.dumps(icon_checks,indent=2))
 lines += ['', '## Deliberate adaptations','',
     '- Solver GPU: Reset, Voxels, Particles, Solver Settings, Run → Output Particles, Output Voxels, GPU Status. Step, Pause, Max and numeric Iteration are removed. A native advancement is one iteration. Settings retain the V4 default of 100000 when no limit token is supplied.',
     '- Migrated graphs with absent/locked/manual GH1 timers retain one advancement per external solution, without scheduling continuously. Active targeting GH1 timers map to native Run, as previously accepted; GH1 timer cadence and shared-target scheduling are not reproduced.',
@@ -48,13 +48,13 @@ lines += ['', '## Deliberate adaptations','',
     '## Compatibility exceptions','',
     'Old Max values and wires move to a real Solver Iterations component feeding Solver Settings, preserving the original integer parameter identity. Shared solver parameters retain IDs and their ordered wires. Removed Step/Pause dependencies or numeric Iteration consumers are recorded by parameter/source/recipient ID and stop the upgraded solver with an explicit error. They require manual semantic editing; no obsolete visible port or positional reconnection is retained. Originals and autosaves are untouched.', '',
     'The six current review files and shipped starter copies were reopened/saved on task-owned copies. The following current review/autosave dependencies require review:','']
-removed=json.loads((repo/'.codex-temp-gh2-reference/interfaces-20261202/removed-ports.json').read_text())
+removed=json.loads((repo/'development/gh2-validation/scratch/interfaces-20261202/removed-ports.json').read_text())
 for row in removed:
-    if not row['path'].startswith(str(repo/'reviews/GH2-layouts')):continue
+    if not row['path'].startswith(str(repo/'development/gh2-layouts/scratch')):continue
     for p in row['ports']:
         if p['wires'] and p['name'] in ('Step','Pause'):
             lines.append('- `'+str(Path(row['path']).relative_to(repo))+'`: '+p['name']+' port `'+p['id']+'` ← '+', '.join('`'+i+'`' for i in p['wires'])+'.')
-lines+=['', 'Archive inventory: 849 files, 824 old solvers, 20 Step wires, 22 Pause wires, 8 Max wires and zero numeric Iteration consumers. Counts include historical test fixtures. All exact paths/IDs/values are in `.codex-temp-gh2-reference/interfaces-20261202/removed-ports.json`; all 824 archive transformations pass semantic-ID/wire checks, including the two pre-tree singular Particle Group schemas.', '',
+lines+=['', 'Archive inventory: 849 files, 824 old solvers, 20 Step wires, 22 Pause wires, 8 Max wires and zero numeric Iteration consumers. Counts include historical test fixtures. All exact paths/IDs/values are in `development/gh2-validation/scratch/interfaces-20261202/removed-ports.json`; all 824 archive transformations pass semantic-ID/wire checks, including the two pre-tree singular Particle Group schemas.', '',
     '## Verification and captures','',
     '- Release build: `interfaces-20261202/final-build.log`, 0 errors; 8 existing dependency/API warnings. No install or publication.',
     '- Actual loaded candidate and MVID: `interface-normal-b84f7639bb944a2e845d08a95edb710e/result.json` and `candidate.json`. Normal Rhino Idle verified Reset 0 → Held 1 → Complete 3, unchanged session/output identities while held, and automatic Max materialization. Explicit migrated solutions gave [1,2,3,3] without scheduling.',
@@ -64,7 +64,7 @@ lines+=['', 'Archive inventory: 849 files, 824 old solvers, 20 Step wires, 22 Pa
     '![Toolbar and canvas](images/interfaces-20261202/toolbar-canvas.png)','',
     '![Solver at native canvas size](images/interfaces-20261202/solver-canvas.png)','',
     '![Loaded palette icons at 24px](images/interfaces-20261202/palette-24.png)','']
-final=json.loads((repo/'.codex-temp-gh2-reference/interface-all-ec257f6c6a3249e2ab4b9e1f42b41b15/result.json').read_text())
+final=json.loads((repo/'development/gh2-validation/scratch/interface-all-ec257f6c6a3249e2ab4b9e1f42b41b15/result.json').read_text())
 lines+=['## Exact compatibility issues from reopened copies','']
 seen=set()
 for case in final['upgrades']:
@@ -73,6 +73,6 @@ for case in final['upgrades']:
     seen.add(case['source'])
     lines.append('- `'+str(Path(case['source']).relative_to(repo))+'`: '+issue+'.')
 lines+=['','Final current-candidate suite `interface-all-ec257f6c6a3249e2ab4b9e1f42b41b15/result.json`: PASS, 18 semantic conversion/reopen cases, 11 copied upgrade cases and bounded solver lifecycle. Candidate SHA256 `C8BB98242E9C98D076F849414F716850102514829D9D70E27C62F731F6F5C66A`.','',
-    'Preservation audit: 821/824 inventoried paths stayed byte-identical. Three pre-existing autosaves changed during execution, still with eight-input solvers: the Geometric and DRAFT review autosaves above, and `.codex-temp-gh2-reference/SlimeIntro-preview7-working-copy-v5-20261201.ghautosave`. The origin of those changes is not established; they were left intact. The runner opens only task-owned copies. Exact hashes are in `interfaces-20261202/original-preservation.json`.','']
+    'Preservation audit: 821/824 inventoried paths stayed byte-identical. Three pre-existing autosaves changed during execution, still with eight-input solvers: the Geometric and DRAFT review autosaves above, and `development/gh2-validation/scratch/SlimeIntro-preview7-working-copy-v5-20261201.ghautosave`. The origin of those changes is not established; they were left intact. The runner opens only task-owned copies. Exact hashes are in `interfaces-20261202/original-preservation.json`.','']
 destination.write_text('\n'.join(lines),encoding='utf-8')
 print('Wrote',destination,'with',len(palette),'components;',len(icon_checks),'actual GH1 artwork checks;',sum(not r['actual_icon_matches_resource'] for r in icon_checks),'mismatches')

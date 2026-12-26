@@ -116,7 +116,7 @@ left=min(b.Left for b in boxes);top=min(b.Top for b in boxes);width=max(b.Right 
 frame=editor.Canvas.InnerBounds;zoom=min(1.,(frame.Width-48)/width,(frame.Height-48)/height)
 editor.Canvas.Projection=Projection(PointF(frame.X+frame.Width/2-(left+width/2)*zoom,frame.Y+frame.Height/2-(top+height/2)*zoom),zoom)
 parking=Document.NewInertDocument();editor.Documents.Push(parking,None);Rhino.RhinoApp.Wait();editor.Documents.Push(doc,None)
-destination=os.path.join(repo,'reviews/GH2-layouts','07_Gradient_Map_Layout_Review','07_Gradient Map.Display Fixed.ghz')
+destination=os.path.join(repo,'development/gh2-layouts/scratch','07_Gradient_Map_Layout_Review','07_Gradient Map.Display Fixed.ghz')
 assert DocumentIO(doc,False,False,True,False).SaveCopy(destination,FileContents.All,getattr(BackupMethod,'None'),None)
 result['destination']=destination
 doc.Close()

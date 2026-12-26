@@ -2,7 +2,7 @@ param()
 $ErrorActionPreference='Stop'
 if(@(Get-Process Rhino -ErrorAction SilentlyContinue).Count){throw 'Save and close Rhino before replacing the adapter.'}
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$root=Join-Path $repo '.codex-temp-gh2-reference\trail-cadence-20261203'
+$root=Join-Path $repo 'development\gh2-validation\scratch\trail-cadence-20261203'
 $source=Join-Path $repo 'src\v4\Nuclei4.GH2\bin\Release\net8.0-windows\Nuclei4.GH2.rhp'
 $installed=Join-Path $env:LOCALAPPDATA 'Nuclei\Grasshopper2'
 $target=Join-Path $installed 'Nuclei4.GH2.rhp'
@@ -12,7 +12,7 @@ if((Get-FileHash $target).Hash -eq $after){Write-Output 'Trail colour and cadenc
 if((Get-FileHash $target).Hash -ne $before -or (Get-FileHash $source).Hash -ne $after){throw 'Installed adapter or tested candidate changed'}
 $checks='interface-panlifecycle-298210bc7a954cf5be505e4070ead1ca','interface-panprobe06-da93e46e4efd411ea7bd500f75c4dfa6','interface-trailcolors06-ea74944e9a904cb3bfe9d957e9cbb05e'
 foreach($check in $checks){
- $run=Join-Path $repo ".codex-temp-gh2-reference\$check"
+ $run=Join-Path $repo "development\gh2-validation\scratch\$check"
  if((Get-Content "$run\result.json" -Raw|ConvertFrom-Json).status -ne 'pass'){throw "Native verification failed: $check"}
  if((Get-FileHash "$run\gh2\Nuclei4.GH2.rhp").Hash -ne $after){throw "Verification used another adapter: $check"}
 }

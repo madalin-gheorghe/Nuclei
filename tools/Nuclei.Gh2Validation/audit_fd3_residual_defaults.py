@@ -1,8 +1,8 @@
 """Refine FD3 residual saved input items; never infer host Point Charge values."""
 import collections,hashlib,json,sys
 from pathlib import Path
-r=Path('.codex-temp-gh2-reference/fd3-mode-aggregate-20261202')
-prior=Path('.codex-temp-gh2-reference/independent-fd3-remaining-20261202/saved-outstanding-report.json')
+r=Path('development/gh2-validation/scratch/fd3-mode-aggregate-20261202')
+prior=Path('development/gh2-validation/scratch/independent-fd3-remaining-20261202/saved-outstanding-report.json')
 read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
 base=read(prior);aggregate=read(r/'summary.json')
 out={'status':'blocked','candidate':base.get('candidate'),'scope':'residual saved-input checks; zero saved items are not dynamic tree equivalence','grouped':[],'records':[],'evidence':{'prior':str(prior.resolve()),'source_hashes':{},'multibranch':base.get('supplementary',{}).get('multi_branch_evidence')},'limitations':['Connected empty trees may evaluate differently; this does not prove connected dynamic tree behavior','Empty GH2 Max delegates to settings; actual per-archive effective values remain unmeasured','GH1 Point Charge saved inputs are not inferred']}

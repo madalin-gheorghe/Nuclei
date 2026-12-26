@@ -14,7 +14,7 @@ From the repository root in PowerShell 7, with the .NET 8 SDK selected by the ro
 & ./src/v5/preview/Restore-Preview.ps1
 ```
 
-This first compiles the baseline simulation and display libraries. It then rebuilds the preview renderer and Grasshopper component in a new directory within `output/nuclei5-rebuild`. The process checks the renderer and component resources against recorded SHA-256 values. It leaves the Rhino installation alone. See the [preview build notes](preview/README.md) for prerequisites and assembly details.
+This first compiles the baseline simulation and display libraries. It then rebuilds the preview renderer and Grasshopper component in a new directory within `development/preview-rebuild/scratch`. The process checks the renderer and component resources against recorded SHA-256 values. It leaves the Rhino installation alone. See the [preview build notes](preview/README.md) for prerequisites and assembly details.
 
 To test the original simulation build by itself, run
 

@@ -203,5 +203,6 @@ finally:
             case["doc"].Close()
         except:
             lines.append("CLEANUP_ERROR=" + traceback.format_exc())
-path = System.Environment.GetEnvironmentVariable("NUCLEI_GH2_LIFECYCLE_RESULT") or r"C:\Nuclei\.codex-temp-gh2-reference\gh2-lifecycle.log"
+path = System.Environment.GetEnvironmentVariable("NUCLEI_GH2_LIFECYCLE_RESULT") or System.IO.Path.Combine(System.Environment.GetEnvironmentVariable("NUCLEI_REPO_ROOT") or r"C:\Nuclei", "development/gh2-validation/scratch/gh2-lifecycle.log")
+System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(path)))
 System.IO.File.WriteAllLines(path, System.Array[System.String](lines))

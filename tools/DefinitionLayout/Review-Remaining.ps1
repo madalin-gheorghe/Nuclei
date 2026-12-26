@@ -3,10 +3,10 @@ param([int[]]$Numbers = (10..18), [switch]$OpenReview, [string]$FromBatch)
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path "$PSScriptRoot/../..").Path
 $stamp = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8)
-$out = Join-Path $repo "reviews/GH2-layouts/Batch_$stamp"
-$work = Join-Path $repo ".local-work/gh2-validation/batch-$stamp"
+$out = Join-Path $repo "development/gh2-layouts/scratch/Batch_$stamp"
+$work = Join-Path $repo "development/gh2-validation/scratch/batch-$stamp"
 $jobs = @(foreach ($number in ($Numbers | Sort-Object -Unique)) {
-    $files = @(Get-ChildItem "$repo/reviews/GH2-layouts/Current_Definitions" -File -Filter ('{0:00}_*.ghz' -f $number))
+    $files = @(Get-ChildItem "$repo/development/gh2-layouts/scratch/Current_Definitions" -File -Filter ('{0:00}_*.ghz' -f $number))
     if ($files.Count -ne 1) { throw "Expected one GH2 source for example $number" }
     $file = $files[0]
     if ($FromBatch) { $file=Get-Item -LiteralPath (Join-Path (Join-Path $FromBatch $file.BaseName) $file.Name) }

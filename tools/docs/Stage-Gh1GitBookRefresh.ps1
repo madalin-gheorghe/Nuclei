@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([string]$OutputDirectory = 'C:\Nuclei\.codex-temp\gh1-gitbook-refresh-2026-12-11')
+param([string]$OutputDirectory = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh1-gitbook\scratch\gh1-gitbook-refresh-2026-12-11'))))
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $source = Join-Path $repo 'examples\v4'
@@ -20,7 +20,10 @@ $map = [ordered]@{
  '17_Ants Complex'='14-ants-complex'; '18_Ants 3D Intro'='13-ants-intro-3d'
 }
 if ((Get-ChildItem $source -File -Filter '*.gh').Count -ne 18 -or $map.Count -ne 18 -or @($map.Values | Select-Object -Unique).Count -ne 18) { throw 'Expected exactly 18 unique source/page pairs.' }
-$plugin = 'C:\Users\madal\AppData\Roaming\McNeel\Rhinoceros\packages\9.0\Nuclei4\4.2.2\net7.0-windows\Nuclei4.gha'
+$plugin = Join-Path $env:APPDATA 'McNeel\Rhinoceros\packages\9.0\Nuclei4\4.2.2\net7.0-windows\Nuclei4.gha'
+if (!(Test-Path -LiteralPath $plugin -PathType Leaf)) {
+    $plugin = Join-Path $env:APPDATA 'Grasshopper\Libraries\Nuclei4.gha'
+}
 if (!(Test-Path $plugin)) { throw "Current GH1 build missing: $plugin" }
 $pluginHash = (Get-FileHash $plugin -Algorithm SHA256).Hash.ToLowerInvariant()
 $rows = @()

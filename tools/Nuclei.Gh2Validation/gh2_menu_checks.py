@@ -91,7 +91,7 @@ for name,identifier in zip([] if quick else types,gh1ids):
 
 progress('old GH2 mode inputs converted into menu state')
 result['old_mode_inputs']=[]
-legacy_inventory=json.loads(System.IO.File.ReadAllText(os.path.join(repo,'.codex-temp-gh2-reference','menu-parity-20261202','mode-input-inventory.json')).lstrip(u'\ufeff'))
+legacy_inventory=json.loads(System.IO.File.ReadAllText(os.path.join(repo,'development/gh2-validation/scratch','menu-parity-20261202','mode-input-inventory.json')).lstrip(u'\ufeff'))
 for path in ([] if quick else sorted(set(r['path'] for r in legacy_inventory))):
     copy=os.path.join(root,'mode-source-'+str(len(result['old_mode_inputs']))+'.ghz');shutil.copyfile(path,copy)
     doc=reopen(copy)
@@ -217,7 +217,7 @@ result['particle_groups']={'branches':branches,'legacy_rank':str(legacy.Nomen.Ra
 doc.Close();SolutionServer.EnableSolutions=False
 
 progress('replace starter legacy extractor')
-source_path=os.path.join(repo,'.codex-temp-gh2-reference','menu-parity-20261202','baseline','Slime_Intro.ghz')
+source_path=os.path.join(repo,'development/gh2-validation/scratch','menu-parity-20261202','baseline','Slime_Intro.ghz')
 copy=os.path.join(root,'starter-original-copy.ghz');shutil.copyfile(source_path,copy);doc=reopen(copy)
 legacy_objects=[o for o in doc.Objects.PrimaryAndSecondary if o.GetType().Name=='ParticlePositions']
 if len(legacy_objects)!=1:raise Exception('Expected one legacy starter extractor')
