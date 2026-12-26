@@ -26,7 +26,7 @@ public static class PreviewCaptureProbe
             throw new ArgumentException("Food overlay fixtures require a density preview and --value-index 7 through 11.");
         if (args.Contains("--compare-images"))
         {
-            string saved = Path.Combine(Path.GetFullPath(Program.Option(args, "--output", ".codex-temp/preview-capture")),
+            string saved = Path.Combine(Path.GetFullPath(Program.Option(args, "--output", "development/renderer-probes/scratch/preview-capture")),
                 kind + "-" + Program.Option(args, "--case", ""));
             using var reference = new Bitmap(saved + "-native.png");
             string gpuPrefix = saved + (args.Contains("--fancy") ? "-fancy" : "");
@@ -65,7 +65,7 @@ public static class PreviewCaptureProbe
         Size size = new(int.Parse(dimensions[0]), int.Parse(dimensions[1]));
         if (size.Width < 100 || size.Width > 8192 || size.Height < 100 || size.Height > 8192)
             throw new ArgumentException("Capture dimensions must be between 100 and 8192.");
-        string output = Path.GetFullPath(Program.Option(args, "--output", ".codex-temp/preview-capture"));
+        string output = Path.GetFullPath(Program.Option(args, "--output", "development/renderer-probes/scratch/preview-capture"));
         Directory.CreateDirectory(output);
         string prefix = Path.Combine(output, kind + "-" + name);
         if (foodOverlay) prefix += "-food-overlay-" + valueIndex + (highResolution ? "-high" : "-standard");

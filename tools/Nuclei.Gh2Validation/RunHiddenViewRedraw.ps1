@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run = Join-Path $repo ('.codex-temp-gh2-reference\hidden-view-redraw-' + [guid]::NewGuid().ToString('N'))
+$run = Join-Path $repo ('development\gh2-validation\scratch\hidden-view-redraw-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $run | Out-Null
 $env:NUCLEI_HIDDEN_VIEW_PROBE_ROOT = $run
 $summary = @{ status = 'blocked'; run = $run; scope = 'hidden task-owned secondary viewport; redraw callback only, no capture or readback';

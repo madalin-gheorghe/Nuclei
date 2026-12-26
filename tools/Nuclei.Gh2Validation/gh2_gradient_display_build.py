@@ -5,8 +5,8 @@ from RhinoCodePlatform.GH import ScriptParam,ScriptParamSpec,ScriptParamAccess,S
 from Grasshopper2.Doc import ObjectActivity,ObjectDisplay,FileContents,BackupMethod
 from Grasshopper2.UI import Editor
 SolutionServer.EnableSolutions=False
-e=os.path.join(repo,'.codex-temp-gh2-reference','gradient-display-fix-20261203')
-rows=json.load(open(os.path.join(repo,'.codex-temp-gh2-reference','layout-07-review-20261203','native-conversion.json')))
+e=os.path.join(repo,'development/gh2-validation/scratch','gradient-display-fix-20261203')
+rows=json.load(open(os.path.join(repo,'development/gh2-validation/scratch','layout-07-review-20261203','native-conversion.json')))
 doc=reopen(os.path.join(e,'gh2-before.ghz'));Editor.Instance.Documents.Push(doc,None)
 original_solver_activity=solver(doc).Activity
 byid={str(o.InstanceId):o for o in doc.Objects.PrimaryAndSecondary}

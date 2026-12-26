@@ -20,8 +20,8 @@ reopen. Compare settings, inputs, and representative solver output in Rhino
 before replacing either companion. There is no automatic GH2-to-GH1 conversion.
 
 The scripts live under `tools/`. Fresh private runs and diagnostics go to the
-ignored `.local-work/gh2-validation/` folder. This workflow does not use any
-saved results from `.codex-temp-gh2-reference/`.
+ignored `development/gh2-validation/scratch/` folder. This workflow does not use any
+saved results from `development/gh2-validation/scratch/`.
 
 Point `-PluginDirectory` at the GH2 Yak version installed on the machine when
 using the standalone adapter. The isolated launcher verifies that the selected
@@ -33,7 +33,7 @@ for the private validation profile.
 For a whole canvas, generate a JSON manifest and apply it to a new file. The manifest contains absolute top-left `x` and `y` coordinates for each object ID. You can edit those positions in a script or text editor before applying it. `Make-CompactLayout.ps1` supplies a simple starting layout and a labeled SVG overview.
 
 ```powershell
-$source = 'C:\Nuclei\reviews\GH2-layouts\Approved_Definitions\01_Slime Intro.ghz'
+$source = 'C:\Nuclei\development\gh2-layouts\scratch\Approved_Definitions\01_Slime Intro.ghz'
 & 'C:\Nuclei\tools\DefinitionLayout\Make-CompactLayout.ps1' -Path $source -ManifestPath 'C:\Nuclei\layout.json'
 & 'C:\Nuclei\tools\DefinitionLayout\Edit-SliderLayout.ps1' -Path $source -LayoutPath 'C:\Nuclei\layout.json' -OutputPath 'C:\Nuclei\Slime Review.ghz'
 ```
@@ -48,7 +48,7 @@ List the sliders, choose the instance ID from that file, then write a new review
 
 ```powershell
 $tool = 'C:\Nuclei\tools\DefinitionLayout\Edit-SliderLayout.ps1'
-$source = 'C:\Nuclei\reviews\GH2-layouts\Approved_Definitions\01_Slime Intro.ghz'
+$source = 'C:\Nuclei\development\gh2-layouts\scratch\Approved_Definitions\01_Slime Intro.ghz'
 & $tool -Path $source -List
 $slider = & $tool -Path $source -List | Where-Object Label -eq 'X Voxels'
 & $tool -Path $source -ObjectId $slider.Id -DeltaY 8 -OutputPath "$env:TEMP\Slime-layout-review.ghz"
@@ -84,7 +84,7 @@ For GH1 use `.gh` on both sides and select a slider from the GH1 input. Each out
 
 ## Review a whole canvas in Rhino
 
-The default batch reviews GH2 examples 10, 11, and 14–18 in one private Rhino session. Vector Fields 1 and 2 are reserved for manual review. The batch reads the current GH2 examples from `examples/v4/gh2/`, pairs each with its GH1 original, and reopens each review copy. The illustrated index goes under `.local-work/gh2-validation/reviews/Batch_*`. To review selected examples from PowerShell, use `& ./tools/DefinitionLayout/Review-Remaining.ps1 -Numbers 10,11`.
+The default batch reviews GH2 examples 10, 11, and 14–18 in one private Rhino session. Vector Fields 1 and 2 are reserved for manual review. The batch reads the current GH2 examples from `examples/v4/gh2/`, pairs each with its GH1 original, and reopens each review copy. The illustrated index goes under `development/gh2-validation/scratch/reviews/Batch_*`. To review selected examples from PowerShell, use `& ./tools/DefinitionLayout/Review-Remaining.ps1 -Numbers 10,11`.
 
 For an installed standalone Yak adapter, pass `-PluginDirectory $adapter`
 using the adapter directory from the conversion example above.
@@ -104,7 +104,7 @@ The Preview group contains every dedicated preview component, including hidden o
 For command-line use:
 
 ```powershell
-& 'C:\Nuclei\tools\DefinitionLayout\Review-Definition.ps1' -Path 'C:\Nuclei\reviews\GH2-layouts\Current_Definitions\08_City Map.ghz'
+& 'C:\Nuclei\tools\DefinitionLayout\Review-Definition.ps1' -Path 'C:\Nuclei\development\gh2-layouts\scratch\Current_Definitions\08_City Map.ghz'
 ```
 
 Use `-Reference` to select a differently named GH1 original, `-OutputDirectory` to choose another parent folder, or `-PluginDirectory` for another Nuclei adapter installation. An error stops publication and reports its diagnostic folder.

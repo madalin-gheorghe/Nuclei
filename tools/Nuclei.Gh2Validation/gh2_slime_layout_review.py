@@ -3,7 +3,7 @@ import shutil
 from Grasshopper2.UI import Editor
 from Grasshopper2.Parameters import IParameter
 from Eto.Drawing import RectangleF,SizeF
-evidence=os.path.join(repo,'.codex-temp-gh2-reference','layout-slime-review-20261202')
+evidence=os.path.join(repo,'development/gh2-validation/scratch','layout-slime-review-20261202')
 SolutionServer.EnableSolutions=False
 baseline=os.path.join(evidence,'01-before.ghz')
 planfile=os.path.join(evidence,'layout-plan.json')

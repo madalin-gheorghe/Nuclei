@@ -2,7 +2,7 @@
 import json,sys,hashlib,zipfile
 from pathlib import Path
 repo=Path(__file__).resolve().parents[2]
-evidence=repo/'.codex-temp-gh2-reference/layout-slime-review-20261202'
+evidence=repo/'development/gh2-validation/scratch/layout-slime-review-20261202'
 plan=json.loads((evidence/'layout-plan.json').read_text())
 before=json.loads((evidence/'archive-before.json').read_text(encoding='utf-8-sig'))
 after=json.loads((evidence/'archive-after.json').read_text(encoding='utf-8-sig'))

@@ -13,9 +13,9 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-if (-not $Gh1Source) { $Gh1Source = Join-Path $repo '.codex-temp-gh2-reference\trail-candidate\Nuclei4\bin\Release\net7.0-windows' }
-if (-not $Gh2Source) { $Gh2Source = Join-Path $repo '.codex-temp-gh2-reference\trail-candidate\Nuclei4.GH2\bin\Release\net8.0-windows' }
-$run = Join-Path $repo ('.codex-temp-gh2-reference\perf-batch-' + [guid]::NewGuid().ToString('N'))
+if (-not $Gh1Source) { $Gh1Source = Join-Path $repo 'development\gh2-validation\scratch\trail-candidate\Nuclei4\bin\Release\net7.0-windows' }
+if (-not $Gh2Source) { $Gh2Source = Join-Path $repo 'development\gh2-validation\scratch\trail-candidate\Nuclei4.GH2\bin\Release\net8.0-windows' }
+$run = Join-Path $repo ('development\gh2-validation\scratch\perf-batch-' + [guid]::NewGuid().ToString('N'))
 $gh1 = Join-Path $run 'gh1'
 $gh2 = Join-Path $run 'gh2'
 New-Item -ItemType Directory -Force -Path (Join-Path $gh1 'Libraries'), $gh2 | Out-Null

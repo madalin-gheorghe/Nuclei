@@ -12,12 +12,12 @@ param([ValidateRange(30,600)][int]$TimeoutSeconds = 120,
       [string]$DisableTypes = '',
       [string]$PythonExe = 'python',
       [string]$Only = '13_Vector Fields 2',
-      [string]$Gh1Source = 'C:\Nuclei\.codex-temp-gh2-reference\trail-candidate\Nuclei4\bin\Release\net7.0-windows',
-      [string]$Gh2Source = 'C:\Nuclei\.codex-temp-gh2-reference\trail-candidate\Nuclei4.GH2\bin\Release\net8.0-windows')
+      [string]$Gh1Source = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh2-validation\scratch\trail-candidate\Nuclei4\bin\Release\net7.0-windows'))),
+      [string]$Gh2Source = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh2-validation\scratch\trail-candidate\Nuclei4.GH2\bin\Release\net8.0-windows'))))
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run = Join-Path $repo ('.codex-temp-gh2-reference\prototype-archive-' + [guid]::NewGuid().ToString('N'))
+$run = Join-Path $repo ('development\gh2-validation\scratch\prototype-archive-' + [guid]::NewGuid().ToString('N'))
 $gh1 = Join-Path $run 'gh1'; $gh2 = Join-Path $run 'gh2'
 New-Item -ItemType Directory -Force -Path (Join-Path $gh1 'Libraries'), $gh2 | Out-Null
 Get-ChildItem -LiteralPath $Gh1Source -File | Where-Object { $_.Extension -in '.dll','.gha','.json','.config' -and $_.Name -match '^(Nuclei4|Vortice\.|SharpGen\.)' } | Copy-Item -Destination (Join-Path $gh1 'Libraries')
@@ -44,7 +44,7 @@ $env:NUCLEI_ARCHIVE_SCRIPT_ONLY = if ($ScriptOnly) { '1' } else { '0' }
 $env:NUCLEI_ARCHIVE_MARK_IDENTITY = if ($MarkIdentity) { '1' } else { '0' }
 $env:NUCLEI_ARCHIVE_GH2_ONLY = if ($Gh2Only) { '1' } else { '0' }
 $env:NUCLEI_ARCHIVE_RESTORE_IMAGE = if ($RestoreImage) { '1' } else { '0' }
-$probeSource=Join-Path $repo '.codex-temp-gh2-reference\field-prototype-plugin\bin\Release\net8.0-windows\FieldPrototypeProbe.rhp'
+$probeSource=Join-Path $repo 'development\gh2-validation\scratch\field-prototype-plugin\bin\Release\net8.0-windows\FieldPrototypeProbe.rhp'
 $probeCopy=Join-Path $run 'FieldPrototypeProbe.rhp'
 Copy-Item -LiteralPath $probeSource -Destination $probeCopy
 $include = Join-Path $env:APPDATA 'Grasshopper2\Settings\CustomPluginInclude.txt'

@@ -68,7 +68,7 @@ try:
         raise Exception("fixture requires exactly one particle group")
     if typ.GetField("gpuFaultMessage", flags).GetValue(solver) is not None:
         raise Exception("GPU reset failed")
-    output_root = System.Environment.GetEnvironmentVariable("NUCLEI_PARITY_RUN_ROOT") or r"C:\Nuclei\.codex-temp-gh2-reference"
+    output_root = System.Environment.GetEnvironmentVariable("NUCLEI_PARITY_RUN_ROOT") or System.IO.Path.Combine(System.Environment.GetEnvironmentVariable("NUCLEI_REPO_ROOT") or r"C:\Nuclei", "development/gh2-validation/scratch")
     out = os.path.join(output_root, "gh1-tiny-" + str(System.Guid.NewGuid()))
     os.makedirs(out)
     def field(name):
@@ -186,5 +186,6 @@ finally:
     if doc is not None:
         Grasshopper.Instances.DocumentServer.RemoveDocument(doc)
         doc.Dispose()
-result_path = System.Environment.GetEnvironmentVariable("NUCLEI_GH1_RESULT") or r"C:\Nuclei\.codex-temp-gh2-reference\tiny-gh1-probe-20261201\fixture-reset.log"
+result_path = System.Environment.GetEnvironmentVariable("NUCLEI_GH1_RESULT") or System.IO.Path.Combine(System.Environment.GetEnvironmentVariable("NUCLEI_REPO_ROOT") or r"C:\Nuclei", "development/gh2-validation/scratch/tiny-gh1-probe-20261201/fixture-reset.log")
+System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(result_path)))
 System.IO.File.WriteAllLines(result_path, System.Array[System.String](lines))

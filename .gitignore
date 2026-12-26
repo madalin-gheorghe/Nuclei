@@ -75,3 +75,14 @@ src/v4/Nuclei4/global.json
 /.local-work/
 /releases/Food4Rhino/
 /reviews/GH2-layouts/
+
+# Local runs and private inputs. Publish approved material from canonical folders.
+/development/*/scratch/
+/development/*/evidence/
+/development/*/runtime/
+/development/*/RETENTION.md
+/development/*/reference/
+/development/*/worktrees/
+/development/*/private/
+/development/*/build/
+/releases/local/

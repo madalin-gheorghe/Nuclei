@@ -1,6 +1,6 @@
 r"""Instrument a separate task-owned GH2 candidate; never modifies product source.
 
-Usage: python instrument_timer_migrator.py C:\Nuclei\.codex-temp-gh2-reference\timer-instrument-candidate-NAME
+Usage: python instrument_timer_migrator.py C:\Nuclei\development/gh2-validation/scratch\timer-instrument-candidate-NAME
 The target must already be a copy of the complete task-owned candidate tree.
 Only its Nuclei4.GH2/NucleiGh1SolverMigrator.cs is changed. No build or Rhino
 launch occurs here. The tracing is diagnostic-only and cannot count as final
@@ -9,7 +9,7 @@ candidate evidence.
 import sys
 from pathlib import Path
 
-ROOT = Path(r'C:\Nuclei\.codex-temp-gh2-reference').resolve()
+ROOT = (Path(__file__).resolve().parents[2] / 'development/gh2-validation/scratch').resolve()
 TRACE = r'''
         // Diagnostic build only: observe the actual migration callback. This
         // must never influence the migration result or the original document.

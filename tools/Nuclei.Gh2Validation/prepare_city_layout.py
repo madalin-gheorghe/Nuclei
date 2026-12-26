@@ -1,14 +1,14 @@
 """GH1-referenced City Map layout; no processing or saved-value changes."""
 import json
 from pathlib import Path
-repo=Path(__file__).resolve().parents[2];e=repo/'.codex-temp-gh2-reference/layout-08-review-20261203'
+repo=Path(__file__).resolve().parents[2];e=repo/'development/gh2-validation/scratch/layout-08-review-20261203'
 rows=json.loads((e/'native-before.json').read_text());o={i:r['id'] for i,r in enumerate(rows)}
 valid=set(o.values());empty=[]
 while True:
     gone=[r['id'] for r in rows if r['type']=='GroupObject' and r['id'] in valid and not(set(r['members'])&valid)]
     if not gone:break
     empty+=gone;valid-=set(gone)
-p={'destination':str(repo/'reviews/GH2-layouts/08_City_Map_Layout_Review/08_City Map.ghz'),
+p={'destination':str(repo/'development/gh2-layouts/scratch/08_City_Map_Layout_Review/08_City Map.ghz'),
    'positions':{},'right_edges':{},'labels':{},'colours':{},'remove_groups':empty,
    'sliders':[r['id'] for r in rows if r['type']=='NumberSliderObject'],'slider_width':263,
    'value_lists':{o[69]:[350,262],o[74]:[280,162],o[76]:[280,162]},'sizes':{o[80]:[263,22]},

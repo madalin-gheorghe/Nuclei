@@ -4,7 +4,7 @@ from pathlib import Path
 repo = Path(__file__).resolve().parents[2]
 gh1 = repo / 'src/v4/Nuclei4'
 gh2 = repo / 'src/v4/Nuclei4.GH2'
-output = repo / '.codex-temp-gh2-reference/interfaces-20261202'
+output = repo / 'development/gh2-validation/scratch/interfaces-20261202'
 legacy = {}
 for path in gh1.glob('*.cs'):
     text = path.read_text(encoding='utf-8-sig')

@@ -13,7 +13,7 @@ fixtures['gradientruntime']=('07_Gradient_Map_Layout_Review','07_Gradient Map.gh
 fixtures['gradientruntimediag']=fixtures['gradientruntime']
 fixtures['gradientruntimenocapture']=fixtures['gradientruntime']
 fixtures['cityruntime']=('08_City_Map_Layout_Review','08_City Map.ghz')
-original=os.path.join(repo,'reviews/GH2-layouts',*fixtures[result['mode']])
+original=os.path.join(repo,'development/gh2-layouts/scratch',*fixtures[result['mode']])
 copy=os.path.join(root,'03-runtime-copy.ghz');shutil.copyfile(original,copy)
 doc=reopen(copy);s=solver(doc)
 if result['mode'].startswith(('trailcolors06','gradientruntime','cityruntime')):
@@ -105,7 +105,7 @@ def finish(error=None):
             result['node_faults']=[{'type':o.GetType().Name,'fault':str(o.State.FaultException)} for o in doc.Objects.PrimaryAndSecondary if o.ParentObject is None and o.State.FaultException is not None]
             if result['node_faults']:raise Exception('Graph has process faults')
             System.IO.File.WriteAllText(os.path.join(root,'gradient-stage.txt'),'legend mesh statistics')
-            old_rows=json.load(open(os.path.join(repo,'.codex-temp-gh2-reference','layout-07-review-20261203','native-conversion.json')))
+            old_rows=json.load(open(os.path.join(repo,'development/gh2-validation/scratch','layout-07-review-20261203','native-conversion.json')))
             byid={str(o.InstanceId):o for o in doc.Objects.PrimaryAndSecondary}
             mesh_node=byid[old_rows[122]['id']]
             meshes=list(list(mesh_node.Parameters.Outputs)[0].State.Data.Tree().NonNullPears)

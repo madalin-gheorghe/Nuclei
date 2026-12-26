@@ -12,7 +12,7 @@ namespace Nuclei4
 {
     internal static class RhinoWipD3DPreviewProbe
     {
-        const string OutputPath = @"C:\Nuclei\src\v4\BenchmarkSuite1\NucleiD3DPreviewProbe.txt";
+        static readonly string OutputPath = RendererDiagnostics.FilePath("NucleiD3DPreviewProbe.txt");
 
         static int hasWrittenProbe = 0;
 
@@ -80,6 +80,7 @@ namespace Nuclei4
 
             try
             {
+                if (OutputPath == null) return;
                 Directory.CreateDirectory(Path.GetDirectoryName(OutputPath));
                 File.WriteAllText(OutputPath, status + Environment.NewLine);
             }

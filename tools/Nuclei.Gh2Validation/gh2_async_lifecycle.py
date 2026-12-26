@@ -2,7 +2,7 @@
 import shutil,hashlib
 from Eto.Forms import UITimer
 SolutionServer.EnableSolutions=False
-original=os.path.join(repo,'reviews/GH2-layouts','05_Growth_2_Layout_Review','05_Growth 2.ghz')
+original=os.path.join(repo,'development/gh2-layouts/scratch','05_Growth_2_Layout_Review','05_Growth 2.ghz')
 digest=hashlib.sha256(open(original,'rb').read()).hexdigest()
 copy=os.path.join(root,'lifecycle-copy.ghz');shutil.copyfile(original,copy)
 doc=reopen(copy);s=solver(doc);ins=list(s.Parameters.Inputs)

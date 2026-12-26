@@ -3,7 +3,7 @@ from Grasshopper2.Doc import ObjectActivity,ObjectDisplay,DocumentMethods
 from Grasshopper2.Components.Standard import Cluster
 from Grasshopper2.UI import Editor
 SolutionServer.EnableSolutions=False
-e=os.path.join(repo,'.codex-temp-gh2-reference','gradient-display-fix-20261203')
+e=os.path.join(repo,'development/gh2-validation/scratch','gradient-display-fix-20261203')
 doc=reopen(os.path.join(e,'gh2-before.ghz'));Editor.Instance.Documents.Push(doc,None)
 solver(doc).Activity=ObjectActivity.Disabled
 result['objects']=[]

@@ -1,9 +1,9 @@
 """Consolidate FD3 saved-input partials with independent menu/timer evidence."""
 import collections,hashlib,json,sys
 from pathlib import Path
-root=Path('.codex-temp-gh2-reference/fd3-mode-aggregate-20261202')
-mode_path=Path('.codex-temp-gh2-reference/archive-mode-audit-4a0c081e6fc84ab5bdbd7c8b2be0efa6/summary.json')
-multi_path=Path('.codex-temp-gh2-reference/isolated-archive-group-46284ad31dfe470f961c4df05490d9ec/case-01_Slime Intro.json')
+root=Path('development/gh2-validation/scratch/fd3-mode-aggregate-20261202')
+mode_path=Path('development/gh2-validation/scratch/archive-mode-audit-4a0c081e6fc84ab5bdbd7c8b2be0efa6/summary.json')
+multi_path=Path('development/gh2-validation/scratch/isolated-archive-group-46284ad31dfe470f961c4df05490d9ec/case-01_Slime Intro.json')
 read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
 summary=read(root/'summary.json'); modes=read(mode_path); multi=read(multi_path)
 candidate='FD3E82096DD23C9C4766CBB615F137B4BBDD0D9672F81D61F57742033AE90F3C'

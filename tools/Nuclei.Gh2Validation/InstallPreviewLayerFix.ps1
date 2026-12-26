@@ -2,7 +2,7 @@ param()
 $ErrorActionPreference='Stop'
 if(@(Get-Process Rhino -ErrorAction SilentlyContinue).Count){throw 'Save and close Rhino before replacing the adapter.'}
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$path=Join-Path $repo '.codex-temp-gh2-reference\preview-layers-20261203\deployment.json'
+$path=Join-Path $repo 'development\gh2-validation\scratch\preview-layers-20261203\deployment.json'
 $m=Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
 if($m.status -eq 'applied'){Write-Output 'Preview fix is already installed.';exit 0}
 $expected=Join-Path $env:LOCALAPPDATA 'Nuclei\Grasshopper2\Nuclei4.GH2.rhp'

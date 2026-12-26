@@ -2,7 +2,7 @@ param()
 $ErrorActionPreference='Stop'
 if(@(Get-Process Rhino -ErrorAction SilentlyContinue).Count){throw 'Save and close Rhino before replacing the adapter.'}
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$root=Join-Path $repo '.codex-temp-gh2-reference\pan-stutter-20261203'
+$root=Join-Path $repo 'development\gh2-validation\scratch\pan-stutter-20261203'
 $source=Join-Path $root 'timer-final\Nuclei4.GH2.rhp'
 $installed=Join-Path $env:LOCALAPPDATA 'Nuclei\Grasshopper2'
 $target=Join-Path $installed 'Nuclei4.GH2.rhp'

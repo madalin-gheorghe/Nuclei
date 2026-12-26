@@ -52,7 +52,7 @@ public static partial class MixedResolutionRenderProbe
         string label = Program.Option(args, "--label", benchmarkAbba ? "abba" : rendererMode);
         if (label.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
             throw new ArgumentException("The experiment label must be a filename component.");
-        string output = Path.GetFullPath(Program.Option(args, "--output", ".codex-temp/mixed-resolution-render"));
+        string output = Path.GetFullPath(Program.Option(args, "--output", "development/renderer-probes/scratch/mixed-resolution-render"));
         Directory.CreateDirectory(output);
         string prefix = Path.Combine(output, "volume-" + name + "-" + label);
         foreach (string suffix in new[] { ".png", ".json", ".rgba32f" })

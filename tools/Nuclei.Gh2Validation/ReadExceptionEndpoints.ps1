@@ -1,7 +1,7 @@
 $ErrorActionPreference='Stop'
 Add-Type -Path 'C:\Program Files\Rhino 9\Plug-ins\Grasshopper2\net8.0\GrasshopperIO.dll'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run=Join-Path $repo '.codex-temp-gh2-reference\interface-all-3264d6829ad7409a87aabc2dd210f7fc'
+$run=Join-Path $repo 'development\gh2-validation\scratch\interface-all-3264d6829ad7409a87aabc2dd210f7fc'
 $results=Get-Content "$run\result.json" -Raw | ConvertFrom-Json
 function Value($node,$key){if(!$node){return $null};$v=$node.FindItem([GrasshopperIO.Name]::new($key));if($v){return $v.RawData};return $null}
 function Label($obj){$label=Value $obj 'UserName';if(!$label){$label=Value ($obj.FindNode([GrasshopperIO.Name]::new('Nomen'))) 'Name'};return $label}
@@ -34,6 +34,6 @@ foreach($case in $results.upgrades){
  }
  $rows+=@{source=$case.source;fixture=$fixture;controls=$controls;issue=$case.issue}
 }
-$out=Join-Path $repo '.codex-temp-gh2-reference\run-after-reset-20261202\exception-endpoints.json'
+$out=Join-Path $repo 'development\gh2-validation\scratch\run-after-reset-20261202\exception-endpoints.json'
 $rows | ConvertTo-Json -Depth 10 | Set-Content $out -Encoding utf8
 Get-Content $out -Raw

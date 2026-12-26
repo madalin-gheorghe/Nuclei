@@ -12,7 +12,7 @@ param(
 )
 $ErrorActionPreference='Stop';Set-StrictMode -Version Latest
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run=Join-Path $repo ('.codex-temp-gh2-reference\isolated-archive-grouped-batch-'+[guid]::NewGuid().ToString('N'))
+$run=Join-Path $repo ('development\gh2-validation\scratch\isolated-archive-grouped-batch-'+[guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force $run | Out-Null
 $watch=[Diagnostics.Stopwatch]::StartNew()
 $names=@('01_Slime Intro','15_Function Voxels','13_Vector Fields 2','16_Ants Intro','06_Multiple Populations',

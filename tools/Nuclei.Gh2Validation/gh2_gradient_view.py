@@ -3,9 +3,9 @@ from Grasshopper2.UI import Editor
 from Grasshopper2.UI.Flex import Projection
 from Eto.Drawing import RectangleF,ImageFormat
 SolutionServer.EnableSolutions=False
-path=os.path.join(repo,'reviews/GH2-layouts','07_Gradient_Map_Layout_Review','07_Gradient Map.ghz')
-if result['mode']=='cityview':path=os.path.join(repo,'reviews/GH2-layouts','08_City_Map_Layout_Review','08_City Map.ghz')
-if result['mode']=='citypopview':path=os.path.join(repo,'reviews/GH2-layouts','09_City_Map_Multiple_Populations_Layout_Review','09_City Map + Multiple Populations.ghz')
+path=os.path.join(repo,'development/gh2-layouts/scratch','07_Gradient_Map_Layout_Review','07_Gradient Map.ghz')
+if result['mode']=='cityview':path=os.path.join(repo,'development/gh2-layouts/scratch','08_City_Map_Layout_Review','08_City Map.ghz')
+if result['mode']=='citypopview':path=os.path.join(repo,'development/gh2-layouts/scratch','09_City_Map_Multiple_Populations_Layout_Review','09_City Map + Multiple Populations.ghz')
 
 doc=reopen(path);editor=Editor.Instance;editor.Documents.Push(doc,None);Rhino.RhinoApp.Wait()
 bitmap=editor.Canvas.DrawToBitmap();bitmap.Dispose()

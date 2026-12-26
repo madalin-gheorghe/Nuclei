@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run=Join-Path $repo ('.codex-temp-gh2-reference\staged-yak-fd3e-isolated-'+[guid]::NewGuid().ToString('N'))
+$run=Join-Path $repo ('development\gh2-validation\scratch\staged-yak-fd3e-isolated-'+[guid]::NewGuid().ToString('N'))
 $profile=Join-Path $run 'profile'; $stage=Join-Path $run 'gh2'
 New-Item -ItemType Directory -Force -Path (Join-Path $profile 'roaming\Settings'),$stage | Out-Null
 $summary=@{status='blocked'; run=$run; scope='isolated GH2 staged Yak bytes; not an installation';
@@ -28,7 +28,7 @@ try {
  Copy-Item -LiteralPath (Join-Path $ExtractedPackage 'Examples\Nuclei4_Slime_Intro.ghz') -Destination $run
  $plugin=Join-Path $stage 'Nuclei4.GH2.rhp'
  $env:NUCLEI_GH2_TEST_PROFILE=$profile
- $env:NUCLEI_GH2_TEST_TOOLS=Join-Path $repo '.codex-temp-gh2-reference\visible-preview-perf-tools-20261201'
+ $env:NUCLEI_GH2_TEST_TOOLS=Join-Path $repo 'development\gh2-validation\scratch\visible-preview-perf-tools-20261201'
  $env:NUCLEI_GH2_TEST_PLUGIN=$plugin
  $env:NUCLEI_SAMPLER_GHIO_ROOT=$run
  $env:NUCLEI_STAGED_YAK_STARTER_SCRIPT=Join-Path $PSScriptRoot 'staged_yak_starter_probe.py'

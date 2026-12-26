@@ -1,7 +1,7 @@
 """Exercise the user's migrated Slime Intro via real Rhino Idle, on a copy."""
 import shutil
 SolutionServer.EnableSolutions=False
-original=os.path.join(repo,'reviews/GH2-layouts','Current_Definitions','01_Slime Intro.ghz')
+original=os.path.join(repo,'development/gh2-layouts/scratch','Current_Definitions','01_Slime Intro.ghz')
 copy=os.path.join(root,'user-slime-copy.ghz');shutil.copyfile(original,copy)
 doc=reopen(copy);s=solver(doc)
 limit=next(o for o in doc.Objects.PrimaryAndSecondary if o.GetType().Name=='Gh2Iterations')

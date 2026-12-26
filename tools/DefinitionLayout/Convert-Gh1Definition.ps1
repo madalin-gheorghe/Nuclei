@@ -16,7 +16,7 @@ if ([IO.Path]::GetExtension($destination) -ne '.ghz' -or
     throw 'Choose a new .ghz output path in an existing folder.'
 }
 $repo = (Resolve-Path "$PSScriptRoot/../..").Path
-$stage = Join-Path $repo ('.local-work/gh2-validation/conversion-' + [guid]::NewGuid().ToString('N'))
+$stage = Join-Path $repo ('development/gh2-validation/scratch/conversion-' + [guid]::NewGuid().ToString('N'))
 $inputFolder = Join-Path $stage 'GH1'
 $outputFolder = Join-Path $stage 'GH2'
 [void][IO.Directory]::CreateDirectory($inputFolder)

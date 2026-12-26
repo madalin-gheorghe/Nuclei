@@ -16,12 +16,12 @@ Set-StrictMode -Version Latest
 if ($PreviewSample -or $Preview3D -or $Benchmark) { throw 'This diagnostic does not run preview or benchmarks.' }
 if ($Preview3D -and -not $PreviewSample) { throw 'Preview3D requires PreviewSample.' }
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run = Join-Path $repo ('.codex-temp-gh2-reference\run-' + [guid]::NewGuid().ToString('N'))
+$run = Join-Path $repo ('development\gh2-validation\scratch\run-' + [guid]::NewGuid().ToString('N'))
 $gh1 = Join-Path $run 'gh1'
 $gh2 = Join-Path $run 'gh2'
 New-Item -ItemType Directory -Force -Path (Join-Path $gh1 'Libraries'), $gh2 | Out-Null
 if (-not $Gh1Source) { $Gh1Source = Join-Path $repo 'src\v4\Nuclei4\bin\Release\net7.0-windows' }
-if (-not $Gh2Source) { $Gh2Source = Join-Path $repo '.codex-temp-gh2-reference\test-host\GH2-parity-20261201' }
+if (-not $Gh2Source) { $Gh2Source = Join-Path $repo 'development\gh2-validation\scratch\test-host\GH2-parity-20261201' }
 Get-ChildItem -LiteralPath $gh1Source -File | Where-Object {
     $_.Extension -in '.dll','.gha','.json','.config' -and $_.Name -match '^(Nuclei4|Vortice\.|SharpGen\.)'
 } |

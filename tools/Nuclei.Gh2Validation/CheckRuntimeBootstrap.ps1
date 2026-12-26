@@ -1,7 +1,7 @@
 param([ValidateSet('clean','oldfirst','newfirst','mixedbundle','missingbundle','missinggpu','mixedgpu')][string]$Case='clean', [string]$CandidateDirectory='', [string]$ResultDirectory='')
 $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$root=Join-Path $repo '.codex-temp-gh2-reference\process-error-20261203'
+$root=Join-Path $repo 'development\gh2-validation\scratch\process-error-20261203'
 $candidate=Join-Path $root 'bootstrap-candidate'
 $old=Join-Path $root 'installed-before\libraries-root\Nuclei4.Gpu.Abstractions.dll'
 if($CandidateDirectory){$candidate=[IO.Path]::GetFullPath($CandidateDirectory)}

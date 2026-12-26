@@ -1,13 +1,13 @@
 [CmdletBinding()]
 param(
     [ValidateRange(60,600)][int]$TimeoutSeconds = 120,
-    [string]$Gh1Source = 'C:\Nuclei\.codex-temp-gh2-reference\trail-candidate\Nuclei4\bin\Release\net7.0-windows',
-    [string]$Gh2Source = 'C:\Nuclei\.codex-temp-gh2-reference\trail-candidate\Nuclei4.GH2\bin\Release\net8.0-windows'
+    [string]$Gh1Source = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh2-validation\scratch\trail-candidate\Nuclei4\bin\Release\net7.0-windows'))),
+    [string]$Gh2Source = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh2-validation\scratch\trail-candidate\Nuclei4.GH2\bin\Release\net8.0-windows')))
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run=Join-Path $repo ('.codex-temp-gh2-reference\sampler-cache-replacement-' + [guid]::NewGuid().ToString('N'))
+$run=Join-Path $repo ('development\gh2-validation\scratch\sampler-cache-replacement-' + [guid]::NewGuid().ToString('N'))
 $gh1=Join-Path $run 'gh1'; $gh2=Join-Path $run 'gh2'
 New-Item -ItemType Directory -Force -Path (Join-Path $gh1 'Libraries'),$gh2 | Out-Null
 Get-ChildItem -LiteralPath $Gh1Source -File | Where-Object {
@@ -26,7 +26,7 @@ $original=Join-Path $repo 'examples\v4\07_Gradient Map.gh'
 $sourceHash=(Get-FileHash -LiteralPath $original -Algorithm SHA256).Hash
 Copy-Item -LiteralPath $original -Destination $run
 $env:NUCLEI_SAMPLER_GHIO_ROOT=$run
-$baseline=Join-Path $repo '.codex-temp-gh2-reference\sampler-bridge-018b41078e9f497cb9a1a5e03f7eb72f'
+$baseline=Join-Path $repo 'development\gh2-validation\scratch\sampler-bridge-018b41078e9f497cb9a1a5e03f7eb72f'
 Copy-Item -LiteralPath (Join-Path $baseline 'sampler-bridge.ghz') -Destination $run
 Copy-Item -LiteralPath (Join-Path $baseline 'sampler-bridge-result.json') -Destination (Join-Path $run 'sampler-bridge-baseline.json')
 if ((Get-FileHash -LiteralPath (Join-Path $run 'sampler-bridge.ghz') -Algorithm SHA256).Hash -ne '6A8B7F90A1EE21AF9DAA6628A70BF1F6E210CFC243F1C9D6B886566CCE5DA8B1') { throw 'Baseline GHZ hash differs.' }
@@ -34,7 +34,7 @@ $include=Join-Path $env:APPDATA 'Grasshopper2\Settings\CustomPluginInclude.txt'
 if (-not (Test-Path -LiteralPath $include)) { throw 'GH2 discovery file is absent; probe will not create it.' }
 $before=[IO.File]::ReadAllBytes($include)
 $probeCopy=Join-Path $run 'SamplerBridgePrototype.rhp'
-Copy-Item -LiteralPath (Join-Path $repo '.codex-temp-gh2-reference\sampler-bridge-cache\bin\Release\net8.0-windows\SamplerBridgePrototype.rhp') -Destination $probeCopy
+Copy-Item -LiteralPath (Join-Path $repo 'development\gh2-validation\scratch\sampler-bridge-cache\bin\Release\net8.0-windows\SamplerBridgePrototype.rhp') -Destination $probeCopy
 $summary=@{status='blocked'; scope='cached sampler distinct payload replacement'; run=$run;
     limits='Explicit prototype and bounded samples only; no automatic migration or threading acceptance'; source_sha256=$sourceHash;
     candidate=(Get-FileHash -LiteralPath (Join-Path $gh2 'Nuclei4.GH2.rhp') -Algorithm SHA256).Hash;

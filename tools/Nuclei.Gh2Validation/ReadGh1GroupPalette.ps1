@@ -1,4 +1,4 @@
-param([string]$OutputPath='C:\Nuclei\.codex-temp-gh2-reference\slime-group-colours-20261202\gh1-palette.json')
+param([string]$OutputPath=([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh2-validation\scratch\slime-group-colours-20261202\gh1-palette.json'))))
 $ErrorActionPreference='Stop'
 Add-Type -Path 'C:\Program Files\Rhino 9\Plug-ins\Grasshopper\GH_IO.dll'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))

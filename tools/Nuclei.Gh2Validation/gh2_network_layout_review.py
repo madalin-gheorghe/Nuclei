@@ -12,7 +12,7 @@ if result['mode'] in ('gradientinspect','gradientlayout'):evidence_name='layout-
 if result['mode'] in ('cityinspect','citylayout','citypopinspect','citypoplayout'):evidence_name='layout-08-review-20261203'
 if result['mode'] in ('citypopinspect','citypoplayout'):evidence_name='layout-09-review-20261203'
 
-evidence=os.path.join(repo,'.codex-temp-gh2-reference',evidence_name)
+evidence=os.path.join(repo,'development/gh2-validation/scratch',evidence_name)
 plan_path=os.path.join(evidence,'layout-plan.json')
 capture_plan=json.load(open(plan_path)) if os.path.exists(plan_path) else {}
 SolutionServer.EnableSolutions=False

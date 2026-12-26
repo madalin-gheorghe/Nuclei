@@ -11,7 +11,7 @@ param(
 )
 $ErrorActionPreference='Stop'; Set-StrictMode -Version Latest
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run=Join-Path $repo ('.codex-temp-gh2-reference\isolated-archive-group-'+[guid]::NewGuid().ToString('N'))
+$run=Join-Path $repo ('development\gh2-validation\scratch\isolated-archive-group-'+[guid]::NewGuid().ToString('N'))
 $profile=Join-Path $run 'profile';$gh1=Join-Path $run 'gh1';$gh2=Join-Path $run 'gh2'
 New-Item -ItemType Directory -Force -Path (Join-Path $profile 'roaming\Settings'),(Join-Path $gh1 'Libraries'),$gh2 | Out-Null
 $watch=[Diagnostics.Stopwatch]::StartNew()

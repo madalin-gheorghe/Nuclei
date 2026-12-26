@@ -1,7 +1,7 @@
 param([switch]$Apply)
 $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$evidence=Join-Path $repo '.codex-temp-gh2-reference\process-error-20261203'
+$evidence=Join-Path $repo 'development\gh2-validation\scratch\process-error-20261203'
 $stage=Join-Path $evidence 'runtime-4.2'
 $backup=Join-Path $evidence 'installed-before'
 $source=Join-Path $env:LOCALAPPDATA 'Nuclei\Grasshopper2'

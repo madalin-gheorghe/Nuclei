@@ -1,13 +1,13 @@
 [CmdletBinding()]
 param(
     [ValidateRange(60,600)][int]$TimeoutSeconds = 120,
-    [string]$Gh1Source = 'C:\Nuclei\.codex-temp-gh2-reference\trail-candidate\Nuclei4\bin\Release\net7.0-windows',
-    [string]$Gh2Source = 'C:\Nuclei\.codex-temp-gh2-reference\trail-candidate\Nuclei4.GH2\bin\Release\net8.0-windows'
+    [string]$Gh1Source = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh2-validation\scratch\trail-candidate\Nuclei4\bin\Release\net7.0-windows'))),
+    [string]$Gh2Source = ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\development\gh2-validation\scratch\trail-candidate\Nuclei4.GH2\bin\Release\net8.0-windows')))
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$run=Join-Path $repo ('.codex-temp-gh2-reference\field-prototype-' + [guid]::NewGuid().ToString('N'))
+$run=Join-Path $repo ('development\gh2-validation\scratch\field-prototype-' + [guid]::NewGuid().ToString('N'))
 $gh1=Join-Path $run 'gh1'; $gh2=Join-Path $run 'gh2'
 New-Item -ItemType Directory -Force -Path (Join-Path $gh1 'Libraries'),$gh2 | Out-Null
 Get-ChildItem -LiteralPath $Gh1Source -File | Where-Object {
@@ -25,7 +25,7 @@ $env:NUCLEI_GH2_IDENTITY_RESULT=Join-Path $run 'gh2-identity.log'
 $original=Join-Path $repo 'examples\v4\13_Vector Fields 2.gh'
 $sourceHash=(Get-FileHash -LiteralPath $original -Algorithm SHA256).Hash
 Copy-Item -LiteralPath $original -Destination $run
-$probeSource=Join-Path $repo '.codex-temp-gh2-reference\field-prototype-plugin\bin\Release\net8.0-windows\FieldPrototypeProbe.rhp'
+$probeSource=Join-Path $repo 'development\gh2-validation\scratch\field-prototype-plugin\bin\Release\net8.0-windows\FieldPrototypeProbe.rhp'
 $probeCopy=Join-Path $run 'FieldPrototypeProbe.rhp'
 Copy-Item -LiteralPath $probeSource -Destination $probeCopy
 $env:NUCLEI_FIELD_PROTOTYPE_ROOT=$run

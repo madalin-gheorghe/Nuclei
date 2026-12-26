@@ -4,7 +4,7 @@ from Grasshopper2.Doc import ObjectDisplay,FileContents,BackupMethod
 from Grasshopper2.UI.Flex import Projection
 from Eto.Drawing import RectangleF,Size,ImageFormat
 from System.IO.Compression import ZipFile,ZipArchiveMode
-e=os.path.join(repo,'.codex-temp-gh2-reference','approved-presentation-20261203')
+e=os.path.join(repo,'development/gh2-validation/scratch','approved-presentation-20261203')
 cases=json.load(open(os.path.join(e,'cases.json')))
 SolutionServer.EnableSolutions=False
 editor=Editor.Instance

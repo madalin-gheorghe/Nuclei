@@ -1,7 +1,7 @@
 """Allow only preview flags, opening projection and thumbnail changes."""
 import copy,hashlib,json,sys,zipfile
 from pathlib import Path
-repo=Path(__file__).resolve().parents[2];e=repo/'.codex-temp-gh2-reference/approved-presentation-20261203'
+repo=Path(__file__).resolve().parents[2];e=repo/'development/gh2-validation/scratch/approved-presentation-20261203'
 cases=json.loads((e/'cases.json').read_text());native=json.loads((e/'native-result.json').read_text())
 assert native['status']=='pass'
 def load(p):return json.loads(p.read_text(encoding='utf-8-sig'))

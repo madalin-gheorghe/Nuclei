@@ -3,8 +3,8 @@ param([int[]]$Numbers = (10,11,14,15,16,17,18), [switch]$OpenReview, [string]$Fr
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path "$PSScriptRoot/../..").Path
 $stamp = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8)
-$out = Join-Path $repo ".local-work/gh2-validation/reviews/Batch_$stamp"
-$work = Join-Path $repo ".local-work/gh2-validation/batch-$stamp"
+$out = Join-Path $repo "development/gh2-validation/scratch/reviews/Batch_$stamp"
+$work = Join-Path $repo "development/gh2-validation/scratch/batch-$stamp"
 $jobs = @(foreach ($number in ($Numbers | Sort-Object -Unique)) {
     $files = @(Get-ChildItem "$repo/examples/v4/gh2" -File -Filter ('{0:00}_*.ghz' -f $number))
     if ($files.Count -ne 1) { throw "Expected one GH2 source for example $number" }

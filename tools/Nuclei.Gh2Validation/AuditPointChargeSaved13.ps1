@@ -2,7 +2,7 @@
 param([Parameter(Mandatory=$true)][string]$OutputPath)
 $ErrorActionPreference='Stop';Set-StrictMode -Version Latest
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$aggregate=Join-Path $repo '.codex-temp-gh2-reference\fd3-mode-aggregate-20261202'
+$aggregate=Join-Path $repo 'development\gh2-validation\scratch\fd3-mode-aggregate-20261202'
 $summary=Get-Content (Join-Path $aggregate 'summary.json') -Raw | ConvertFrom-Json
 $name='13_Vector Fields 2';$source=Join-Path $repo ('examples\v4\'+$name+'.gh')
 $report=@{status='blocked';reason=$null;scope='serialized GH1 Point Charge persistent inputs versus converted and reopened GH2';candidate=$summary.candidate;source=$source;ports=@();limits=@('Persistent data and connection counts only; connected effective values and field behavior are separate.','GH1 object type and target mapping rely on independent topology evidence.')}
